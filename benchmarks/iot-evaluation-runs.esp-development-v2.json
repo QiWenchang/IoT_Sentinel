@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "methods": {
+    "native_codeql": [
+      {
+        "case_id": "mongoose",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/mongoose-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "mongoose",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/mongoose-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "civetweb",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/civetweb-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "civetweb",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/civetweb-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "wpa",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/wpa-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "wpa",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/wpa-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "busybox",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/busybox-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "busybox",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/busybox-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "dnsmasq",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/dnsmasq-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "dnsmasq",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/iot-native-eval-v2/sarif/dnsmasq-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "cgi-io",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/cgi-io-native-holdout-v1/sarif/cgi-io-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "cgi-io",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/cgi-io-native-holdout-v1/sarif/cgi-io-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "bacnet",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/bacnet-native-holdout-v1/sarif/bacnet-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "bacnet",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/bacnet-native-holdout-v1/sarif/bacnet-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "azure-shared",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/azure-native-holdout-v1/sarif/azure-shared-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "azure-shared",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/azure-native-holdout-v1/sarif/azure-shared-after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/esp-idf-native-development-v1/sarif/esp-idf-protocomm-before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/esp-idf-native-development-v1/sarif/esp-idf-protocomm-after.sarif",
+        "origin": "current_execution"
+      }
+    ],
+    "deepseek_automatic": [
+      {
+        "case_id": "mongoose",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/mongoose-auto-cwe22-v4/results.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "mongoose",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/mongoose-auto-cwe22-v4/after.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "wpa",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/wpa-entry-auto-cwe78-v1/results.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "wpa",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/wpa-entry-auto-cwe78-v1/after.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "dnsmasq",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/dnsmasq-entry-deepseek-v5/results.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "dnsmasq",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/dnsmasq-entry-deepseek-v5/after.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "civetweb",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/civetweb-auto-eval-v2/results.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "civetweb",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/civetweb-auto-eval-v2/after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "cgi-io",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/cgi-io-auto-holdout-v1/results.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "cgi-io",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/cgi-io-auto-holdout-v1/after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "bacnet",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/bacnet-auto-holdout-v1/results.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "bacnet",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/bacnet-auto-holdout-v1/after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "before",
+        "status": "failed",
+        "sarif": null,
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "after",
+        "status": "not_run",
+        "sarif": null,
+        "origin": "current_execution"
+      }
+    ],
+    "deepseek_plus_manual_format": [
+      {
+        "case_id": "mongoose",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/mongoose-format-flow-v2/before.sarif",
+        "origin": "historical_unverified"
+      },
+      {
+        "case_id": "mongoose",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/mongoose-format-flow-v2/after.sarif",
+        "origin": "historical_unverified"
+      }
+    ],
+    "deepseek_callback_evidence": [
+      {
+        "case_id": "civetweb",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/civetweb-auto-callback-v1/results.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "civetweb",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/civetweb-auto-callback-v1/after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "bacnet",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/bacnet-callback-holdout-v1/before.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "bacnet",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/bacnet-callback-holdout-v1/after.sarif",
+        "origin": "current_execution"
+      }
+    ],
+    "deepseek_bounded_context": [
+      {
+        "case_id": "wpa",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/wpa-bounded-context-v1/results.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "wpa",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/wpa-bounded-context-v1/after.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "azure-shared",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/azure-auto-holdout-v1/results.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "azure-shared",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/azure-auto-holdout-v1/after.sarif",
+        "origin": "current_execution"
+      }
+    ],
+    "codeql_security_extended": [
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/esp-idf-codeql-security-extended-before-v1.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/esp-idf-codeql-security-extended-after-v1.sarif",
+        "origin": "current_execution"
+      }
+    ],
+    "heap_narrowing_evidence": [
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "before",
+        "status": "succeeded",
+        "sarif": ".cache/esp-idf-narrowed-before-dev-v2.sarif",
+        "origin": "current_execution"
+      },
+      {
+        "case_id": "esp-idf-protocomm",
+        "version": "after",
+        "status": "succeeded",
+        "sarif": ".cache/esp-idf-narrowed-after-dev-v2.sarif",
+        "origin": "current_execution"
+      }
+    ]
+  }
+}

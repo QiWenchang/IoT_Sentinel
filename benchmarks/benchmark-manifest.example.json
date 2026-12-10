@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "mongoose-7.21-cwe22-manual",
+      "project": "Mongoose",
+      "cve": "CVE-2026-73255",
+      "cwe": "CWE-22",
+      "version": "7.21",
+      "source_root": ".cache/benchmarks/mongoose-7.21",
+      "commit": "b1c2ffe1a0aa13e3d94075b1a2c66b8b43ac9116",
+      "database": ".cache/codeql/mongoose-7.21",
+      "query": "src/cwe-queries-cpp/cwe-022/mongoose_ssi_experimental.ql",
+      "sarif": ".cache/mongoose-analysis/7.21.sarif",
+      "analysis_kind": "manually_targeted",
+      "expected": {"result_count": 1, "path_count": 4},
+      "notes": "Conditional SSI candidate; known source, sink and propagation modeling."
+    },
+    {
+      "id": "civetweb-1.15-cwe22-evidenced",
+      "project": "CivetWeb",
+      "cve": "CVE-2020-27304",
+      "cwe": "CWE-22",
+      "version": "1.15",
+      "source_root": ".cache/benchmarks/civetweb-1.15",
+      "commit": "eefb26f82b233268fc98577d265352720d477ba4",
+      "database": ".cache/codeql/civetweb-1.15",
+      "query": "src/cwe-queries-cpp/cwe-022/civetweb_upload_evidenced.ql",
+      "sarif": ".cache/callback-taint-eval-v1/civet-1.15-evidenced.sarif",
+      "analysis_kind": "manually_targeted",
+      "expected": {"result_count": 3, "path_count": 6},
+      "notes": "Known endpoints, callback may-flow, no sanitizer model; findings do not imply the fix failed."
+    }
+  ]
+}

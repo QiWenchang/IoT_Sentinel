@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "wpa": {
+      "regions": [
+        {
+          "file": "hostapd/hostapd_cli.c",
+          "start_line": 239,
+          "end_line": 263
+        },
+        {
+          "file": "wpa_supplicant/wpa_cli.c",
+          "start_line": 3150,
+          "end_line": 3174
+        }
+      ],
+      "basis": "Functions changed in 772e12cfed81754a9fd890be7bc77bc602a549b5; coarse method-location proxy; remotely influenced control event and action mode remain conditional."
+    },
+    "mongoose": {
+      "regions": [
+        {
+          "file": "mongoose.c",
+          "start_line": 11233,
+          "end_line": 11270
+        }
+      ],
+      "basis": "mg_ssi function in the vulnerable 7.21 snapshot; fixed SSI path checks identified in published advisory. Function-level location proxy; SSI content control is conditional."
+    },
+    "civetweb": {
+      "regions": [
+        {
+          "file": "src/handle_form.inl",
+          "start_line": 22,
+          "end_line": 83
+        }
+      ],
+      "basis": "Function changed by b2ed60c589172b37f3d705c69d84313eeb8348b1; vulnerability depends on application callback and untrusted filename."
+    },
+    "busybox": {
+      "regions": [
+        {
+          "file": "archival/libarchive/data_extract_all.c",
+          "start_line": 8,
+          "end_line": 259
+        }
+      ],
+      "basis": "Function changed by 9a8796436b9b0641e13480811902ea2ac57881d3; very broad function-level proxy; synthetic before/after configurations differ."
+    },
+    "dnsmasq": {
+      "regions": [
+        {
+          "file": "src/dnssec.c",
+          "start_line": 227,
+          "end_line": 267
+        }
+      ],
+      "basis": "get_rdata function replaced in 4e96a4be685c9e4445f6ee79ad0b36b9119b502a; DNSSEC and input controllability are conditional; a path to this function is not proof of heap overflow."
+    },
+    "cgi-io": {
+      "regions": [
+        {
+          "file": "main.c",
+          "start_line": 525,
+          "end_line": 610
+        }
+      ],
+      "basis": "main_download function modified by 72990b7489872112df31c94032637c907760bae4, function-level proxy only; authenticated session with specific ACLs required."
+    },
+    "bacnet": {
+      "regions": [
+        {
+          "file": "apps/readfile/main.c",
+          "start_line": 248,
+          "end_line": 399
+        },
+        {
+          "file": "ports/posix/bacfile-posix.c",
+          "start_line": 125,
+          "end_line": 220
+        }
+      ],
+      "basis": "Functions changed by c5dc00a77b4bc2550befa67a930b333e299c18f3 and identified in CVE-2026-21878 advisory; broad function-level proxy; client arguments and network service preconditions differ."
+    },
+    "azure-shared": {
+      "regions": [
+        {
+          "file": "src/buffer.c",
+          "start_line": 200,
+          "end_line": 251
+        },
+        {
+          "file": "src/buffer.c",
+          "start_line": 343,
+          "end_line": 376
+        },
+        {
+          "file": "src/buffer.c",
+          "start_line": 465,
+          "end_line": 517
+        },
+        {
+          "file": "src/constbuffer.c",
+          "start_line": 31,
+          "end_line": 67
+        },
+        {
+          "file": "adapters/socketio_berkeley.c",
+          "start_line": 113,
+          "end_line": 149
+        },
+        {
+          "file": "adapters/socketio_berkeley.c",
+          "start_line": 313,
+          "end_line": 371
+        },
+        {
+          "file": "adapters/socketio_berkeley.c",
+          "start_line": 716,
+          "end_line": 786
+        },
+        {
+          "file": "adapters/socketio_berkeley.c",
+          "start_line": 1169,
+          "end_line": 1237
+        }
+      ],
+      "basis": "Selected functions changed in commit 1129147c38ac02ad974c4c701a1e01b2141b9fe2; broad method-level proxy; upstream reports integer wrap and potential heap overflow without assigning a CWE. CWE-122 is a consequence-based research mapping, not an upstream CWE assignment."
+    },
+    "esp-idf-protocomm": {
+      "regions": [
+        {
+          "file": "components/protocomm/src/security/security2.c",
+          "start_line": 84,
+          "end_line": 210
+        }
+      ],
+      "basis": "Development-only broad range around handle_session_command0, as identified in Espressif GHSA-9r76-858f-v6jh; a location match does not establish a heap overflow or radio reachability."
+    },
+    "golioth-pouch": {
+      "regions": [
+        {
+          "file": "src/transport/gatt/server_cert_characteristic.c",
+          "start_line": 104,
+          "end_line": 151
+        }
+      ],
+      "basis": "Development case: broad range around server_cert_write identified by CVE-2026-23750 and fix 1b2219a1; path or location overlap does not establish an exploitable condition."
+    },
+    "nanomq": {
+      "regions": [
+        {
+          "file": "nanomq/rest_api.c",
+          "start_line": 491,
+          "end_line": 600
+        }
+      ],
+      "basis": "Pre-analysis broad function range for uri_param_parse named in CVE-2026-32135; primary location or path overlap is only a proxy, not proof of the CVE."
+    },
+    "zephyr-http": {
+      "regions": [
+        {
+          "file": "subsys/net/lib/http/http_server_core.c",
+          "start_line": 785,
+          "end_line": 825
+        },
+        {
+          "file": "subsys/net/lib/http/http_server_http1.c",
+          "start_line": 551,
+          "end_line": 669
+        },
+        {
+          "file": "subsys/net/lib/http/http_server_http2.c",
+          "start_line": 454,
+          "end_line": 558
+        }
+      ],
+      "basis": "Pre-analysis broad ranges for the affected wildcard matching and static filesystem handlers identified in GHSA-hch3-53g6-jj3h; location or path overlap is only a proxy, not proof of traversal."
+    },
+    "lighttpd-mod-alias": {
+      "regions": [
+        {
+          "file": "src/mod_alias.c",
+          "start_line": 156,
+          "end_line": 195
+        }
+      ],
+      "basis": "Pre-analysis complete function range of mod_alias_physical_handler; location overlap alone does not prove the CVE."
+    }
+  }
+}

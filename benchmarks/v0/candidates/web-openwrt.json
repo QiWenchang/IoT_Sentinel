@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "group": "web-openwrt",
+  "candidates": [
+    {
+      "id": "libubox-cve-2020-7248",
+      "project": "libubox (OpenWrt)",
+      "family": "libubox",
+      "advisory_ids": [
+        "CVE-2020-7248"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-7248",
+        "https://openwrt.org/advisory/2020-01-31-2"
+      ],
+      "repo_url": "https://git.openwrt.org/project/libubox.git",
+      "fix_commits": [
+        "1ffa41535369f5bb67d1eb5bdcb306671ca1d2e4"
+      ],
+      "before_commit": "132ecb563da794f390209c20f94d4798839dc709",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "blobmsg_json.c",
+          "function": "blobmsg_format_element"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "库入口 blobmsg_format_json 系列收到的 blob_attr（来自 ubus 消息或由 JSON 转换的 blobmsg），其中 BLOBMSG_TYPE_DOUBLE 属性的数值由调用方外部输入决定，经 blobmsg_get_double(attr) 读出",
+      "sink_kind": "format",
+      "sink_detail": "blobmsg_format_element 中 sprintf(buf, \"%lf\", blobmsg_get_double(attr))，buf 是 32 字节栈数组，大数值的十进制展开可达 300 多字节",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "sprintf 全部改为 snprintf(buf, sizeof(buf), ...)，并把 buf 从 32 字节扩到 317 字节",
+      "build_system": "cmake",
+      "build_risk": "low",
+      "build_notes": "仅有 CMakeLists.txt；blobmsg_json 目标需要 json-c；可用 -DBUILD_LUA=OFF 去掉 Lua 依赖",
+      "decision": "accept",
+      "decision_reason": "外部 blob/JSON 中的 double 值经项目自己的取值函数到达无界 sprintf 并写入固定栈缓冲区，补丁小且漏洞函数唯一",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 条目与 OpenWrt 公告 2020-01-31-2 均已取回（openwrt.org 有机器人验证，公告正文取自 web.archive.org 存档）。公告与 NVD 都没有直接给出 libubox 提交号；提交 1ffa4153 是按内容对应的：公告描述为 double 值序列化溢出栈上 JSON 缓冲区，该提交正好把 blobmsg_format_element 的 buf[32] 与 sprintf(\"%lf\") 改掉并加入 dbl-max 测试，日期（2020-01-14）早于公告所述 OpenWrt master 修复日期 2020-01-20。来源取值函数 blobmsg_get_double 属项目包装函数。",
+      "language": "C"
+    },
+    {
+      "id": "umdns-cve-2026-30871",
+      "project": "umdns / mdnsd (OpenWrt)",
+      "family": "umdns",
+      "advisory_ids": [
+        "CVE-2026-30871",
+        "GHSA-7c3j-f7w2-p8f6"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30871",
+        "https://github.com/openwrt/openwrt/security/advisories/GHSA-7c3j-f7w2-p8f6"
+      ],
+      "repo_url": "https://git.openwrt.org/project/mdnsd.git",
+      "fix_commits": [
+        "a3dcb4adc635132ded9b5e88a049dc784fac36d9"
+      ],
+      "before_commit": "2f75344fd0cc848558bf2ea3a94c0bf8b903ff89",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "dns.c",
+          "function": "parse_question"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "interface.c 中 recvmsg 收到的 mDNS UDP 报文 -> dns_handle_packet -> dns_consume_name 用 dn_expand 展开到全局 name_buffer（8096 字节）-> 作为 name 传入 parse_question",
+      "sink_kind": "string_copy",
+      "sink_detail": "parse_question 的 TYPE_PTR 分支中 strcpy(name_buf, name) 与 strcpy(name_buf6, name)，目标是 256 字节栈数组",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在 strcpy 之前按反向解析域名的合法长度范围检查 strlen(name)，不合法则放弃",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "CMakeLists.txt 需要先构建并安装 libubox、ubus、udebug 以及 json-c（FIND_LIBRARY ubox/ubus/blobmsg_json/udebug），依赖链都是小型 CMake 项目",
+      "decision": "accept",
+      "decision_reason": "网络报文中的域名经 dn_expand 后无界 strcpy 到 256 字节栈缓冲区，补丁只加长度检查，函数明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 与 GHSA 页面均已取回，二者都不链接具体提交。提交 a3dcb4ad 按内容对应：提交说明含 \"Fixes: TOB-OWRT-1\"、\"Reported-by: Trail of Bits\"，作者 Jonas Gorski 即 GHSA 页面记载的修复开发者（KanjiMonster），改动位置就是公告描述的 parse_question 中两处 strcpy。与 CVE-2026-30872 的修复提交相邻。",
+      "language": "C"
+    },
+    {
+      "id": "umdns-cve-2026-30872",
+      "project": "umdns / mdnsd (OpenWrt)",
+      "family": "umdns",
+      "advisory_ids": [
+        "CVE-2026-30872",
+        "GHSA-mpgh-v658-jqv5"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30872",
+        "https://github.com/openwrt/openwrt/security/advisories/GHSA-mpgh-v658-jqv5"
+      ],
+      "repo_url": "https://git.openwrt.org/project/mdnsd.git",
+      "fix_commits": [
+        "b798c24205b5572cd8f2b79f3ef5857bb5de3180"
+      ],
+      "before_commit": "a3dcb4adc635132ded9b5e88a049dc784fac36d9",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "dns.c",
+          "function": "match_ipv6_addresses"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "mDNS UDP 报文中的 .ip6.arpa PTR 查询名：recvmsg -> dns_handle_packet -> dns_consume_name(name_buffer) -> parse_question 复制到 name_buf6 -> dns_reply_reverse_ip6_mapping -> match_ipv6_addresses(reverse_ip)",
+      "sink_kind": "memory_copy",
+      "sink_detail": "match_ipv6_addresses 中逐字节循环 temp_ip[idx] = reverse_ip[i]（并每 4 个字符插入冒号），temp_ip 只有 INET6_ADDRSTRLEN(46) 字节，循环次数由 strlen(reverse_ip) 决定",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "循环内检查输入必须是点与半字节交替，否则直接返回，从而限制写入 temp_ip 的字符数",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "同 umdns-cve-2026-30871：需先构建 libubox、ubus、udebug、json-c",
+      "decision": "accept",
+      "decision_reason": "网络查询名控制循环写入固定 46 字节栈数组的长度；补丁只在一个函数内加格式检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "按协议 before_commit 取修复提交的父提交 a3dcb4ad，即 CVE-2026-30871 已修复之后的状态：此时查询名被限定为 72 字符，去掉后缀后前缀 63 字符若不含点仍会写出约 78 字节，溢出仍在。汇点是手写循环逐字节赋值而不是 memcpy/strcpy，查询建模时要注意。提交与编号的对应同样是按内容确定的（提交说明 \"Fixes: TOB-OWRT-2\"、\"avoids overrunning temp_ip\"），NVD 与 GHSA 页面未直接给出提交号。",
+      "language": "C"
+    },
+    {
+      "id": "openwrt-ead-cve-2026-55490",
+      "project": "OpenWrt ead (Emergency Access Daemon)",
+      "family": "openwrt",
+      "advisory_ids": [
+        "CVE-2026-55490",
+        "GHSA-9558-77jp-g3fw"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-55490",
+        "https://github.com/openwrt/openwrt/security/advisories/GHSA-9558-77jp-g3fw"
+      ],
+      "repo_url": "https://github.com/openwrt/openwrt.git",
+      "fix_commits": [
+        "63c0767f3d02f7b10b0f0b5293366bd059a08ca5"
+      ],
+      "before_commit": "7e7bd602ea8967858267c2a6929f4dbaffe90839",
+      "cwe": "CWE-787",
+      "vulnerable_functions": [
+        {
+          "file": "package/network/services/ead/src/ead.c",
+          "function": "handle_send_a"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "libpcap 抓到的 EAD UDP 报文（handle_packet -> parse_message -> handle_send_a），报文头字段 msg->len 经 ntohl 后参与长度计算",
+      "sink_kind": "memory_copy",
+      "sink_detail": "handle_send_a 中 memcpy(A.data, number->data, len)，目标 abuf 是 MAXPARAMLEN+1 字节的静态数组；len = ntohl(msg->len) - sizeof(struct ead_msg_number) 下溢为 -1 后绕过有符号上界检查",
+      "wrapper_involved": "no",
+      "taint_shape": "yes",
+      "fix_kind": "改为无符号运算，先检查 msg_len 的下界和上界再做减法",
+      "build_system": "make",
+      "build_risk": "medium",
+      "build_notes": "源码在 OpenWrt 主仓库子目录 package/network/services/ead/src，自带 Makefile（make ead），内含 tinysrp 子目录需先 ./configure；依赖 libpcap（用到 pcap_set_protocol_linux，需较新的 libpcap）。主仓库很大，建议稀疏检出该目录",
+      "decision": "accept",
+      "decision_reason": "报文长度字段直接决定 memcpy 的长度，典型的长度污点到内存复制；补丁只改一个函数的边界判断",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 条目直接引用该提交；提交说明链接 GHSA-9558-77jp-g3fw。实际后果是超大长度 memcpy 导致崩溃。本地克隆使用 --filter=tree:0。",
+      "language": "C"
+    },
+    {
+      "id": "lighttpd-cve-2014-2324",
+      "project": "lighttpd",
+      "family": "lighttpd",
+      "advisory_ids": [
+        "CVE-2014-2324"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2014-2324",
+        "https://download.lighttpd.net/lighttpd/security/lighttpd_sa_2014_01.txt"
+      ],
+      "repo_url": "https://github.com/lighttpd/lighttpd1.4.git",
+      "fix_commits": [
+        "d1a23569161148f5acde8d4a6fb78c44284e1853"
+      ],
+      "before_commit": "efc41b2bb1affbfb33eb6de1071e7ffa3a083a3e",
+      "cwe": "CWE-22",
+      "vulnerable_functions": [
+        {
+          "file": "src/request.c",
+          "function": "request_check_hostname"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "HTTP Host 请求头（con->request.http_host），request_check_hostname 对以 \"[\" 开头的主机名校验不完整，\"]\" 之后的任意内容都被放行并存入 con->uri.authority",
+      "sink_kind": "file_path",
+      "sink_detail": "mod_simple_vhost.c 的 build_doc_root(…, con->uri.authority) 与 mod_evhost.c 的 mod_evhost_uri_handler 把主机名拼入文档根目录路径，例如主机名 \"[]/../../../\"",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "request_check_hostname 中要求 \"]\" 之后只能是端口，否则拒绝请求",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "2014 年的 1.4.34 之后的开发树，autogen.sh + configure + make（另有 CMakeLists.txt、SConstruct）；旧 autotools 文件在新工具链下可能需要小调整；mod_evhost、mod_simple_vhost 默认构建",
+      "decision": "accept",
+      "decision_reason": "Host 头经校验函数漏检后进入虚拟主机文档根目录路径，属于请求数据到文件路径；补丁很小",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "同一提交同时修复 CVE-2014-2323（mod_mysql_vhost SQL 注入，不在本基准范围；提交另改了 src/mod_mysql_vhost.c）。lighttpd 官方公告 lighttpd_sa_2014_01 已取回，写明 \"The fix for CVE-2014-2323 also fixes CVE-2014-2324\"，修复为 svn r2959，即该 git 提交（提交说明含 git-svn-id …@2959）。公告说明路径穿越只在存在形如 /var/www/[...] 的目录时可利用。补丁修改的是来源侧的校验函数，汇点在另外两个模块，路径跨文件。",
+      "language": "C"
+    },
+    {
+      "id": "mongoose-cve-2022-25299",
+      "project": "Mongoose (Cesanta)",
+      "family": "mongoose",
+      "advisory_ids": [
+        "CVE-2022-25299"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-25299"
+      ],
+      "repo_url": "https://github.com/cesanta/mongoose.git",
+      "fix_commits": [
+        "c65c8fdaaa257e0487ab0aaae9e8f6b439335945"
+      ],
+      "before_commit": "b484123f1b50f4ce3376fdac69fe9cb76e230659",
+      "cwe": "CWE-22",
+      "vulnerable_functions": [
+        {
+          "file": "src/http.c",
+          "function": "mg_http_upload"
+        },
+        {
+          "file": "mongoose.c",
+          "function": "mg_http_upload"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "mg_http_get_var(&hm->query, \"name\", name, sizeof(name))：项目自己的查询参数取值函数，从 HTTP 查询串取 name",
+      "sink_kind": "file_path",
+      "sink_detail": "mg_http_upload 中 snprintf(path, …, \"%s%c%s\", dir, MG_DIRSEP, name) 后 fopen(path, …) 并写入请求体",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "拼接路径后调用 remove_double_dots(path) 去掉 \"..\"（同时把函数挪到文件后部）",
+      "build_system": "make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile 以合并文件 mongoose.c 为编译单元（SRCS = mongoose.c test/unit_test.c …），无外部依赖；examples 下也有独立 Makefile。漏洞函数在 src/http.c 与 mongoose.c 中各有一份",
+      "decision": "accept",
+      "decision_reason": "请求参数经项目取参函数直接拼成文件路径并 fopen 写入，修复只加净化函数；路径短、函数明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 直接引用该提交。净化函数 remove_double_dots 是项目自有函数，评测修复后版本需要把它建模为屏障。",
+      "language": "C"
+    },
+    {
+      "id": "civetweb-cve-2025-55763",
+      "project": "CivetWeb",
+      "family": "civetweb",
+      "advisory_ids": [
+        "CVE-2025-55763"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-55763",
+        "https://github.com/krispybyte/CVE-2025-55763"
+      ],
+      "repo_url": "https://github.com/civetweb/civetweb.git",
+      "fix_commits": [
+        "76e222bcb77ba8452e5da4e82ae6cecd499c25e0"
+      ],
+      "before_commit": "5864b55a94f4b5238155cbf2baec707f0fa2ba6d",
+      "cwe": "CWE-122",
+      "vulnerable_functions": [
+        {
+          "file": "src/civetweb.c",
+          "function": "handle_request"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "请求行中的 URI 与查询串：mg_get_request_link(conn, new_path, buflen - 1) 写入请求链接，ri->query_string 为请求查询串",
+      "sink_kind": "string_copy",
+      "sink_detail": "handle_request 目录重定向分支中 strcat(new_path, \"/\")、strcat(new_path, \"?\")、strcat(new_path, ri->query_string)，new_path 是 UTF8_PATH_MAX*2+2 字节的堆缓冲区",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "把 strcat 换成带剩余空间计算的写入和 strncat",
+      "build_system": "make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile 与 CMakeLists.txt 均可用；单文件 src/civetweb.c，默认配置即可",
+      "decision": "accept",
+      "decision_reason": "请求查询串无界 strcat 到固定大小堆缓冲区，补丁集中在一个分支内",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只引用仓库主页和报告者的 PoC 仓库；PoC 仓库 README（已取回）指向 PR #1347，该 PR 的合并提交为 c584455624d9a9f6ec72839f61dd3cdb9d8435ba，包含修复提交 76e222bc 与随后的纯格式提交 d5321963b1d0bc953101de91f8588bf83db73bf5（未列入 fix_commits）。NVD 标 CWE-121，但被溢出的 new_path 由 mg_malloc 分配，按补丁判为 CWE-122。mg_get_request_link 是项目包装函数。",
+      "language": "C"
+    },
+    {
+      "id": "libmicrohttpd-cve-2021-3466",
+      "project": "GNU libmicrohttpd",
+      "family": "libmicrohttpd",
+      "advisory_ids": [
+        "CVE-2021-3466"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-3466",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=1939127"
+      ],
+      "repo_url": "https://github.com/Karlson2k/libmicrohttpd.git",
+      "fix_commits": [
+        "a110ae6276660bee3caab30e9ff3f12f85cf3241"
+      ],
+      "before_commit": "0d771f770e6c444cfee7f4f588620e9c8b934d97",
+      "cwe": "CWE-122",
+      "vulnerable_functions": [
+        {
+          "file": "src/microhttpd/postprocessor.c",
+          "function": "post_process_urlencoded"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "应用通过 MHD_post_process(pp, post_data, post_data_len) 送入的 POST 请求体，post_process_urlencoded 在其中定位键名 start_key..end_key",
+      "sink_kind": "memory_copy",
+      "sink_detail": "post_process_urlencoded 中 memcpy(&kbuf[pp->buffer_pos], start_key, end_key - start_key)，kbuf 是紧跟 MHD_PostProcessor 结构体的堆缓冲区，大小为调用方给的 buffer_size",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "memcpy 前检查 buffer_pos + 键长 >= buffer_size 则置错误状态返回；另一处比较由 > 改为 >=",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "bootstrap + configure + make；修复提交自带测试 src/microhttpd/test_postprocessor.c",
+      "decision": "accept",
+      "decision_reason": "POST 请求体中的键长度直接决定 memcpy 写入固定大小堆缓冲区的长度，补丁只加边界检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 不直接给提交；Red Hat Bugzilla 1939127（已取回）给出 git.gnunet.org 上的提交 a110ae62。本地克隆用的是维护者的 GitHub 镜像 Karlson2k/libmicrohttpd，SHA 相同；官方仓库为 https://git.gnunet.org/libmicrohttpd.git。只有 0.9.70 受影响。入口是库 API，来源是调用方传入的请求体，基准需要一个调用 MHD_post_process 的目标（测试程序即可）。",
+      "language": "C"
+    },
+    {
+      "id": "sthttpd-cve-2017-10671",
+      "project": "sthttpd (thttpd fork)",
+      "family": "thttpd",
+      "advisory_ids": [
+        "CVE-2017-10671"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-10671"
+      ],
+      "repo_url": "https://github.com/blueness/sthttpd.git",
+      "fix_commits": [
+        "c0dc63a49d8605649f1d8e4a96c9b468b0bff660"
+      ],
+      "before_commit": "7e1576115a7a432a7741c21c93a20bf4d5eda4ae",
+      "cwe": "CWE-122",
+      "vulnerable_functions": [
+        {
+          "file": "src/libhttpd.c",
+          "function": "de_dotdot"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "请求 URL 解码后的文件名 hc->origfilename，httpd_parse_request 中调用 de_dotdot(hc->origfilename)",
+      "sink_kind": "memory_copy",
+      "sink_detail": "de_dotdot 中 memmove(cp, cp + 2, strlen(file) - 1)：长度按整个字符串算而不是从 cp 起算，越过堆缓冲区末尾读写",
+      "wrapper_involved": "no",
+      "taint_shape": "yes",
+      "fix_kind": "把 memmove 的长度从 strlen(file) - 1 改为 strlen(cp) - 1",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "autogen.sh + configure + make，无外部依赖",
+      "decision": "accept",
+      "decision_reason": "请求路径内容与长度控制 memmove 的越界范围，单行补丁，函数明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 直接引用该提交。sthttpd 是 thttpd 的分支；原版 thttpd 没有公开 git 历史，因此用 sthttpd 仓库。",
+      "language": "C"
+    },
+    {
+      "id": "libwebsockets-cve-2025-11678",
+      "project": "libwebsockets",
+      "family": "libwebsockets",
+      "advisory_ids": [
+        "CVE-2025-11678"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-11678",
+        "https://www.nozominetworks.com/labs/vulnerability-advisories-cve-2025-11678"
+      ],
+      "repo_url": "https://github.com/warmcat/libwebsockets.git",
+      "fix_commits": [
+        "2bb9598562b37c942ba5b04bcde3f7fdf66a9d3a"
+      ],
+      "before_commit": "2f082ec31261f556969160143ba94875d783971a",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "lib/system/async-dns/async-dns-parse.c",
+          "function": "lws_adns_parse_label"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "异步 DNS 解析器收到的 DNS 应答报文 pkt/len，lws_adns_iterate 调用 lws_adns_parse_label 解析其中的域名标签，标签长度字节 ll 来自报文",
+      "sink_kind": "memory_copy",
+      "sink_detail": "lws_adns_parse_label 中 memcpy(*dest, ls, ll)，dest 指向 lws_adns_iterate 栈上 struct label_stack stack[8] 的 name 字段；只检查单个标签长度，不累计已写入量",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "增加累计写入量 readsize，并把它计入与 dl 的比较",
+      "build_system": "cmake",
+      "build_risk": "low",
+      "build_notes": "CMake；该文件只在 -DLWS_WITH_SYS_ASYNC_DNS=1 时编译（默认 OFF）；提交说明给出的复现命令为 cmake -B build -DLWS_WITH_SYS_ASYNC_DNS=1 -DLWS_WITH_SSL=0",
+      "decision": "accept",
+      "decision_reason": "DNS 应答中的标签长度与内容经 memcpy 写入栈缓冲区，补丁只改一个函数的边界计算",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用 libwebsockets.org 上的同一提交号；本地克隆自 GitHub 镜像 warmcat/libwebsockets，提交存在，提交说明内嵌了 Nozomi 的报告全文（NN-2025-0103）。Nozomi 公告页本身未单独取回。",
+      "language": "C"
+    },
+    {
+      "id": "libwebsockets-cve-2026-19773",
+      "project": "libwebsockets",
+      "family": "libwebsockets",
+      "advisory_ids": [
+        "CVE-2026-19773"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-19773",
+        "https://www.zerodayinitiative.com/advisories/ZDI-26-590/"
+      ],
+      "repo_url": "https://github.com/warmcat/libwebsockets.git",
+      "fix_commits": [
+        "824151862f37bc72f46d9a3e01d5b9408d313a0b"
+      ],
+      "before_commit": "8b8aedb66693287bf1ef7b6211213833f89d391f",
+      "cwe": "CWE-122",
+      "vulnerable_functions": [
+        {
+          "file": "lib/roles/h2/hpack.c",
+          "function": "lws_frag_append"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "HTTP/2 HEADERS 帧中的 HPACK 字节：lws_hpack_interpret(wsi, c) 逐字节解码头部（含 :path），把解码出的字符交给 lws_frag_append",
+      "sink_kind": "memory_copy",
+      "sink_detail": "lws_frag_append 中 ah->data[ah->pos++] = (char)c，ah->data 是按 max_http_header_data 分配的堆缓冲区，写入前不检查 pos",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "写入前检查 ah->pos >= max_http_header_data 则返回错误",
+      "build_system": "cmake",
+      "build_risk": "low",
+      "build_notes": "CMake；LWS_WITH_HTTP2 默认 ON，默认 TLS 后端需要 OpenSSL 开发包",
+      "decision": "accept",
+      "decision_reason": "网络字节逐个写入固定大小的头部缓冲区而无边界检查，三行补丁，函数明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 直接引用该提交；提交说明标注 zdi-can-31036，与 NVD 描述 \"Was ZDI-CAN-31036\" 一致。ZDI 公告页未单独取回。汇点是逐字节数组写入而不是 memcpy，查询建模时要注意。NVD 标 CWE-787，被写的缓冲区来自 lws_malloc，按补丁判为 CWE-122。",
+      "language": "C"
+    },
+    {
+      "id": "opennds-cve-2023-38316",
+      "project": "openNDS",
+      "family": "opennds",
+      "advisory_ids": [
+        "CVE-2023-38316"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-38316"
+      ],
+      "repo_url": "https://github.com/openNDS/openNDS.git",
+      "fix_commits": [
+        "8214525bf2156f3c9e92fabf26ae0cbe565ba091"
+      ],
+      "before_commit": "a32cb59c8ffd3f741409798abf7ecfde51c64aa5",
+      "cwe": "CWE-78",
+      "vulnerable_functions": [
+        {
+          "file": "src/http_microhttpd.c",
+          "function": "unescape"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "libmicrohttpd 的 MHD_OPTION_UNESCAPE_CALLBACK 回调 unescape(cls, c, src)，src 是 HTTP GET 请求 URL 中待解码的片段（start_mhd 在 unescape_callback_enabled 配置开启时注册）",
+      "sink_kind": "command_exec",
+      "sink_detail": "unescape 中 snprintf(unescapecmd, QUERYMAXLEN, \"/usr/lib/opennds/unescape.sh -url \\\"%s\\\"\", src) 后调用项目的命令执行函数 execute_ret_url_encoded(msg, …, unescapecmd)，其内部 _execute_ret 用 popen 执行",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "整体删除 unescape 回调及其配置项和脚本",
+      "build_system": "make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile，依赖 libmicrohttpd（-lmicrohttpd）与 pthread",
+      "decision": "reject",
+      "decision_reason": "与 command-injection 组的同一记录重复（两组独立得到相同的修复提交），保留 command-injection 组的记录。原判断：请求 URL 片段经回调参数拼入 shell 命令并由项目自有的执行函数 popen 执行，典型命令注入；函数明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 不直接给出 openNDS 提交（只引用 v10.1.2 发布页和 openwrt/routing 的打包提交）；上游 ChangeLog 明确写 \"Fix - remove deprecated and non-functioning unescape callback - CVE-2023-38316\"，与该提交标题一致。修复方式是删除功能，修复后版本不再有该函数，适合做修复前检出、修复后无告警的对照。该路径只在配置 unescape_callback_enabled=1 时可达（运行期配置，不影响编译）。项目命令执行包装函数：execute_ret_url_encoded / execute_ret / _execute_ret。提示：缓存目录里另有其他小组克隆的 opennds，可能存在跨组重复，需由汇总方去重。",
+      "language": "C"
+    },
+    {
+      "id": "ubus-cve-2025-62526",
+      "project": "ubus / ubusd (OpenWrt)",
+      "family": "ubus",
+      "advisory_ids": [
+        "CVE-2025-62526",
+        "GHSA-cp32-65v4-cp73"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-62526",
+        "https://github.com/openwrt/openwrt/security/advisories/GHSA-cp32-65v4-cp73",
+        "https://openwrt.org/advisory/2025-10-22-1"
+      ],
+      "repo_url": "https://git.openwrt.org/project/ubus.git",
+      "fix_commits": [
+        "d31effb4277bd557f5ccf16d909422718c1e49d0",
+        "aa4a7ee1d3417bc11207ad0a78d579ece7fe0c13",
+        "60e04048a0e2f3e33651c19e62861b41be4c290f"
+      ],
+      "before_commit": "83a70399030dd6e97b650b11ba570b6c896feb6d",
+      "cwe": "CWE-122",
+      "vulnerable_functions": [
+        {
+          "file": "ubusd_event.c",
+          "function": "ubusd_alloc_event_pattern"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "ubus 客户端经 unix 套接字发来的事件注册消息，blobmsg_parse 后取 pattern = blobmsg_data(attr[EVREG_PATTERN])",
+      "sink_kind": "string_copy",
+      "sink_detail": "ubusd_alloc_event_pattern：空串时 len = 0，访问 pattern[len - 1]，若该字节为 \"*\" 则写 0 并使 len 变为 -1，随后 calloc(1, sizeof(*ev) + len + 1) 少分配，strcpy(name, pattern) 越界写堆",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "strlen 之后增加 len <= 0 的拒绝检查；后续提交在 ubusd_acl.c、ubusd_proto.c 的同类位置补检查，并修正通配事件的 ACL 判断",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "CMakeLists.txt；需先构建 libubox（含 blobmsg_json）和 json-c",
+      "decision": "accept",
+      "decision_reason": "ubus 客户端发来的事件注册消息里的 pattern 到达 strcpy，空串时少分配导致堆越界写；补丁加了长度检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用三个 ubus 提交（均已在本地确认）以及 openwrt 主仓库的两个版本更新提交。第一个提交 d31effb4 修的是公告所指的事件注册路径；aa4a7ee1 修同类缺陷的其他位置；60e04048 是 ACL 逻辑修正。GHSA 编号来自 NVD 引用和 openwrt 仓库公告列表，GHSA 页面正文未单独取回；openwrt.org 公告页有机器人验证，存档也未取到正文。 2026-12-07 复核：越界只在空串这一边界情形发生，这影响能否检出，不影响是否收录。",
+      "language": "C"
+    },
+    {
+      "id": "odhcpd-cve-2026-53921",
+      "project": "odhcpd (OpenWrt)",
+      "family": "odhcpd",
+      "advisory_ids": [
+        "CVE-2026-53921",
+        "GHSA-7fwx-hhrg-3496"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-53921",
+        "https://github.com/openwrt/odhcpd/security/advisories/GHSA-7fwx-hhrg-3496"
+      ],
+      "repo_url": "https://github.com/openwrt/odhcpd.git",
+      "fix_commits": [
+        "d329a15413387027453644cd363dca06ade28328",
+        "0320032ae313452f3c8cb8725c621dd06c36dc03",
+        "03dacc23356b5789842b9d1bba0200fd005e35f3"
+      ],
+      "before_commit": "1782f3f2aad21cd7971798c898355a12a9611304",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "src/dhcpv6-ia.c",
+          "function": "build_ia"
+        },
+        {
+          "file": "src/dhcpv6-ia.c",
+          "function": "dhcpv6_ia_handle_IAs"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "未认证的 DHCPv6 REQUEST 报文中携带的多个 IA 选项；选项个数决定应答缓冲区被消耗的程度",
+      "sink_kind": "memory_copy",
+      "sink_detail": "build_ia 中 memcpy(buf + ia_len, &o_status, sizeof(o_status))，以及 dhcpv6_ia_handle_IAs 中写 Reconfigure Accept/Auth 选项；目标是调用方 512 字节的栈缓冲区 pdbuf，写入前未核对剩余空间",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "两处写入前增加剩余缓冲区长度检查；第三个提交修正第二个提交引入的写偏移错误",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "CMakeLists.txt；依赖 libubox、libuci、libnl-tiny（OpenWrt 专用）、json-c，libnl-tiny 需单独取源码构建",
+      "decision": "accept",
+      "decision_reason": "未认证的 DHCPv6 报文里 IA 选项的个数决定应答缓冲区被用掉多少，写入状态码前没有核对剩余空间；补丁加了剩余空间的检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 条目已取回并引用这些提交；提交说明写明 \"Fixes: CVE-2026-53921\"（d329a154 同时标 CVE-2026-53922）。此处取 master 上的提交；稳定分支上有对应的 cherry-pick（d168c27f、6634b7a3、2a42d34c）。0320032a 本身引入了新的越界写，由 03dacc23 修正，因此修复后版本应取 03dacc23 之后。相关的 CVE-2026-53922（c6792bac，size_t 下溢）未单独收录。GHSA 页面正文未单独取回。 2026-12-07 复核：重读第一个修复提交：新增 buflen < ia_len + sizeof(o_status) 时返回，属于“修复只加检查”，taint_shape 由 unclear 改为 needs_barrier。",
+      "language": "C"
+    },
+    {
+      "id": "lighttpd-cve-2022-22707",
+      "project": "lighttpd",
+      "family": "lighttpd",
+      "advisory_ids": [
+        "CVE-2022-22707"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22707",
+        "https://redmine.lighttpd.net/issues/3134"
+      ],
+      "repo_url": "https://github.com/lighttpd/lighttpd1.4.git",
+      "fix_commits": [
+        "8c62a890e23f5853b1a562b03fe3e1bccc6e7664"
+      ],
+      "before_commit": "51e141c803e8bdf9d37f20f0ddc8550b91537973",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "src/mod_extforward.c",
+          "function": "mod_extforward_Forwarded"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "HTTP Forwarded 请求头内容（forwarded->ptr），其中逗号和参数的个数决定循环计数 j",
+      "sink_kind": "other",
+      "sink_detail": "mod_extforward_Forwarded 中 offsets[++j] = -1，offsets 是 256 个 int 的栈数组；边界判断 j >= sizeof(offsets)/sizeof(int) 差一，写出数组末尾 4 字节",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "把边界比较改为 j >= (sizeof(offsets)/sizeof(int)) - 1",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "autogen.sh + configure + make（另有 meson、CMake、SCons）；mod_extforward 默认构建",
+      "decision": "accept",
+      "decision_reason": "HTTP Forwarded 请求头里分隔符的个数决定写入栈数组 offsets 的下标，原有边界判断差一；补丁修正该比较",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 不直接给提交，只给 redmine issue 3134；提交说明标题含 \"fixes #3134\" 并在 x-ref 中写明 CVE-2022-22707。redmine 页面本身未单独取回。 2026-12-07 复核：写入的值是常量，越界下标由请求头间接决定，这影响能否检出，不影响是否收录。",
+      "language": "C"
+    },
+    {
+      "id": "civetweb-cve-2026-29035",
+      "project": "CivetWeb",
+      "family": "civetweb",
+      "advisory_ids": [
+        "CVE-2026-29035"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-29035",
+        "https://www.vulncheck.com/advisories/civetweb-heap-stack-buffer-overflow-via-websocket-permessage-deflate-decompression"
+      ],
+      "repo_url": "https://github.com/civetweb/civetweb.git",
+      "fix_commits": [
+        "d110e8731c6aa0fcd04504deb449bdb773cfb9da"
+      ],
+      "before_commit": "3c0fb6ad582224b91959caf79a25dd98389c084d",
+      "cwe": "CWE-787",
+      "vulnerable_functions": [
+        {
+          "file": "src/civetweb.c",
+          "function": "read_websocket"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "WebSocket 帧头中的负载长度 data_len 以及 RSV1 位（mop & 0x40）",
+      "sink_kind": "other",
+      "sink_detail": "read_websocket 中 data[data_len] … data[data_len + 3] 写入 4 字节 zlib 同步尾（00 00 ff ff）；data 是栈数组 mem 或按 data_len 分配的堆块，没有为这 4 字节留空间",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "分配与栈缓冲区判断都改用 data_len + 4",
+      "build_system": "make",
+      "build_risk": "medium",
+      "build_notes": "漏洞代码只在同时定义 USE_ZLIB 与 MG_EXPERIMENTAL_INTERFACES 时编译，需要自定义编译选项并链接 zlib",
+      "decision": "accept",
+      "decision_reason": "WebSocket 帧头里的负载长度决定 4 字节 zlib 尾写在哪里，缓冲区没有为它留空间；修复提交按内容对应，其父提交中确认存在公告描述的越界写",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 与 VulnCheck 公告（均已取回）只写受影响版本为提交 4a4f0c95 及之前，引用仓库主页，未给修复提交。d110e873（2026-04-19，\"Fix memory allocation condition for websocket payload\"）是 read_websocket 中唯一与 4 字节尾部写入对应的修复，已确认其父提交中存在公告描述的越界写。写入内容是常量，越界位置由帧长度决定。 2026-12-07 复核：公告没有给修复提交，对应关系属于推断。漏洞代码只在定义 USE_ZLIB 与 MG_EXPERIMENTAL_INTERFACES 时编译，构建时需要打开这两个选项。",
+      "language": "C"
+    },
+    {
+      "id": "procd-cve-2026-30874",
+      "project": "procd (OpenWrt)",
+      "family": "procd",
+      "advisory_ids": [
+        "CVE-2026-30874",
+        "GHSA-jw28-hxcm-j934"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30874",
+        "https://github.com/openwrt/openwrt/security/advisories/GHSA-jw28-hxcm-j934"
+      ],
+      "repo_url": "https://github.com/openwrt/procd.git",
+      "fix_commits": [
+        "e08cdc8562f55b9ac228a21f3f7605a18c522b81"
+      ],
+      "before_commit": "afa4391d9cbb0706bbae9c8345436fa6d99c3013",
+      "cwe": "CWE-78",
+      "vulnerable_functions": [
+        {
+          "file": "hotplug-dispatch.c",
+          "function": "hotplug_call"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "ubus 方法处理函数 hotplug_call 收到的消息中 env 数组的各字符串（blobmsg_get_string(cur)）",
+      "sink_kind": "other",
+      "sink_detail": "过滤后的字符串被加入新环境并用于执行 /etc/hotplug.d 下的脚本；过滤用 strcmp(enve, \"PATH\") 比较整串，永远不匹配，PATH=... 得以注入",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "strcmp(enve, \"PATH\") 改为 strncmp(enve, \"PATH=\", 5)",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "CMakeLists.txt；依赖 libubox、ubus、uci、udebug、json-c",
+      "decision": "needs_review",
+      "decision_reason": "属于环境变量注入（NVD 标 CWE-74），协议允许的 CWE 中没有对应项；汇点是设置子进程环境而不是命令字符串。数据流清楚、补丁一行，若基准愿意把环境变量设置建模为汇点可考虑收录",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 直接引用该提交；提交说明 \"Fixes: TOB-OWRT-4\"。cwe 字段填 CWE-78 只是允许值中最接近的一项，实际分类是环境变量注入。取值函数 blobmsg_get_string 属 libubox 包装函数。GHSA 页面正文未单独取回（编号来自 NVD 引用与 openwrt 仓库公告列表）。",
+      "language": "C"
+    },
+    {
+      "id": "opennds-cve-2023-41101",
+      "project": "openNDS",
+      "family": "opennds",
+      "advisory_ids": [
+        "CVE-2023-41101"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-41101"
+      ],
+      "repo_url": "https://github.com/openNDS/openNDS.git",
+      "fix_commits": [
+        "c294cf30e0a2512062c66e6becb674557b4aed8d"
+      ],
+      "before_commit": "5e04ea1f4a87e560dc840f38a0507847ca502e56",
+      "cwe": "CWE-122",
+      "vulnerable_functions": [
+        {
+          "file": "src/http_microhttpd.c",
+          "function": "get_query"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "HTTP GET 请求的查询串各参数（经 libmicrohttpd 收集到 elements[]）",
+      "sink_kind": "string_copy",
+      "sink_detail": "get_query 中 strncpy(*query + j, elements[i], length - j) 以及对 query_str 的 strncat，缓冲区按 QUERYMAXLEN 分配，未校验查询串总长度",
+      "wrapper_involved": "unknown",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前增加 length + j < QUERYMAXLEN 判断，超长则忽略；同一提交还在 show_preauthpage 增加空查询串检查并有大段重新缩进",
+      "build_system": "make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile，依赖 libmicrohttpd",
+      "decision": "accept",
+      "decision_reason": "HTTP GET 查询串各参数的累计长度没有与 QUERYMAXLEN 比较就复制进定长缓冲区；补丁在 get_query 里加了 length + j < QUERYMAXLEN 的检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 直接引用该提交，提交标题含 CVE-2023-41101。NVD 说明 9.x 及更早是栈溢出、10.x 是堆溢出；此处取 10.x 主干。补丁已读，但未能确认精确汇点。提示：其他小组可能也收录了 openNDS。 2026-12-07 复核：忽略空白后重读补丁：实质改动是 get_query 里新增累计长度检查、去掉原来的截断逻辑，以及 show_preauthpage 对空查询串返回错误；其余是缩进和调试输出。taint_shape 由 unclear 改为 needs_barrier。",
+      "language": "C"
+    },
+    {
+      "id": "uhttpd-cve-2019-19945",
+      "project": "uhttpd (OpenWrt)",
+      "family": "uhttpd",
+      "advisory_ids": [
+        "CVE-2019-19945"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-19945",
+        "https://openwrt.org/advisory/2020-01-13-1"
+      ],
+      "repo_url": "https://git.openwrt.org/project/uhttpd.git",
+      "fix_commits": [
+        "5f9ae5738372aaa3a6be2f0a278933563d3f191a"
+      ],
+      "before_commit": "6b03f9605323df23d12e3876feb466f53f8d50c4",
+      "cwe": "CWE-125",
+      "vulnerable_functions": [
+        {
+          "file": "client.c",
+          "function": "client_parse_header"
+        },
+        {
+          "file": "client.c",
+          "function": "client_poll_post_data"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "HTTP Content-Length 请求头，经 strtoul 赋给有符号的 r->content_length",
+      "sink_kind": "memory_read",
+      "sink_detail": "负的 content_length 作为读取长度传给 ustream_consume，使 ustream 内部缓冲区指针失效，之后发生越界读并崩溃",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "赋值后拒绝负的 content_length",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "CMakeLists.txt；依赖 libubox、ubus、json-c，可选 Lua 与 ustream-ssl",
+      "decision": "accept",
+      "decision_reason": "HTTP Content-Length 请求头的值作为读取长度到达 ustream_consume，负值造成越界读；补丁只加了拒绝负值的检查。2026-12-07 起越界读（CWE-125）列入收录范围",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "cwe 字段填的是允许值中最接近的一项，实际为越界读。OpenWrt 公告正文取自 web.archive.org 存档（openwrt.org 有机器人验证）；公告不给提交号，提交说明与公告描述逐句一致。 2026-12-07 复核：重读补丁（client.c 两处各加一个 content_length < 0 的条件）。原记录的 taint_shape 为 no，理由是“没有写操作”；按读操作判断，外部值到达读取长度，修复只加检查，改为 needs_barrier。cwe 由占位值 CWE-787 改为 CWE-125。",
+      "language": "C"
+    },
+    {
+      "id": "opkg-cve-2020-7982",
+      "project": "opkg (OpenWrt fork)",
+      "family": "opkg",
+      "advisory_ids": [
+        "CVE-2020-7982"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-7982",
+        "https://openwrt.org/advisory/2020-01-31-1"
+      ],
+      "repo_url": "https://github.com/openwrt/opkg-lede.git",
+      "fix_commits": [
+        "c09fe2098718807ddbca13ee36e3e38801822946"
+      ],
+      "before_commit": "80d161eb5b95ceb51db989196405eaa00950e03b",
+      "cwe": "CWE-787",
+      "vulnerable_functions": [
+        {
+          "file": "libopkg/file_util.c",
+          "function": "checksum_hex2bin"
+        }
+      ],
+      "source_kind": "file",
+      "source_detail": "已签名软件包索引中的 SHA256sum 字段字符串",
+      "sink_kind": "other",
+      "sink_detail": "checksum_hex2bin 跳过前导空白时没有推进实际使用的指针，解码循环立即结束，返回长度为 0 的校验和，校验被跳过",
+      "wrapper_involved": "no",
+      "taint_shape": "no",
+      "fix_kind": "在跳过空白之后再给解析指针 s 赋值",
+      "build_system": "cmake",
+      "build_risk": "low",
+      "build_notes": "CMakeLists.txt",
+      "decision": "reject",
+      "decision_reason": "解析逻辑错误导致完整性校验被绕过（NVD 标 CWE-345/CWE-754），没有危险汇点，不是污点形态",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "cwe 字段只是为了满足取值约束，实际不是内存破坏。OpenWrt 公告（存档）写明修复包版本为 2020-01-25-c09fe209，与该提交对应。",
+      "language": "C"
+    },
+    {
+      "id": "mongoose-cve-2019-12951",
+      "project": "Mongoose (Cesanta)",
+      "family": "mongoose",
+      "advisory_ids": [
+        "CVE-2019-12951"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-12951"
+      ],
+      "repo_url": "https://github.com/cesanta/mongoose.git",
+      "fix_commits": [
+        "b3e0f780c34cea88f057a62213c012aa88fe2deb"
+      ],
+      "before_commit": "2bdbfc27f6d5509f8978417d7c4cd8b79b43bb32",
+      "cwe": "CWE-125",
+      "vulnerable_functions": [
+        {
+          "file": "src/mg_mqtt.c",
+          "function": "parse_mqtt"
+        },
+        {
+          "file": "mongoose.c",
+          "function": "parse_mqtt"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "接收缓冲区 io 中的 MQTT 报文，变长长度字段决定 end 指针",
+      "sink_kind": "memory_read",
+      "sink_detail": "parse_mqtt 在 PUBACK/SUBACK 等分支用 getu16(p) 读取报文标识符时未检查剩余长度，越过堆缓冲区末尾读 2 字节",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "改用报文末尾指针比较，并在 getu16 前检查 end - p >= 2",
+      "build_system": "make",
+      "build_risk": "low",
+      "build_notes": "该版本顶层没有构建文件，合并文件 mongoose.c 加 examples 下的 Makefile",
+      "decision": "accept",
+      "decision_reason": "收到的 MQTT 报文在 parse_mqtt 中被读过实际收到的字节：getu16(p) 读 2 字节前没有检查剩余长度；补丁加了 end - p < 2 的检查并改用报文末尾指针比较。2026-12-07 起越界读（CWE-125）列入收录范围",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 直接引用该提交。同类情况：CVE-2023-2905（PR #2274，提交 aed7b6b37ae189680dce9f5d444c90b4dc8df7a2）读过补丁后同样是 MQTT 变长整数解码越界读，未单独建记录。CVE-2020-25756（issue #1135）与 CVE-2020-25887（issue #1140）NVD 未给修复提交，未继续追查。2026 年的 CVE-2026-5244/5245 共用一个标题为 \"patch\" 的 13 文件大提交（0d882f1b43ff2308b7486a56a9d60cd6dba8a3f1），补丁不集中，未收录。 2026-12-07 复核：重读补丁。原记录的 taint_shape 为 no，理由是“没有写操作或复制汇点”；按读操作判断，报文数据到达读取位置，修复只加检查，改为 needs_barrier。这里越界的是一次固定 2 字节的读，位置不由报文中的某个数值直接决定。cwe 由 CWE-122 改为 CWE-125。",
+      "language": "C"
+    },
+    {
+      "id": "goahead-cve-2017-17562",
+      "project": "GoAhead (Embedthis)",
+      "family": "goahead",
+      "advisory_ids": [
+        "CVE-2017-17562"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-17562"
+      ],
+      "repo_url": "https://github.com/embedthis/goahead.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "按 NVD 描述：HTTP 请求参数名与值被用来初始化 CGI 子进程的环境变量（cgi.c 的 cgiHandler）",
+      "sink_kind": "other",
+      "sink_detail": "按 NVD 描述：CGI 子进程环境变量（如 LD_PRELOAD）；未能读到补丁，未核实",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未核实",
+      "build_system": "unknown",
+      "build_risk": "high",
+      "build_notes": "未评估",
+      "decision": "reject",
+      "decision_reason": "NVD 引用的修复提交 6f786c123196eb622625a920d54048629a7caa74 在当前公开仓库中已不存在，无法确认修复提交和修复前版本",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "embedthis/goahead 现在只有 216 个提交，最早到 2024-12（v6.0.4），历史被重写；git fetch 该 SHA 返回 \"not our ref\"，GitHub 上该提交的 .patch 地址返回 404。因此 2024 年以前的 GoAhead 编号（CVE-2021-42342、CVE-2014-9707、CVE-2017-1000470/1000471、CVE-2019-5096 等）都无法在官方仓库定位修复提交。另外该漏洞属于环境变量注入，协议允许的 CWE 中没有对应项，cwe 字段仅为占位。仓库里 2026 年的安全修复是多个大提交，日志里出现的 CVE-2026-1158xx 编号未在 NVD 核对，未收录。",
+      "language": "C"
+    },
+    {
+      "id": "monkey-cve-2013-3843",
+      "project": "Monkey HTTP Server",
+      "family": "monkey",
+      "advisory_ids": [
+        "CVE-2013-3843"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2013-3843"
+      ],
+      "repo_url": "https://github.com/monkey/monkey.git",
+      "fix_commits": [
+        "e3e7c57796e43512252b36af5cfcc651ef74ff36"
+      ],
+      "before_commit": "f073796eb48f55637c96c2f37029b54d9a5892c4",
+      "cwe": "CWE-121",
+      "vulnerable_functions": [
+        {
+          "file": "src/mk_request.c",
+          "function": "mk_request_header_toc_parse"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "HTTP 请求头文本（畸形的、没有值的头部行）",
+      "sink_kind": "other",
+      "sink_detail": "NVD 称 mk_request_header_process 中栈溢出；补丁改的是头部目录（ToC）解析函数的整体逻辑，看不到对应的复制汇点",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "重写 mk_request_header_toc_parse，增加冒号与 CRLF 校验，畸形头部返回 400",
+      "build_system": "custom configure",
+      "build_risk": "medium",
+      "build_notes": "2013 年代码，自带 configure 脚本（非 autotools）",
+      "decision": "reject",
+      "decision_reason": "修复是解析器重写而不是针对某个复制操作的边界修正，无法从补丁确定漏洞汇点和污点路径；提交与编号的对应也只能通过票据号 #182 间接确认",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用 bugs.monkey-project.com/ticket/182 与 GitHub issue #88，未直接给提交。提交 e3e7c577（master）与 2ba47cddf062cfc722c6c2611b6aa907e377a5da（另一分支上内容相同）标题均为 \"Fix #182: DoS bug on headers parser.\"。",
+      "language": "C"
+    },
+    {
+      "id": "mini-httpd-cve-2018-18778",
+      "project": "ACME mini_httpd",
+      "family": "mini_httpd",
+      "advisory_ids": [
+        "CVE-2018-18778"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-18778"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-22",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "按 NVD 描述：远程用户可读取任意文件；细节未核实",
+      "sink_kind": "file_path",
+      "sink_detail": "未核实",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未核实",
+      "build_system": "make",
+      "build_risk": "medium",
+      "build_notes": "未评估",
+      "decision": "reject",
+      "decision_reason": "上游只发布 tar 包，没有公开的 git 仓库，NVD 也只引用项目主页，无法定位修复提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "NVD 描述只有一句 \"lets remote users read arbitrary files\"，CWE 标为 CWE-200。同项目的 CVE-2017-17663（htpasswd 溢出，mini_httpd/thttpd 共有）同样只有 acme.com 的更新说明，没有提交。",
+      "language": "C"
+    },
+    {
+      "id": "gsoap-cve-2017-9765",
+      "project": "Genivia gSOAP",
+      "family": "gsoap",
+      "advisory_ids": [
+        "CVE-2017-9765"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-9765"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-121",
+      "language": "C++",
+      "vulnerable_functions": [],
+      "source_kind": "network_recv",
+      "source_detail": "按 NVD 描述：超大的 XML 文档；细节未核实",
+      "sink_kind": "other",
+      "sink_detail": "按 NVD 描述：soap_get 中整数溢出导致栈缓冲区溢出；未读到补丁",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未核实",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "未评估",
+      "decision": "reject",
+      "decision_reason": "NVD 只引用厂商公告和变更日志，gSOAP 以源码包形式在 SourceForge 发布，没有可定位的公开 git 修复提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "未去寻找第三方镜像仓库。language 字段未核实（运行库 stdsoap2 同时以 C 和 C++ 形式提供）。"
+    },
+    {
+      "id": "boa-cve-2017-9833",
+      "project": "Boa",
+      "family": "boa",
+      "advisory_ids": [
+        "CVE-2017-9833"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-9833"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-22",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "按 NVD 描述：/cgi-bin/wapopen 的 GET 参数 FILECAMERA",
+      "sink_kind": "file_path",
+      "sink_detail": "未核实；代码不在 Boa 源码中",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "无",
+      "build_system": "unknown",
+      "build_risk": "high",
+      "build_notes": "未评估",
+      "decision": "reject",
+      "decision_reason": "NVD 条目自己注明这是系统集成商的问题：Boa 不包含 wapopen 程序，也没有读取 FILECAMERA 的代码；漏洞代码不开源，也没有修复提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "Boa 上游没有公开 git 历史。",
+      "language": "C"
+    }
+  ]
+}

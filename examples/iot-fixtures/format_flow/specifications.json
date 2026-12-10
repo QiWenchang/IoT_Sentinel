@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fixture.input", "function": "fixture_input", "role": "source",
+    "cwe_ids": ["CWE-22"],
+    "access": {"kind": "return", "direction": "output", "indirection": 1},
+    "origin": "manual", "evidence": ["Fixture-designated input; not necessarily network data."],
+    "confidence": 1.0, "trust_boundary": "fixture"
+  },
+  {
+    "id": "fixture.path", "function": "fopen", "role": "sink",
+    "cwe_ids": ["CWE-22"],
+    "access": {"kind": "argument", "index": 0, "direction": "input", "indirection": 1},
+    "origin": "manual", "evidence": ["fopen uses argument 0 as a path."],
+    "confidence": 1.0, "trust_boundary": "not_applicable"
+  }
+]

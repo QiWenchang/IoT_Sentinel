@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "nuttx-apps-login-c02683e28296",
+  "project": "Apache NuttX apps",
+  "family": "nuttx-apps",
+  "advisory_ids": [
+    "COMMIT-c02683e28296"
+  ],
+  "advisory_urls": [
+    "https://github.com/apache/nuttx-apps/commit/c02683e2829644b1fc69d1335aee252e59f758fe"
+  ],
+  "repo_url": "https://github.com/apache/nuttx-apps.git",
+  "cwe": "CWE-798",
+  "language": "C",
+  "split": "test",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "608f13fd4be86e8538e26ac855dedc5d4545cbd1"
+    },
+    "after": {
+      "commit": "c02683e2829644b1fc69d1335aee252e59f758fe"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "NuttX simulator (sim:nsh) with the apps snapshot as the source root. Needs the NuttX OS tree (github.com/apache/nuttx at 840df9ca91a9f11d5eb6ad8f1d19731663acb1da) as the sibling directory nuttx-<snapshot>, and kconfig-frontends and genromfs extracted into $IOT_BENCH_SYSROOT/nuttx-apps-login-c02683e28296. Before: console and telnet login in fixed-credential mode (CONFIG_NSH_LOGIN_FIXED, user name and password set by the script because the tree has no default password); the OS tree already refuses that mode, so the script overrides its check (_PASSWD_ENFORCE=). After: password-file mode with its crypto dependencies. CONFIG_SCHED_USER_IDENTITY is on in both so that nsh_identity.c is compiled."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "nshlib/nsh_login.c",
+        "function": "nsh_login"
+      },
+      {
+        "file": "nshlib/nsh_telnetlogin.c",
+        "function": "nsh_telnetlogin"
+      },
+      {
+        "file": "nshlib/nsh_identity.c",
+        "function": "nsh_verify_credentials"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "nshlib/nsh_login.c",
+          "function": "nsh_login",
+          "start_line": 148,
+          "end_line": 281
+        },
+        {
+          "file": "nshlib/nsh_telnetlogin.c",
+          "function": "nsh_telnetlogin",
+          "start_line": 151,
+          "end_line": 286
+        },
+        {
+          "file": "nshlib/nsh_identity.c",
+          "function": "nsh_verify_credentials",
+          "start_line": 161,
+          "end_line": 176
+        }
+      ],
+      "after": [
+        {
+          "file": "nshlib/nsh_login.c",
+          "function": "nsh_login",
+          "start_line": 148,
+          "end_line": 278
+        },
+        {
+          "file": "nshlib/nsh_telnetlogin.c",
+          "function": "nsh_telnetlogin",
+          "start_line": 151,
+          "end_line": 283
+        },
+        {
+          "file": "nshlib/nsh_identity.c",
+          "function": "nsh_verify_credentials",
+          "start_line": 161,
+          "end_line": 173
+        }
+      ]
+    },
+    "basis": "The login functions from which fix commit c02683e28296 removes the fixed-credential mode; cmd_useradd and cmd_passwd, which only gain an error message, are not labelled. A function-level location proxy."
+  },
+  "source_kind": "constant",
+  "source_detail": "编译期配置 CONFIG_NSH_LOGIN_USERNAME / CONFIG_NSH_LOGIN_PASSWORD",
+  "sink_kind": "credential",
+  "sink_detail": "登录函数用 strcmp 把输入的用户名和口令与编译进固件的固定值比较",
+  "wrapper_involved": "no",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": false,
+  "notes": "无 CVE，以修复提交标识。修复前的树已不带默认口令（更早的提交 608f13fd4be8 去掉了默认值），因此构建时口令由脚本设定；固定凭据经配置宏进入代码，宏定义在 OS 树生成的 config.h 中，位于源码根之外。"
+}

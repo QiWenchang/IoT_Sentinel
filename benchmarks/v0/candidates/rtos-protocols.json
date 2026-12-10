@@ -1,0 +1,1241 @@
+{
+  "schema_version": 1,
+  "group": "rtos-protocols",
+  "candidates": [
+    {
+      "id": "contiki-ng-cve-2026-81503",
+      "project": "Contiki-NG",
+      "family": "contiki-ng",
+      "advisory_ids": [
+        "CVE-2026-81503",
+        "GHSA-fm37-p9mr-558p"
+      ],
+      "advisory_urls": [
+        "https://github.com/contiki-ng/contiki-ng/security/advisories/GHSA-fm37-p9mr-558p"
+      ],
+      "repo_url": "https://github.com/contiki-ng/contiki-ng.git",
+      "fix_commits": [
+        "51430fd57f54d67e3ae7c6278f7fd0c872effb02"
+      ],
+      "before_commit": "0ff13c5c6ffbf64959798fc490666afd0fc93090",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "os/net/routing/rpl-lite/rpl-icmp6.c",
+          "function": "dao_input"
+        }
+      ],
+      "source_kind": "other",
+      "source_detail": "全局报文缓冲区 uip_buf：dao_input 通过宏 UIP_ICMP_PAYLOAD 取得收到的 ICMPv6 DAO 报文，DAO Target 选项的前缀长度 buffer[i + 3]（0–255）",
+      "sink_kind": "memory_copy",
+      "sink_detail": "dao_input 中 memcpy(&dao.prefix, buffer + i + 4, (dao.prefixlen + 7) / CHAR_BIT)，dao 是栈上的 struct rpl_dao，prefix 为 16 字节",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前拒绝 prefixlen > 8 * sizeof(dao.prefix)",
+      "build_system": "GNU make（Contiki-NG 构建系统）",
+      "build_risk": "low",
+      "build_notes": "RPL-Lite 是默认路由协议，在 examples 下 make TARGET=native 用主机 gcc 即可编入 rpl-icmp6.c；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文中的一字节长度直接决定向 16 字节栈字段的 memcpy 长度，补丁只加 5 行上界检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告页写明修复提交 51430fd57 与 PR #3196，本地 git show 确认。查询 NVD 时该 CVE 编号返回 0 条（尚未收录），CVE 编号取自 GitHub 公告页。"
+    },
+    {
+      "id": "contiki-ng-cve-2021-32771",
+      "project": "Contiki-NG",
+      "family": "contiki-ng",
+      "advisory_ids": [
+        "CVE-2021-32771",
+        "GHSA-jqjf-v7v9-xp6w"
+      ],
+      "advisory_urls": [
+        "https://github.com/contiki-ng/contiki-ng/security/advisories/GHSA-jqjf-v7v9-xp6w",
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-32771"
+      ],
+      "repo_url": "https://github.com/contiki-ng/contiki-ng.git",
+      "fix_commits": [
+        "587ae59956e00316fd44fd7072ac3a6a07b4b20f"
+      ],
+      "before_commit": "f608483c5c32ff36807ef562486feb2bfd8ce89a",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "os/net/routing/rpl-classic/rpl-icmp6.c",
+          "function": "dao_input_storing"
+        },
+        {
+          "file": "os/net/routing/rpl-classic/rpl-icmp6.c",
+          "function": "dao_input_nonstoring"
+        }
+      ],
+      "source_kind": "other",
+      "source_detail": "全局报文缓冲区 uip_buf（buffer = UIP_ICMP_PAYLOAD）：DAO 报文 Target 选项的前缀长度 buffer[i + 3]",
+      "sink_kind": "memory_copy",
+      "sink_detail": "两个函数中 memcpy(&prefix, buffer + i + 4, (prefixlen + 7) / CHAR_BIT)，prefix 是栈上的 uip_ipaddr_t（16 字节）",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前检查 prefixlen <= 128 且选项不越过报文末尾",
+      "build_system": "GNU make（Contiki-NG 构建系统）",
+      "build_risk": "medium",
+      "build_notes": "需要 MAKE_ROUTING=MAKE_ROUTING_RPL_CLASSIC 才编入 rpl-classic；native 目标用主机 gcc。存储模式/非存储模式由配置决定哪一个函数可达；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文长度字节未经检查直接作为栈上 memcpy 的长度，公告贴出了漏洞代码，补丁只加检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告指向 PR #1615；本地合并提交 ae1218f4c607ef22a43f457677c63e7e9c2b5a88 的第二父提交即本修复提交（PR 内唯一提交）。"
+    },
+    {
+      "id": "contiki-ng-cve-2022-36054",
+      "project": "Contiki-NG",
+      "family": "contiki-ng",
+      "advisory_ids": [
+        "CVE-2022-36054",
+        "GHSA-c36p-vhwg-244c"
+      ],
+      "advisory_urls": [
+        "https://github.com/contiki-ng/contiki-ng/security/advisories/GHSA-c36p-vhwg-244c"
+      ],
+      "repo_url": "https://github.com/contiki-ng/contiki-ng.git",
+      "fix_commits": [
+        "c76aa9bc91f1b32e4250b0281d4262f28ee8e49b"
+      ],
+      "before_commit": "f608483c5c32ff36807ef562486feb2bfd8ce89a",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "os/net/ipv6/sicslowpan.c",
+          "function": "input"
+        }
+      ],
+      "source_kind": "other",
+      "source_detail": "全局 packetbuf：input() 用 packetbuf_dataptr()/packetbuf_datalen() 取得链路层收到的 6LoWPAN 帧，packetbuf_payload_len = packetbuf_datalen() - packetbuf_hdr_len",
+      "sink_kind": "memory_copy",
+      "sink_detail": "input 中 memcpy((uint8_t *)buffer + uncomp_hdr_len, packetbuf_ptr + packetbuf_hdr_len, packetbuf_payload_len)，buffer 为全局 uip_buf（UIP_BUFSIZE）或首分片缓冲区 frag_info[].first_frag",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前检查 uncomp_hdr_len + packetbuf_payload_len <= buffer_size",
+      "build_system": "GNU make（Contiki-NG 构建系统）",
+      "build_risk": "medium",
+      "build_notes": "sicslowpan.c 位于 os/net/ipv6 模块；native 目标是否把它作为 NETSTACK_NETWORK 实际接入收包路径未核实（cooja 目标一定会）。只要求编译进目标则 native 即可；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "收到的帧长度决定向固定大小缓冲区的 memcpy，补丁只加 4 行长度检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "来源经项目的 packetbuf 访问函数（packetbuf_dataptr/packetbuf_datalen），故 wrapper_involved=yes。公告指向 PR #1647；仓库里有两个标题含 #1647 的合并提交，属于本公告的是 2dfbaee0a1e394e7709f7b71a3c9b7d05f2cf1bf（nvt/check-space-for-payload），其第二父提交即本修复提交。"
+    },
+    {
+      "id": "riot-cve-2024-31225",
+      "project": "RIOT OS",
+      "family": "riot",
+      "advisory_ids": [
+        "CVE-2024-31225",
+        "GHSA-2572-7q7c-3965"
+      ],
+      "advisory_urls": [
+        "https://github.com/RIOT-OS/RIOT/security/advisories/GHSA-2572-7q7c-3965",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-31225"
+      ],
+      "repo_url": "https://github.com/RIOT-OS/RIOT.git",
+      "fix_commits": [
+        "9820a658468aa692c7d1f1914a5539f778b34b09"
+      ],
+      "before_commit": "f16761892b80357bf74442022b4a99494c60e43d",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "sys/net/application_layer/cord/lc/cord_lc.c",
+          "function": "_on_rd_init"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "gcoap 响应回调 _on_rd_init(memo, pdu, remote) 的参数 pdu：CoAP 响应的 pdu->payload 与 pdu->payload_len（来自远端资源目录服务器）",
+      "sink_kind": "memory_copy",
+      "sink_detail": "_on_rd_init 中 memcpy(_result_buf, pdu->payload, pdu->payload_len)，_result_buf 指向调用者传给 cord_lc_rd_init 的定长缓冲区，随后还写入 _result_buf[_result_buf_len] = 0",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前把长度截断到缓冲区大小（_result_buf_len 记录的容量）",
+      "build_system": "GNU make（RIOT 构建系统）",
+      "build_risk": "medium",
+      "build_notes": "examples 下的 cord_lc 示例可用 BOARD=native 构建；该提交时期 native 板是 32 位，需要 gcc-multilib；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "回调参数里的响应负载长度直接决定向定长缓冲区的 memcpy，公告贴出了漏洞行，补丁集中在一个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告与 NVD 都没有给出修复提交（NVD 写“尚未修补”）。修复提交是按公告指出的文件、函数和漏洞行在 git log 中定位的：9820a65846（PR #20547，合并提交 00c30acf55）给同一处 memcpy 加了长度截断，提交说明没有引用公告编号。对应关系属于推断，建议复核。"
+    },
+    {
+      "id": "riot-cve-2025-66647",
+      "project": "RIOT OS",
+      "family": "riot",
+      "advisory_ids": [
+        "CVE-2025-66647",
+        "GHSA-wh3v-q6vr-j79r"
+      ],
+      "advisory_urls": [
+        "https://github.com/RIOT-OS/RIOT/security/advisories/GHSA-wh3v-q6vr-j79r",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-66647"
+      ],
+      "repo_url": "https://github.com/RIOT-OS/RIOT.git",
+      "fix_commits": [
+        "d64dcbb71ff14aa57a22973a0599b1268c3e8843"
+      ],
+      "before_commit": "55564abb5da24a4057c20428dbbe6da90f0d91f4",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "sys/net/gnrc/network_layer/ipv6/ext/frag/gnrc_ipv6_ext_frag.c",
+          "function": "gnrc_ipv6_ext_frag_reass"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "函数参数 gnrc_pktsnip_t *pkt：GNRC 协议栈递交的带分片扩展头的 IPv6 报文，pkt->size 与 pkt->data 由对端控制（不是注册回调，而是以参数形式传入的报文缓冲）",
+      "sink_kind": "memory_copy",
+      "sink_detail": "gnrc_ipv6_ext_frag_reass 中 memcpy(rbuf->pkt->data, pkt->data, pkt->size)，rbuf->pkt 是先前按较短分片分配的重组缓冲（gnrc_pktbuf）",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前检查 rbuf->pkt->size >= pkt->size，否则丢弃",
+      "build_system": "GNU make（RIOT 构建系统）",
+      "build_risk": "medium",
+      "build_notes": "需要启用模块 gnrc_ipv6_ext_frag（tests 下有对应测试应用），BOARD=native64/native32 用主机 gcc；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "第二个 offset=0 分片的长度决定向较小重组缓冲的 memcpy，补丁只加 5 行大小检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告正文没有给出提交号；按公告引用的源码位置定位到 master 上的 d64dcbb71f（PR #21937，合并提交 f19f1c6063），2025.10 发布分支上的回移提交为 1fff756741。该 PR 另有提交 8af2f50a7d 处理空分片（另一问题），未列入。"
+    },
+    {
+      "id": "riot-cve-2023-33975",
+      "project": "RIOT OS",
+      "family": "riot",
+      "advisory_ids": [
+        "CVE-2023-33975",
+        "GHSA-f6ff-g7mh-58q4"
+      ],
+      "advisory_urls": [
+        "https://github.com/RIOT-OS/RIOT/security/advisories/GHSA-f6ff-g7mh-58q4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-33975"
+      ],
+      "repo_url": "https://github.com/RIOT-OS/RIOT.git",
+      "fix_commits": [
+        "1aeb90ee5555ae78b567a6365ae4ab71bfd1404b"
+      ],
+      "before_commit": "e690ef4c1298d90bc323b765c000bb090544fb9f",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "sys/net/gnrc/network_layer/sixlowpan/frag/rb/gnrc_sixlowpan_frag_rb.c",
+          "function": "_rbuf_add"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "函数参数 gnrc_pktsnip_t *pkt：收到的 6LoWPAN 分片（SFR RFRAG），datagram_size 与 frag_size 都从 pkt->data 的分片头解析（以参数形式传入的报文缓冲）",
+      "sink_kind": "memory_copy",
+      "sink_detail": "_rbuf_add 中 memcpy(((uint8_t *)entry.rbuf->pkt->data) + offset, data, frag_size)；SFR 首分片路径在大小检查之后又执行 entry.super->datagram_size--，使分片比重组缓冲大 1 字节",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在 datagram_size-- 之后补一次 frag_size > datagram_size 检查",
+      "build_system": "GNU make（RIOT 构建系统）",
+      "build_risk": "medium",
+      "build_notes": "需要模块 gnrc_sixlowpan_frag_sfr；2023 年的 native 板为 32 位，需要 gcc-multilib；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文里的数据报长度与分片长度到达 memcpy，NVD 直接给出修复提交，补丁只在一个函数内加检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "溢出只有 1 字节，且只在 SFR 首分片路径触发；路径上已有一处长度检查，属于检查不完整。修复提交由 bors 合并（Merge #19680 等）。"
+    },
+    {
+      "id": "freertos-plus-tcp-cve-2026-7426",
+      "project": "FreeRTOS-Plus-TCP",
+      "family": "freertos-plus-tcp",
+      "advisory_ids": [
+        "CVE-2026-7426",
+        "GHSA-97qg-4359-xm3x"
+      ],
+      "advisory_urls": [
+        "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP/security/advisories/GHSA-97qg-4359-xm3x",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-7426"
+      ],
+      "repo_url": "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git",
+      "fix_commits": [
+        "ee62f8006a98fb89e9dec3c4ca5fc3cf5b3662e7"
+      ],
+      "before_commit": "d210ba006ac2d5ee0815dc385bfecdcc6b566479",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "source/FreeRTOS_RA.c",
+          "function": "vReceiveRA"
+        },
+        {
+          "file": "source/FreeRTOS_ND.c",
+          "function": "FreeRTOS_CreateIPv6Address"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "vReceiveRA(pxNetworkBuffer) 的参数：收到的 ICMPv6 Router Advertisement 报文缓冲 pxNetworkBuffer->pucEthernetBuffer，其中前缀选项的 ucPrefixLength 存入 pxEndPoint->ipv6_settings.uxPrefixLength",
+      "sink_kind": "memory_copy",
+      "sink_detail": "FreeRTOS_CreateIPv6Address 中 memcpy(pxIPAddress->ucBytes, pxPrefix->ucBytes, (uxPrefixLength + 7U) / 8U)，目标为 16 字节地址；之后还有 pxIPAddress->ucBytes[uxIndex] 的越界写",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在 vReceiveRA 与 FreeRTOS_CreateIPv6Address 两处检查前缀长度不超过 128",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "仓库自带 test/build-combination（配合 FreeRTOS-Kernel 子模块在 Linux 上整库编译）和 test/unit-test（CMock）；需要 IPv6+RA 配置；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文中的一字节前缀长度经端点结构体到达 memcpy 长度，提交说明明确描述了这条路径",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告只给出修复版本 V4.4.1/V4.2.6，没有提交号；在 V4.4.0..V4.4.1 之间定位到 ee62f80“Validate RA prefix length bounds”（V4.2.6 分支对应 c6f4a1b）。数据流跨两个函数且中间经过结构体字段和 RA 状态机（xRAProcess_HandleOtherStates 调用 FreeRTOS_CreateIPv6Address），不是单函数内的直接流。父提交 d210ba0 是同批另一个安全修复（RA 选项越界读）。补丁同时改了单元测试文件。"
+    },
+    {
+      "id": "freertos-plus-tcp-cve-2025-5688",
+      "project": "FreeRTOS-Plus-TCP",
+      "family": "freertos-plus-tcp",
+      "advisory_ids": [
+        "CVE-2025-5688",
+        "GHSA-5x4f-fvv8-wr65"
+      ],
+      "advisory_urls": [
+        "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP/security/advisories/GHSA-5x4f-fvv8-wr65"
+      ],
+      "repo_url": "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git",
+      "fix_commits": [
+        "5f8526eb2958eff43c75c29aa55b6741b86feaff"
+      ],
+      "before_commit": "e7033c5dddab7e7c0bdc422d93510136feb4b8f5",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "source/FreeRTOS_DNS_Parser.c",
+          "function": "DNS_ParseDNSReply"
+        },
+        {
+          "file": "source/FreeRTOS_DNS_Parser.c",
+          "function": "DNS_TreatNBNS"
+        },
+        {
+          "file": "source/portable/BufferManagement/BufferAllocation_1.c",
+          "function": "pxGetNetworkBufferWithDescriptor"
+        },
+        {
+          "file": "source/portable/BufferManagement/BufferAllocation_1.c",
+          "function": "pxResizeNetworkBufferWithDescriptor"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "DNS_ParseDNSReply(pucUDPPayloadBuffer, uxBufferLength, ...) 的参数：收到的 LLMNR/mDNS 查询报文及其长度（名字很长时报文接近缓冲区上限）",
+      "sink_kind": "other",
+      "sink_detail": "在收到的报文尾部（xSet.pucByte 处）就地追加应答记录：vSetField16/vSetField32 逐字段写入和 memcpy(&pxAnswer->ulIPAddress, ..., ipSIZE_OF_IPv6_ADDRESS)，使用 BufferAllocation_1 定长缓冲时不检查剩余空间",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "定长缓冲方案下先检查 uxDataLength + uxExtraLength 不超过 MTU+以太网头，并让 BufferAllocation_1 拒绝超长请求",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "只在 BufferAllocation_1 且启用 LLMNR 或 mDNS 的配置下可达，需要定制 FreeRTOSIPConfig；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "收到的 LLMNR/mDNS 查询报文接近缓冲区上限时，在报文尾部追加应答会写出定长缓冲区；补丁加了剩余空间的检查。汇点不是长度受污染的复制调用，这只影响能否检出，不影响是否收录",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告只给版本 4.3.2；V4.3.1..V4.3.2 之间只有该修复提交和一个发布提交，提交标题即“Fix potential out of bounds write (CWE-787) when processing LLMNR or mDNS queries (#1255)”。该提交共改 13 个文件（含 CBMC 证明、单元测试、版本号）。未单独查询 NVD，CVE 编号取自公告页。 2026-12-07 复核：外部报文决定越界写是否发生，符合收录条件；收录与否不看检测器能否检出。"
+    },
+    {
+      "id": "freertos-plus-tcp-cve-2018-16526",
+      "project": "FreeRTOS-Plus-TCP",
+      "family": "freertos-plus-tcp",
+      "advisory_ids": [
+        "CVE-2018-16526"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-16526"
+      ],
+      "repo_url": "https://github.com/FreeRTOS/FreeRTOS-Plus-TCP.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [],
+      "source_kind": "network_recv",
+      "source_detail": "按 NVD 描述：收到的 IP 报文（usGenerateProtocolChecksum / prvProcessIPPacket）",
+      "sink_kind": "other",
+      "sink_detail": "按 NVD 描述：生成协议校验和时越界；未读到补丁，具体汇点未核实",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未定位到独立修复提交",
+      "build_system": "CMake（当前仓库）；2018 年的代码树没有独立构建脚本",
+      "build_risk": "high",
+      "build_notes": "2018 年的 +TCP 代码只是 FreeRTOS 主仓库的一个目录，需要自己拼工程",
+      "decision": "reject",
+      "decision_reason": "找不到可定位的修复提交：2018 年 Zimperium 系列（CVE-2018-16523 至 16528 等）的修复是随 AWS 版本整体同步进仓库的",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "NVD 记录已取回，参考链接只有 Zimperium 博客和 amazon-freertos v1.3.2 的 CHANGELOG，没有提交。FreeRTOS-Plus-TCP 仓库在 2018-06 至 2019-02 之间只有 6 个提交，其中 e827175590（2018-06-13，“Sync with TCP version from AWS”）和 95f7e279cc（2018-08-30，“Fix mixed tabs and spaces in the latest TCP patches”）是整体同步或大面积格式改动，无法把单个 CVE 对应到单个提交。同系列其他编号未逐个核实，情况应相同。"
+    },
+    {
+      "id": "libmodbus-cve-2022-0367",
+      "project": "libmodbus",
+      "family": "libmodbus",
+      "advisory_ids": [
+        "CVE-2022-0367"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-0367"
+      ],
+      "repo_url": "https://github.com/stephane/libmodbus.git",
+      "fix_commits": [
+        "b4ef4c17d618eba0adccc4c7d9e9a1ef809fc9b6"
+      ],
+      "before_commit": "bd1c85f2d39cba13c031f019b005f564cf799f3e",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/modbus.c",
+          "function": "modbus_reply"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "modbus_reply(ctx, req, req_length, mb_mapping) 的参数 req：应用用 modbus_receive 收到的 Modbus 请求帧；写起始地址 address_write = (req[offset + 5] << 8) + req[offset + 6]",
+      "sink_kind": "memory_copy",
+      "sink_detail": "MODBUS_FC_WRITE_AND_READ_REGISTERS 分支的逐元素复制循环 mb_mapping->tab_registers[i] = (req[offset + j] << 8) + req[offset + j + 1]，i 从 mapping_address_write 起；mapping_address_write 为负时写到堆上映射表之前",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "把重复的 mapping_address < 0 改成 mapping_address_write < 0（修正复制粘贴错误的边界检查）",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "autogen.sh && configure && make，无外部依赖；tests 下有 unit-test-server 可作可执行目标；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "请求帧中的写地址作为数组下标到达写循环，补丁只改一处比较",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "汇点是下标受污染的逐元素写循环而不是 memcpy 调用；只有映射起始地址 start_registers 非零时下标才会为负。请求数据来自 modbus_receive（内部 recv/read），但进入漏洞函数时是普通参数。"
+    },
+    {
+      "id": "libmodbus-cve-2019-14462",
+      "project": "libmodbus",
+      "family": "libmodbus",
+      "advisory_ids": [
+        "CVE-2019-14462",
+        "CVE-2019-14463"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-14462",
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-14463"
+      ],
+      "repo_url": "https://github.com/stephane/libmodbus.git",
+      "fix_commits": [
+        "5ccdf5ef79d742640355d1132fa9e2abc7fbaefc"
+      ],
+      "before_commit": "076992fb8612c4ac91e393c95b1791429875eae8",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/modbus.c",
+          "function": "modbus_reply"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "modbus_reply 的参数 req：请求帧中的数量字段 nb = (req[offset + 3] << 8) + req[offset + 4]",
+      "sink_kind": "memory_read",
+      "sink_detail": "WRITE_MULTIPLE_COILS / WRITE_MULTIPLE_REGISTERS 分支按 nb 从 req 读数据写入映射表（modbus_set_bits_from_bytes 与寄存器复制循环）；nb 与映射表大小比较过，但没有和请求里的字节计数比较，读越过实际收到的请求",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "增加 nb 与请求中字节计数字段 req[offset + 5] 的一致性检查",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "autogen.sh && configure && make；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "请求帧里的数量字段 nb 决定从 req 读多少；补丁只加一处 nb 与请求中字节计数的比较。2026-12-07 起越界读（CWE-125）列入收录范围，原先搁置的唯一原因不再成立",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "一个提交同时修复两个编号（提交说明写 VD-1301 与 VD-1302）。cwe 字段只能填允许值，这里填 CWE-120 仅为占位，实际是越界读。两个 NVD 记录都已取回；只有 CVE-2019-14462 的参考链接里列出了该提交，CVE-2019-14463 的对应关系来自提交说明里的 VD 编号。 2026-12-07 复核：重读补丁，cwe 由占位值 CWE-120 改为 CWE-125。nb 在修复前已与映射表上限比较过，只是比较的对象不对。"
+    },
+    {
+      "id": "libmodbus-cve-2024-10918",
+      "project": "libmodbus",
+      "family": "libmodbus",
+      "advisory_ids": [
+        "CVE-2024-10918"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-10918",
+        "https://www.nozominetworks.com/labs/vulnerability-advisories-cve-2024-10918"
+      ],
+      "repo_url": "https://github.com/stephane/libmodbus.git",
+      "fix_commits": [
+        "df79a02feb253c0a9a009bcdbb21e47581315111",
+        "d8a971e04d52be16bf405b51d934a30b8aa3f2c3",
+        "81bf713cf029bfa5b5da87b945c1e8817b4398f9"
+      ],
+      "before_commit": "9ffb43a9f6a415d6d3d51e638d16d16a940b14c1",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/modbus.c",
+          "function": "modbus_reply"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "modbus_reply 的参数 req_length：由调用它的应用提供（正常用法是 modbus_receive 的返回值）",
+      "sink_kind": "memory_copy",
+      "sink_detail": "WRITE_SINGLE_COIL / WRITE_SINGLE_REGISTER / MASK_WRITE_REGISTER 分支的 memcpy(rsp, req, req_length)，rsp 是栈上的 MAX_MESSAGE_LENGTH 缓冲区",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "用 compute_response_length_from_request 重新计算应答长度，与 req_length 不一致就返回异常",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "autogen.sh && configure && make；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "modbus_reply 把请求按 req_length 复制进栈上的应答缓冲区；长度由调用它的应用提供，正常用法是 modbus_receive 的返回值，与基准里其他 libmodbus 案例的来源形态相同",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 与 Nozomi 公告都没有提交号（只说升级到 3.1.11）。在 v3.1.10..v3.1.11 之间定位到 df79a02（提交说明写“Thank you Nozomi Networks Labs Advisory for the report”）以及标注“Related to df79a02”的 d8a971e 和 81bf713；三者之间还夹着 5 个无关提交，81bf713 另含后端接口重命名。对应关系属于推断。 2026-12-07 复核：修复提交的对应关系来自提交说明（感谢 Nozomi 的报告）和后两个标注“Related to df79a02”的提交，属于推断；修复后版本取最后一个提交，中间夹着的无关提交只影响修复后快照。"
+    },
+    {
+      "id": "wakaama-cve-2021-41040",
+      "project": "Eclipse Wakaama",
+      "family": "wakaama",
+      "advisory_ids": [
+        "CVE-2021-41040"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41040",
+        "https://github.com/eclipse-wakaama/wakaama/pull/640"
+      ],
+      "repo_url": "https://github.com/eclipse-wakaama/wakaama.git",
+      "fix_commits": [
+        "e440152f72f4d743232a53c03f50f580e887c876",
+        "599fd330538cb499ec1c1463f3765a2a4f4df08c",
+        "31924a94c605cecd8f7c133425e9edc1e2cbed28",
+        "ce2d7ff697d3ab604a785c55ef4eb8376ab57f7a",
+        "ce6f2bccecfb17f763e21d0435bcf86fb64e3ff4",
+        "946b40b661914124c7347c7276b149f368a8d44c",
+        "5a7f7afedcda187cc0e50b7011de4edc599b487f"
+      ],
+      "before_commit": "459ac9217ce3a84de90f3a021686e9d61d2f4c91",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "coap/er-coap-13/er-coap-13.c",
+          "function": "coap_parse_message"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "coap_parse_message(packet, data, data_len) 的参数 data/data_len：收到的 CoAP 数据报",
+      "sink_kind": "memory_read",
+      "sink_detail": "coap_parse_message 中 memcpy(coap_pkt->token, current_option, coap_pkt->token_len) 等按报文字段从 data 复制/读取，未检查是否越过 data + data_len；另有宏 SET_OPTION 在选项号恰为 40 时对 options 位图越界 1 字节",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在解析各处补充对 data_end 的边界检查，并修正 SET_OPTION/IS_OPTION 宏的比较",
+      "build_system": "CMake",
+      "build_risk": "low",
+      "build_notes": "仓库自带 examples 与 tests 的 CMake 工程，Linux 主机直接构建；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "收到的 CoAP 数据报里的字段（token 长度、选项长度）决定从报文里读多少，没有检查是否越过 data + data_len；越界读（CWE-125）自 2026-12-07 起在收录范围内",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 指向 PR #640；用 PR 的 .patch 取得 8 个提交号，全部存在于本地克隆并在 origin 主干上，顺序相连。第 3 个提交 240e413b0f97e94a5b2b478bb1e42bce2e4159ca 只加单元测试，未列入 fix_commits。cwe 填 CWE-120 仅为占位。 2026-12-07 复核：cwe 由占位值 CWE-120 改为 CWE-125。"
+    },
+    {
+      "id": "wakaama-cve-2019-9004",
+      "project": "Eclipse Wakaama",
+      "family": "wakaama",
+      "advisory_ids": [
+        "CVE-2019-9004"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-9004"
+      ],
+      "repo_url": "https://github.com/eclipse-wakaama/wakaama.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [],
+      "source_kind": "network_recv",
+      "source_detail": "按 NVD 描述：发给 lwm2mserver 的带非法选项的 CoAP 报文",
+      "sink_kind": "other",
+      "sink_detail": "无复制类汇点：问题是 er-coap-13.c 处理非法选项时每个报文泄漏 24 字节内存",
+      "wrapper_involved": "unknown",
+      "taint_shape": "no",
+      "fix_kind": "未查找（不入选）",
+      "build_system": "CMake",
+      "build_risk": "low",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "内存泄漏（NVD 记为 CWE-401），不是污点到危险操作的形态",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "任务线索里把它列为 Wakaama 候选；NVD 记录已取回，参考链接只有 issue #425。cwe 字段只能填允许值，CWE-120 仅为占位。"
+    },
+    {
+      "id": "bluez-cve-2023-50230",
+      "project": "BlueZ",
+      "family": "bluez",
+      "advisory_ids": [
+        "CVE-2023-50230"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-50230"
+      ],
+      "repo_url": "https://github.com/bluez/bluez.git",
+      "fix_commits": [
+        "5ab5352531a9cc7058cce569607f3a6831464443"
+      ],
+      "before_commit": "a2d47ef0522663fbd3887d198196647e28d2cf3c",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "obexd/client/pbap.c",
+          "function": "read_version"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "g_obex_apparam_get_bytes(apparam, PRIMARY_COUNTER_TAG / SECONDARY_COUNTER_TAG, &data, &len)：从远端 PBAP 服务器的 OBEX 响应应用参数中取出字节串及其长度",
+      "sink_kind": "memory_copy",
+      "sink_detail": "read_version 中 memcpy(pbap->primary, data, len) 与 memcpy(pbap->secondary, data, len)，目标是堆上 struct pbap_data 里的 16 字节字段（之前的 memcmp 同样越界）",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "只在 len == sizeof(字段) 时比较并复制",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap && configure && make；obexd 需要 glib、dbus、libical 等开发包，configure 选项较多；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "远端提供的 TLV 长度直接作为向定长堆字段 memcpy 的长度，补丁只改两处条件",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 把该提交列为 CVE-2023-50230 的参考链接；NVD 另引用 ZDI-23-1812，该页面本身未取回。漏洞在 obexd 的 PBAP 客户端一侧，需要目标主动连接恶意设备。"
+    },
+    {
+      "id": "bluez-cve-2022-0204",
+      "project": "BlueZ",
+      "family": "bluez",
+      "advisory_ids": [
+        "CVE-2022-0204",
+        "GHSA-479m-xcq5-9g2q"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-0204",
+        "https://github.com/bluez/bluez/security/advisories/GHSA-479m-xcq5-9g2q"
+      ],
+      "repo_url": "https://github.com/bluez/bluez.git",
+      "fix_commits": [
+        "591c546c536b42bef696d027f64aa22434f8c3f0"
+      ],
+      "before_commit": "e79417ed7185b150a056d4eb3a1ab528b91d2fc0",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/shared/gatt-server.c",
+          "function": "prep_write_cb"
+        },
+        {
+          "file": "src/shared/gatt-server.c",
+          "function": "write_cb"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "ATT 请求回调 prep_write_cb(chan, opcode, pdu, length, user_data) 的参数 pdu/length：对端发来的 Prepare Write 请求及其长度、偏移",
+      "sink_kind": "memory_copy",
+      "sink_detail": "经 prep_write_complete_cb -> store_prep_data -> append_prep_data：len = prep_data->length + length 为 uint16_t，累加回绕后 realloc 变小，随后 memcpy(val + prep_data->length, value, length) 堆溢出",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "新增 check_length()，在 write_cb 与 prep_write_cb 中限制 length + offset 不超过 BT_ATT_MAX_VALUE_LEN",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap && configure && make；src/shared 会编入 libshared 和 bluetoothd，需要 glib、dbus、libudev 等开发包；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "回调参数里的请求长度多次累加后到达 realloc/memcpy，公告贴出了溢出代码，提交说明引用了公告",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "包含整数回绕环节（NVD 另记 CWE-190）：单次请求长度本身不大，溢出来自多次 Prepare Write 的累加。汇点所在的 append_prep_data 没有被补丁修改，补丁在两个回调入口加检查。数据流经过异步完成回调 prep_write_complete_cb（pdu 被复制到 pwcd->pdu），不是直线流。"
+    },
+    {
+      "id": "lwip-cve-2026-112062",
+      "project": "lwIP",
+      "family": "lwip",
+      "advisory_ids": [
+        "CVE-2026-112062"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-112062"
+      ],
+      "repo_url": "https://github.com/lwip-tcpip/lwip.git",
+      "fix_commits": [
+        "ab2f69c7d8980c01cdd67ed4b23ac61118ed0205"
+      ],
+      "before_commit": "0c957ec03054eb6c8205e9c9d1d05d90ada3898c",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/apps/mdns/mdns.c",
+          "function": "mdns_handle_response"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "mdns_handle_response(pkt, netif) 的参数 pkt：UDP 接收回调递交的 mDNS 响应（pkt->pbuf），应答记录的 ans.rd_length 由报文解析得到",
+      "sink_kind": "memory_copy",
+      "sink_detail": "mdns_handle_response 中 data.dom.length = ans.rd_length - off; memcpy(&data.dom, (const char *)p->payload + offset + off, data.dom.length)，data.dom 是栈上的 struct mdns_domain（name 为 256 字节）",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "长度截断到 MDNS_DOMAIN_MAXLEN、拒绝 rd_length < off，并改用 pbuf_copy_partial 复制",
+      "build_system": "CMake / Makefile（contrib/ports/unix）",
+      "build_risk": "medium",
+      "build_notes": "需要 LWIP_MDNS_RESPONDER 与 LWIP_MDNS_SEARCH 打开；test/unit 下有 mdns 单元测试，contrib/ports/unix 可在 Linux 主机构建；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文里的 RDLENGTH 直接作为向 256 字节栈缓冲 memcpy 的长度，NVD 给出修复提交，补丁集中在一个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "仓库地址用的是 NVD 引用的 GitHub 镜像；上游在 Savannah。rd_length < off 时长度还会下溢成很大的值。该提交的父提交恰好是 lwip-cve-2026-8836 的修复提交。"
+    },
+    {
+      "id": "lwip-cve-2026-8836",
+      "project": "lwIP",
+      "family": "lwip",
+      "advisory_ids": [
+        "CVE-2026-8836"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-8836"
+      ],
+      "repo_url": "https://github.com/lwip-tcpip/lwip.git",
+      "fix_commits": [
+        "0c957ec03054eb6c8205e9c9d1d05d90ada3898c"
+      ],
+      "before_commit": "dcd7b1db450eccf477f8ecc51b11dbab424e07f9",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/apps/snmp/snmp_msg.c",
+          "function": "snmp_parse_inbound_frame"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "snmp_receive(handle, p, source_ip, port) 收到的 SNMPv3 报文 pbuf；msgAuthenticationParameters 的 TLV 长度 tlv.value_len 由 snmp_asn1_dec_tlv 从报文解码",
+      "sink_kind": "memory_copy",
+      "sink_detail": "snmp_asn1_dec_raw(&pbuf_stream, tlv.value_len, request->msg_authentication_parameters, &u16_value, tlv.value_len)：最大长度参数也传了 tlv.value_len，逐字节写入 12 字节数组（request 是 snmp_receive 栈上的 struct snmp_request）",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "恢复被注释掉的长度断言，并把最大长度参数改为 SNMP_V3_MAX_AUTH_PARAM_LENGTH",
+      "build_system": "CMake / Makefile（contrib/ports/unix）",
+      "build_risk": "medium",
+      "build_notes": "需要 LWIP_SNMP 与 LWIP_SNMP_V3；v3 还要求提供加密后端（snmpv3_mbedtls.c 或 snmpv3_dummy.c），默认示例配置不开；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文 TLV 长度同时充当复制长度和上限，写入 12 字节栈数组，NVD 写明补丁提交号",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "汇点是项目自己的复制函数 snmp_asn1_dec_raw（内部用 snmp_pbuf_stream_read 逐字节读），其上限检查因调用方传错参数而失效，查询需要把它建模为复制函数。"
+    },
+    {
+      "id": "libcoap-cve-2025-34468",
+      "project": "libcoap",
+      "family": "libcoap",
+      "advisory_ids": [
+        "CVE-2025-34468"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-34468"
+      ],
+      "repo_url": "https://github.com/obgm/libcoap.git",
+      "fix_commits": [
+        "30db3eaa1f0464722ebea2ca2d5084aebfbd344d"
+      ],
+      "before_commit": "1cae0467287011f50fa1166bfa9c73d255e48a6a",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/coap_address.c",
+          "function": "coap_resolve_address_info"
+        },
+        {
+          "file": "src/coap_uri.c",
+          "function": "coap_split_uri_sub"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "代理路径：收到的 CoAP 请求中的 Proxy-Uri 选项经 coap_check_option / coap_split_proxy_uri 解析出 uri.host（src/coap_proxy.c），作为 address 传入 coap_resolve_address_info",
+      "sink_kind": "memory_copy",
+      "sink_detail": "coap_resolve_address_info 中 memcpy(addrstr, address->s, address->length)，addrstr 是 256 字节缓冲区",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前拒绝 address->length >= sizeof(addrstr)，并在 URI 解析时拒绝超过 255 字节的主机名",
+      "build_system": "autotools / CMake",
+      "build_risk": "low",
+      "build_notes": "autogen.sh && configure && make（或 cmake）；代理功能在 coap-server 示例中可用，TLS 后端可关闭；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "请求里的主机名长度直接作为向 256 字节缓冲 memcpy 的长度，NVD 给出修复提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 称“栈缓冲区溢出”，但修复前源码里 addrstr 声明为 static char addrstr[256]，即静态缓冲区，因此 cwe 记为 CWE-120 而不是 CWE-121。来源到汇点跨 coap_proxy.c 与 coap_address.c 两个文件；examples/coap-client.c 的命令行 URI 也能到达同一汇点。提交同时改了 examples/coap-client.c。"
+    },
+    {
+      "id": "libcoap-cve-2024-0962",
+      "project": "libcoap",
+      "family": "libcoap",
+      "advisory_ids": [
+        "CVE-2024-0962"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-0962",
+        "https://github.com/obgm/libcoap/pull/1311"
+      ],
+      "repo_url": "https://github.com/obgm/libcoap.git",
+      "fix_commits": [
+        "2b28d8b0e9607e71a145345b4fe49517e052b7d9"
+      ],
+      "before_commit": "c7c3275e5326396b0b41463f9205c1c84295d4ea",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/coap_oscore.c",
+          "function": "get_split_entry"
+        }
+      ],
+      "source_kind": "file",
+      "source_detail": "OSCORE 配置文件内容（coap_parse_oscore_conf_mem 传入的内存块）",
+      "sink_kind": "other",
+      "sink_detail": "没有复制类汇点：get_split_entry 跳过注释或空行时用被回车符调整过的 end 计算剩余长度，size 偏大，后续 memchr 读越过缓冲区",
+      "wrapper_involved": "no",
+      "taint_shape": "no",
+      "fix_kind": "用未调整的行尾指针 kend 计算剩余长度",
+      "build_system": "autotools / CMake",
+      "build_risk": "low",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "越界读（CWE-125）自 2026-12-07 起在收录范围内，但本条仍不收：是剩余长度记账错误（补丁改的是长度的算法，不是加检查），来源只是本地 OSCORE 配置文件",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 记为栈溢出（CWE-121），cwe 字段照此填写但与补丁显示的越界读不符。PR #1311 的 .patch 给出的提交号是 bf6a303883bde40cf96b960c8574cddd89e71701（本地对象存在但不在任何远端分支上），develop 分支上同标题的提交是 2b28d8b0，这里取后者。 2026-12-07 复核：cwe 由 CWE-121 改为 CWE-125，结论不变。"
+    },
+    {
+      "id": "zephyr-cve-2026-15894",
+      "project": "Zephyr",
+      "family": "zephyr-rtos",
+      "advisory_ids": [
+        "CVE-2026-15894",
+        "GHSA-x37p-38wq-cgwj"
+      ],
+      "advisory_urls": [
+        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-x37p-38wq-cgwj"
+      ],
+      "repo_url": "https://github.com/zephyrproject-rtos/zephyr.git",
+      "fix_commits": [
+        "4416ad13677259d180f35ce44338578694e48184"
+      ],
+      "before_commit": "ee387f7a955153f94424742dd83cb7fa524371a6",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "subsys/bluetooth/mesh/solicitation.c",
+          "function": "bt_mesh_sol_recv"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "bt_mesh_sol_recv(buf, uuid_list_len) 的参数 buf：BLE 扫描回调 bt_mesh_scan_cb 递交的原始广播数据（struct net_buf_simple），buf->len 覆盖 Solicitation Service Data 之后的全部剩余广播字节",
+      "sink_kind": "memory_copy",
+      "sink_detail": "sol_pdu_decrypt 中 net_buf_simple_add_mem(out, in->data, in->len)，out 是 NET_BUF_SIMPLE(17) 的栈缓冲；net_buf_simple_add 的空间检查只是断言",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "调用解密前丢弃不足 17 字节的 PDU，并把 buf->len 截到 17",
+      "build_system": "west + CMake",
+      "build_risk": "high",
+      "build_notes": "需要 west 工作区和模块；要打开 CONFIG_BT_MESH_OD_PRIV_PROXY_SRV，蓝牙 Mesh 在主机上一般通过 native_sim 或 nrf52_bsim（BabbleSim）目标构建，具体可用的样例/测试工程未核实；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "空中收到的广播数据长度直接决定向 17 字节栈缓冲的复制，公告列出修复提交与各分支回移 PR",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "为避免克隆整个 Zephyr 仓库，本地用 git fetch --depth=2 --filter=blob:none 只取了修复提交及其父提交，git show 确认提交存在并读了补丁；没有完整历史。公告的 Patches 表写 main 分支修复为 PR #113217、提交 4416ad136772。汇点所在的 sol_pdu_decrypt 未被补丁修改（它经 bt_mesh_subnet_find 以回调方式被调用），补丁在调用者 bt_mesh_sol_recv 里截断长度；汇点经项目包装函数 net_buf_simple_add_mem。未单独查询 NVD，CVE 编号取自公告页。"
+    },
+    {
+      "id": "zephyr-cve-2026-12633",
+      "project": "Zephyr",
+      "family": "zephyr-rtos",
+      "advisory_ids": [
+        "CVE-2026-12633",
+        "GHSA-h5m5-hm6j-cgpf"
+      ],
+      "advisory_urls": [
+        "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-h5m5-hm6j-cgpf"
+      ],
+      "repo_url": "https://github.com/zephyrproject-rtos/zephyr.git",
+      "fix_commits": [
+        "15e838c739be637bf23fd56a5c26f2b32079551b"
+      ],
+      "before_commit": "fc726f5380bfd06ffbc70d2aaa7c31cd5b56a996",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "subsys/net/ip/ipv6_nbr.c",
+          "function": "handle_ra_6co"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "net_pkt_get_data(pkt, &ctx_access) 取得收到的 Router Advertisement 中的 6LoWPAN Context Option（struct net_icmpv6_nd_opt_6co），其 context_len 为报文里的 8 位字段",
+      "sink_kind": "other",
+      "sink_detail": "handle_ra_6co 中 memset(context->prefix + context->context_len, 0, sizeof(context->prefix) - context->context_len)：context_len/8 大于 16 时长度下溢成极大值，起始偏移也越界",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在长度一致性检查中增加 context_len > 128 即拒绝",
+      "build_system": "west + CMake",
+      "build_risk": "medium",
+      "build_notes": "需要 west 工作区；要打开 CONFIG_NET_6LO_CONTEXT（以及 IPv6、6LoWPAN），网络子系统可在 native_sim 目标上构建；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "报文中的一字节长度经除法后决定 memset 的偏移和长度，补丁只在一个条件里加上界",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "为避免克隆整个 Zephyr 仓库，本地用 git fetch --depth=2 --filter=blob:none 只取了修复提交及其父提交，git show 确认提交存在并读了补丁；没有完整历史。汇点是 memset 而不是复制函数，sink_kind 记为 other；要求汇点必须是 memcpy/strcpy 类的话应降为 needs_review。公告的 Patches 表写 main 分支修复为 PR #111275、提交 15e838c739be。未单独查询 NVD，CVE 编号取自公告页。"
+    },
+    {
+      "id": "zephyr-cve-2020-10070",
+      "project": "Zephyr",
+      "family": "zephyr-rtos",
+      "advisory_ids": [
+        "CVE-2020-10070"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-10070"
+      ],
+      "repo_url": "https://github.com/zephyrproject-rtos/zephyr.git",
+      "fix_commits": [
+        "0b39cbf3c01d7feec9d0dd7cc7e0e374b6113542"
+      ],
+      "before_commit": "11b7a37d9a0b438270421b224221d91929843de4",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "subsys/net/lib/mqtt/mqtt_rx.c",
+          "function": "mqtt_read_message_chunk"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "mqtt_read_message_chunk(client, buf, length) 的参数 length：由 MQTT 固定头的 Remaining Length 解码而来（代理发来的报文）",
+      "sink_kind": "other",
+      "sink_detail": "mqtt_transport_read(client, buf->end, remaining, false)：按 remaining 把传输层数据读进 client->rx_buf；remaining 为有符号 int，缓冲区上界检查用指针加法，可被回绕绕过",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "remaining 改为无符号，先判断数据是否已全部缓冲，并增加指针回绕检查",
+      "build_system": "west + CMake",
+      "build_risk": "high",
+      "build_notes": "2020 年 Zephyr 2.2 时期的代码，主机目标是 32 位的 native_posix，需要当时版本的 west 清单、模块和 gcc-multilib；本次未实际构建",
+      "decision": "needs_review",
+      "decision_reason": "长度受污染到达读入缓冲区的调用，但绕过依赖整数/指针回绕，在 64 位主机构建上未必成立；旧版本构建风险高；汇点是经传输层函数表的读调用",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "为避免克隆整个 Zephyr 仓库，本地用 git fetch --depth=2 --filter=blob:none 只取了修复提交及其父提交，git show 确认提交存在并读了补丁；没有完整历史。NVD 给出的是 PR #23821 内的提交链接（pull/23821/commits/0b39cbf3...），因为没有完整历史，无法确认它是否就是合入主干的同一个提交对象。"
+    },
+    {
+      "id": "paho-mqtt-embedded-c-cve-2021-41036",
+      "project": "Eclipse Paho MQTT Embedded C",
+      "family": "paho-mqtt-embedded-c",
+      "advisory_ids": [
+        "CVE-2021-41036"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41036",
+        "https://github.com/eclipse-paho/paho.mqtt.embedded-c/issues/96"
+      ],
+      "repo_url": "https://github.com/eclipse-paho/paho.mqtt.embedded-c.git",
+      "fix_commits": [
+        "ca6916f159f8b141310b6c55f2041d7998d285e4"
+      ],
+      "before_commit": "67b01ab384a205a60e5c00500c61c749f8b4bc69",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "MQTTClient-C/src/MQTTClient.c",
+          "function": "readPacket"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "decodePacket(c, &rem_len, timeout)：经函数指针 c->ipstack->mqttread 逐字节读取并解码 MQTT 固定头的 Remaining Length（Linux 端口的实现在 MQTTClient-C/src/linux/MQTTLinux.c）",
+      "sink_kind": "other",
+      "sink_detail": "readPacket 中 c->ipstack->mqttread(c->ipstack, c->readbuf + len, rem_len, ...)：按 rem_len 把网络数据读进定长的 c->readbuf（大小 c->readbuf_size）",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "读取前检查 rem_len > readbuf_size - len 则返回 BUFFER_OVERFLOW",
+      "build_system": "CMake",
+      "build_risk": "low",
+      "build_notes": "修复前的树里已有顶层 CMakeLists.txt 和 MQTTClient-C/src/linux 端口，Linux 主机可直接构建库和示例；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "代理发来的剩余长度不经检查就作为向定长缓冲读入的长度，补丁只加 5 行检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只引用 issue #96；issue 页面关联到提交 ca6916f“Fix for issue #96”，本地确认。来源和汇点都经过函数指针 mqttread（汇点不是 memcpy，而是带受污染长度的读调用），查询需要解析间接调用或把 mqttread 建模，这是该案例的主要难点。NVD 的项目名写的是 Paho MQTT C Client，实际受影响的是 embedded-c 仓库的 MQTTClient-C。"
+    },
+    {
+      "id": "netxduo-cve-2026-102721",
+      "project": "Eclipse ThreadX NetX Duo",
+      "family": "netxduo",
+      "advisory_ids": [
+        "CVE-2026-102721",
+        "GHSA-wvc9-5m9h-rvxc"
+      ],
+      "advisory_urls": [
+        "https://github.com/eclipse-threadx/netxduo/security/advisories/GHSA-wvc9-5m9h-rvxc"
+      ],
+      "repo_url": "https://github.com/eclipse-threadx/netxduo.git",
+      "fix_commits": [
+        "3f5b2319a519a529c22a65170c6c75dab1c7ead0"
+      ],
+      "before_commit": "3d1080a1a23fdb9f4e64a6a13c61cebab2b7efb3",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "addons/tftp/nxd_tftp_client.c",
+          "function": "_nx_tftp_client_file_open_internal"
+        },
+        {
+          "file": "addons/tftp/nxd_tftp_client.c",
+          "function": "_nxd_tftp_client_file_read"
+        },
+        {
+          "file": "addons/tftp/nxd_tftp_client.c",
+          "function": "_nxd_tftp_client_file_write"
+        },
+        {
+          "file": "addons/tftp/nxd_tftp_server.c",
+          "function": "_nx_tftp_server_error_process"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "收到的 TFTP ERROR 数据报（NX_PACKET，buffer_ptr 指向 nx_packet_prepend_ptr 之后的报文内容）",
+      "sink_kind": "memory_read",
+      "sink_detail": "把 ERROR 报文里的消息逐字节复制到 64 字节的错误字符串（如 nx_tftp_client_error_string）的循环，只以目标大小和 NUL 为界，不与 nx_packet_append_ptr 比较",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "四处复制循环都加上 buffer_ptr < nx_packet_append_ptr 的条件，并在循环后补终止符",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "需要 ThreadX 的 Linux 端口，test/cmake 下的回归工程可在 Linux 主机构建；本次未实际构建",
+      "decision": "accept",
+      "decision_reason": "把 TFTP ERROR 报文里的消息逐字节复制出来的循环只以目标大小和 NUL 为界，不与报文末尾比较，读越过收到的报文；越界读（CWE-125）自 2026-12-07 起在收录范围内",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "公告没有给提交号；按公告描述在 git log 中定位到 3f5b231（标题为“Merge commit from fork”，正文与公告一致，改 nxd_tftp_client.c、nxd_tftp_server.c 并新增回归测试）。四个函数名与公告正文一致，并已按补丁 hunk 的行号在修复前文件里逐个对照确认。cwe 填 CWE-120 仅为占位。NetX Duo 的其他公告：2023 年的几个远程代码执行公告（如 CVE-2023-48315）只说“6.3.0 修复”，对应的是整版本发布，没有可定位的提交；WebSocket 那个（GHSA-6xgx-v7gw-qjph，提交 04a9c3f）是分片链游标错误，不是污点形态，未单独建记录。 2026-12-07 复核：cwe 由占位值 CWE-120 改为 CWE-125。"
+    },
+    {
+      "id": "nanomq-cve-2023-33660",
+      "project": "NanoMQ (NanoNNG)",
+      "family": "nanomq",
+      "advisory_ids": [
+        "CVE-2023-33660"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-33660"
+      ],
+      "repo_url": "https://github.com/nanomq/NanoNNG.git",
+      "fix_commits": [
+        "6815c4036a2344865da393803ecdb7af27d8bde1"
+      ],
+      "before_commit": "cf64d5f041867772db68f435a7c0a85a2baffc78",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/sp/protocol/mqtt/mqtt_parser.c",
+          "function": "copyn_str"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "MQTT 报文体（copyn_str 的参数 src/pos/limit）",
+      "sink_kind": "memory_read",
+      "sink_detail": "copyn_str 开头的 NNI_GET16(src + *pos, *str_len) 在剩余长度 limit 不足 2 时越界读 2 字节；其后的 memcpy 受 limit 约束，并不越界",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "limit < 2 时直接返回",
+      "build_system": "CMake",
+      "build_risk": "low",
+      "build_notes": "",
+      "decision": "accept",
+      "decision_reason": "收到的 MQTT 报文比解析代码假定的短：copyn_str 在剩余长度 limit 不足 2 时仍用 NNI_GET16 读 2 字节长度字段，读越过报文末尾；补丁加了 limit < 2 的检查。越界读（CWE-125）自 2026-12-07 起在收录范围内",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 记为 CWE-787，与补丁不符；cwe 填 CWE-120 仅为占位。NVD 引用的是 NanoNNG PR #509 内的提交链接，该提交存在于本地克隆。同时看过 NanoMQ 公告 GHSA-pf97-vm7h-q84m（CVE-2026-73863，nmq_subinfo_decode），公告自己说明是越界读，同样不入选，未单独建记录。 2026-12-07 复核：重读补丁和修复前的 copyn_str。cwe 由占位值 CWE-120 改为 CWE-125，sink_kind 改为 memory_read，taint_shape 由 no 改为 needs_barrier，结论由 reject 改为 accept：协议第 4 条把“比解析代码假定的更短的报文”列为越界读形态，与已收录的 Mongoose CVE-2019-12951 同类。"
+    },
+    {
+      "id": "mosquitto-cve-2024-10525",
+      "project": "Eclipse Mosquitto",
+      "family": "mosquitto",
+      "advisory_ids": [
+        "CVE-2024-10525"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-10525"
+      ],
+      "repo_url": "https://github.com/eclipse-mosquitto/mosquitto.git",
+      "fix_commits": [
+        "8ab20b4ba4204fdcdec78cb4d9f03c944a6e0e1c"
+      ],
+      "before_commit": "7399ac67d1c34a243c0048856d67f87f64651df8",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "lib/handle_suback.c",
+          "function": "handle__suback"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "恶意代理发来的不带原因码的 SUBACK 报文",
+      "sink_kind": "other",
+      "sink_detail": "没有复制类汇点：库把长度为 0 的 granted_qos 数组交给应用的 on_subscribe 回调，mosquitto_sub / mosquitto_rr 在回调里读 granted_qos[0] 越界",
+      "wrapper_involved": "no",
+      "taint_shape": "no",
+      "fix_kind": "拒绝不含原因码的 SUBACK",
+      "build_system": "CMake / Makefile",
+      "build_risk": "low",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "越界读（CWE-125）自 2026-12-07 起在收录范围内，但本条仍不收：越界访问发生在客户端程序的 on_subscribe 回调里（读长度为 0 的 granted_qos 的第 0 项，下标是常量），不在被修复的库函数里，也不是外部数值决定读的位置或长度",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 记为 CWE-122/787，cwe 字段照此填 CWE-122，但补丁只有一行校验。补丁在 handle__suback 里加一行 qos_count == 0 即返回协议错误。Mosquitto 在 NVD 的其余记录多为泄漏、空指针、ACL 逻辑问题，没有找到复制类候选。 2026-12-07 复核：cwe 由 CWE-122 改为 CWE-125，结论不变。"
+    },
+    {
+      "id": "open62541-cve-2026-67858",
+      "project": "open62541",
+      "family": "open62541",
+      "advisory_ids": [
+        "CVE-2026-67858"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-67858",
+        "https://github.com/open62541/open62541/issues/8094"
+      ],
+      "repo_url": "https://github.com/open62541/open62541.git",
+      "fix_commits": [
+        "15b09d45dace41491c97c48ffa5e25bfd0364b0a"
+      ],
+      "before_commit": "cf77bddfd3d3ea99a2237d1014178f83d75f4162",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/server/ua_services_discovery.c",
+          "function": "process_RegisterServer"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "RegisterServer / RegisterServer2 请求中的 discoveryUrls 数组（数量由对端控制）",
+      "sink_kind": "memory_copy",
+      "sink_detail": "按 issue 的调用栈：内置 mdnsd 的探测发送路径（mdnsd_out -> message_rdata_srv -> _host 中的 memcpy）把过多记录编码进 UA_DiscoveryManager_mdnsCyclicTimer 栈上的 struct message",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "RegisterServer 拒绝超过 16 个 discovery URL 的请求",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "需要 UA_ENABLE_DISCOVERY=ON、UA_ENABLE_DISCOVERY_MULTICAST=MDNSD",
+      "decision": "reject",
+      "decision_reason": "溢出来自记录数量的累积放大而不是某个长度或内容流到一次复制；汇点在内置第三方 mdnsd 的周期定时路径里，与来源不在同一调用链；修复与 CVE 的对应关系也是推断",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只引用 issue #8094 和源码文件，没有提交。按 issue 描述在 git log 中找到 15b09d45“fix(discovery): limit registered server discovery URLs”，提交说明引用的是内部编号 open62541-SA-2026-0046，没有写 CVE 编号，对应关系属于推断。补丁只在 process_RegisterServer 里加 6 行数量上限检查。"
+    }
+  ]
+}

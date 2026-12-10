@@ -1,0 +1,30 @@
+{
+  "advisory": "GHSA-9vjj-v46c-c5qf",
+  "cve": null,
+  "cwe": "CWE-78",
+  "before_commit": "30785ae613428e878f143d55cdc4d855b20d8558",
+  "after_commit": "6790f7e84477a33cea77513cd305a5ff51569080",
+  "regions": [
+    {
+      "file": "smsd/services/files.c",
+      "start_line": 74,
+      "end_line": 210
+    },
+    {
+      "file": "smsd/core.c",
+      "start_line": 1047,
+      "end_line": 1069
+    },
+    {
+      "file": "smsd/core.c",
+      "start_line": 1195,
+      "end_line": 1307
+    },
+    {
+      "file": "smsd/core.c",
+      "start_line": 1389,
+      "end_line": 1408
+    }
+  ],
+  "basis": "Broad pre-analysis ranges around affected file-backend and receive-hook functions; overlap is a coarse proxy, not evidence of a vulnerability or exploitability."
+}

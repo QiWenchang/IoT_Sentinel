@@ -1,0 +1,9 @@
+[
+ {
+  "struct": "conn",
+  "field": "recv",
+  "surface": "network.packet",
+  "container": "buf",
+  "evidence": "receive buffer of the connection"
+ }
+]

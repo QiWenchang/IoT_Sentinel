@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "ike-scan-fmt-f8dfa4c",
+  "project": "ike-scan",
+  "family": "ike-scan",
+  "advisory_ids": [
+    "COMMIT-f8dfa4c3e878"
+  ],
+  "advisory_urls": [
+    "https://github.com/royhills/ike-scan/commit/f8dfa4c3e8787ddc532a5582e7154c498d5800b4"
+  ],
+  "repo_url": "https://github.com/royhills/ike-scan.git",
+  "cwe": "CWE-134",
+  "language": "C",
+  "split": "test",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "111449144604f811764f2b4915f310db0482c2a5"
+    },
+    "after": {
+      "commit": "f8dfa4c3e8787ddc532a5582e7154c498d5800b4"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "Autotools on an old tree: configure is generated with autoreconf, and md5.c/md5.h, which Makefile.am lists but the tree lacks, are taken from the repository history (parent of 582a0155). The script runs git clean in the snapshot."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "error.c",
+        "function": "err_print"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "error.c",
+          "function": "err_print",
+          "start_line": 104,
+          "end_line": 124
+        }
+      ],
+      "after": [
+        {
+          "file": "error.c",
+          "function": "err_print",
+          "start_line": 104,
+          "end_line": 124
+        }
+      ]
+    },
+    "basis": "Functions changed by the fix commit f8dfa4c3e878; a function-level location proxy."
+  },
+  "source_kind": "other",
+  "source_detail": "err_print 的调用方格式化出的错误文本 buf",
+  "sink_kind": "format",
+  "sink_detail": "err_print 中 syslog(level, buf)，buf 处于格式串位置",
+  "wrapper_involved": "no",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": false,
+  "notes": "无 CVE，以修复提交标识。2003 年的提交；是扫描工具而非设备端软件，IoT 相关性弱。"
+}

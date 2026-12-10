@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "mvrpd-fmt-7f92ba338ab4",
+  "project": "mvrpd",
+  "family": "mvrpd",
+  "advisory_ids": [
+    "COMMIT-7f92ba338ab4"
+  ],
+  "advisory_urls": [
+    "https://github.com/michael-dev/mvrpd/commit/7f92ba338ab4b2838c71bfec4136ab31ff7e97e2"
+  ],
+  "repo_url": "https://github.com/michael-dev/mvrpd.git",
+  "cwe": "CWE-134",
+  "language": "C",
+  "split": "test",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "faa47424391f3f89a79dde4c3db22d8ed0aaeb6e"
+    },
+    "after": {
+      "commit": "7f92ba338ab4b2838c71bfec4136ab31ff7e97e2"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "Autotools, configure generated with autoreconf, --enable-debug so that the debug output is compiled. Needs the libnl-3, libnl-genl-3, libnl-nf-3 and libnl-route-3 development packages extracted into $IOT_BENCH_SYSROOT/mvrpd-fmt-7f92ba338ab4. -Wno-error because gcc 13 reports a use-after-free warning in src/timer.c. The script runs git clean in the snapshot."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "src/debug.c",
+        "function": "edprint"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "src/debug.c",
+          "function": "edprint",
+          "start_line": 39,
+          "end_line": 54
+        }
+      ],
+      "after": [
+        {
+          "file": "src/debug.c",
+          "function": "edprint",
+          "start_line": 39,
+          "end_line": 54
+        }
+      ]
+    },
+    "basis": "Functions changed by the fix commit 7f92ba338ab4; a function-level location proxy."
+  },
+  "source_kind": "other",
+  "source_detail": "调试输出的消息文本",
+  "sink_kind": "format",
+  "sink_detail": "edprint 把拼好的缓冲区直接当作 syslog 的格式串",
+  "wrapper_involved": "no",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": false,
+  "notes": "无 CVE，以修复提交标识。只在 --enable-debug 构建中存在；消息内容是否受外部控制未核实。"
+}

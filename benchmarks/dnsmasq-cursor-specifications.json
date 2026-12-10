@@ -1,0 +1,24 @@
+[
+  {
+    "id": "manual.cursor",
+    "function": "extract_name",
+    "role": "source",
+    "cwe_ids": ["CWE-122"],
+    "access": {"kind": "argument", "index": 2, "direction": "output", "indirection": 1},
+    "trust_boundary": "unknown",
+    "origin": "manual",
+    "evidence": ["Experimental assumption: track the pointer value written through argument 2; input control is not established."],
+    "confidence": 0.5
+  },
+  {
+    "id": "memcpy.length",
+    "function": "memcpy",
+    "role": "sink",
+    "cwe_ids": ["CWE-122"],
+    "access": {"kind": "argument", "index": 2, "direction": "input", "indirection": 0},
+    "trust_boundary": "not_applicable",
+    "origin": "manual",
+    "evidence": ["The third argument specifies copy length."],
+    "confidence": 1.0
+  }
+]

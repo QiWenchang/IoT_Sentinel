@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "formatters": [
+    {
+      "function": "mg_snprintf",
+      "output_index": 0,
+      "format_index": 2,
+      "first_variadic_index": 3,
+      "origin": "manual",
+      "evidence": [
+        "Mongoose 7.21 mongoose.c:9391: mg_snprintf starts a va_list and passes its output, length, format and list to mg_vsnprintf.",
+        "mongoose.c:9382: mg_vsnprintf connects the caller buffer to an iobuf and delegates formatting through mg_vxprintf and an output callback.",
+        "This is a reviewed may-flow assumption, not an automatically proven function summary or a claim about sanitization."
+      ]
+    }
+  ]
+}

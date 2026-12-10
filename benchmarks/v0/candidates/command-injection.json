@@ -1,0 +1,1372 @@
+{
+  "schema_version": 1,
+  "group": "command-injection",
+  "candidates": [
+    {
+      "id": "shadowsocks-libev-cve-2017-15924",
+      "project": "shadowsocks-libev",
+      "family": "shadowsocks-libev",
+      "advisory_ids": [
+        "CVE-2017-15924"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-15924"
+      ],
+      "repo_url": "https://github.com/shadowsocks/shadowsocks-libev.git",
+      "fix_commits": [
+        "c67d275803dc6ea22c558d06b1f7ba9f94cd8de3"
+      ],
+      "before_commit": "10a2d3e3cd76b148d5f5996f06267cc40e62cac5",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/manager.c",
+          "function": "construct_command_line"
+        },
+        {
+          "file": "src/manager.c",
+          "function": "build_config"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "ss-manager 的 manager_recv_cb 用 recvfrom 收到的 UDP 报文，经 get_server 中 json_parse_ex 解析出的 server->method、server->port 等字段",
+      "sink_kind": "command_exec",
+      "sink_detail": "construct_command_line 用 snprintf 把 method/port 拼进命令行，add_server 中 system(cmd) 执行",
+      "wrapper_involved": "no",
+      "taint_shape": "yes",
+      "fix_kind": "把 method 从命令行移到写入的配置文件，port 先 atoi 再以 %d 输出；system() 调用保留但不再含报文字符串",
+      "build_system": "autotools 或 CMake",
+      "build_risk": "medium",
+      "build_notes": "configure.ac 检查 pcre、mbedTLS、libsodium、c-ares、libev；另有 git 子模块（未逐个核对）；2017 年代码对新版 mbedTLS 可能需要降级或补丁",
+      "decision": "accept",
+      "decision_reason": "网络 JSON 字段直接进入 system() 的命令字符串，补丁只改 src/manager.c 一个文件，形态最干净",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交。来源与汇点都是标准库调用，没有项目包装函数。"
+    },
+    {
+      "id": "unbound-cve-2019-18934",
+      "project": "Unbound",
+      "family": "unbound",
+      "advisory_ids": [
+        "CVE-2019-18934"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-18934",
+        "https://www.nlnetlabs.nl/downloads/unbound/CVE-2019-18934.txt"
+      ],
+      "repo_url": "https://github.com/NLnetLabs/unbound.git",
+      "fix_commits": [
+        "09845779d5f2c96e3064ff398cad65c08357cfbf"
+      ],
+      "before_commit": "cb8374cce5aecf7e5c585e492d2a3b4142a82161",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "ipsecmod/ipsecmod.c",
+          "function": "call_hook"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "上游 DNS 应答中的 qname（qstate->qinfo.qname）和 IPSECKEY 记录的 gateway 域名（iq->ipseckey_rrset），经 sldns_wire2str_dname / sldns_wire2str_ipseckey_scan 转成字符串",
+      "sink_kind": "command_exec",
+      "sink_detail": "call_hook 用 sldns_str_print 把字符串拼到 ipsecmod-hook 命令后，system(str) 执行",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "新增 domainname_has_safe_characters / ipseckey_has_safe_characters 白名单检查，并校验记录类型和命令长度；system() 路径仍在",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "./configure --enable-ipsecmod && make；依赖 OpenSSL、expat；该模块默认不编译，必须显式打开",
+      "decision": "accept",
+      "decision_reason": "DNS 应答内容进入 system()，补丁集中在 ipsecmod/ipsecmod.c 的 call_hook（另改 doc/Changelog）",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只引用 Changelog 和厂商补丁文本，没有给出提交；提交是在本地克隆中按提交说明 'Fix CVE-2019-18934, shell execution in ipsecmod' 找到的。master 上是 09845779…，release-1.9.5 标签上另有内容相同的 34e52a4313d59b9d57e928c44300fd81e1a48910。来源是模块状态结构体里的字段而不是一次显式的 recv 调用，建模来源时需要注意。"
+    },
+    {
+      "id": "freshtomato-cve-2022-42484",
+      "project": "FreshTomato",
+      "family": "tomato",
+      "advisory_ids": [
+        "CVE-2022-42484"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-42484",
+        "https://talosintelligence.com/vulnerability_reports/TALOS-2022-1641"
+      ],
+      "repo_url": "https://github.com/FreshTomato-Project/freshtomato-arm.git",
+      "fix_commits": [
+        "f4880d0aef87e61b16da2b717b2321455b9b00b3"
+      ],
+      "before_commit": "2c9bd621239a0c24327b057c9d43114e828518b5",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "release/src-rt-6.x.4708/router/httpd/log.c",
+          "function": "wo_viewlog"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "项目自己的表单取参函数 webcgi_get(\"find\")（定义在 router/httpd/cgi.c），取 logs/view.cgi 请求的 find 参数",
+      "sink_kind": "command_exec",
+      "sink_detail": "wo_viewlog 用 snprintf 拼出 grep 命令后调用项目包装函数 web_pipecmd(s, WOF_NONE)，其内部是 popen(cmd, \"r\")（router/httpd/webio.c）",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在逐字符转义的 switch 里增加反引号一项，并给命令加 2>/dev/null；来源到汇点的路径不变",
+      "build_system": "固件整树 Makefile（Broadcom SDK）",
+      "build_risk": "high",
+      "build_notes": "httpd 目录依赖厂商 ARM 工具链、libshared、libnvram 和 bcmnvram.h/shared.h；在 x86-64 主机上只能靠替身头文件单目录编译",
+      "decision": "accept",
+      "decision_reason": "来源和汇点都是项目包装函数（webcgi_get → web_pipecmd），正是本组最想要的形态；补丁只改 6 行",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "Talos 公告给出了函数和参数但没有给提交；提交按日期（厂商 2022-11-08 发布补丁）和提交说明 'httpd: log.c: wo_viewlog(): sanitize search string more aggressively' 在本地克隆中定位。注意：补丁只追加了反引号转义，从补丁文本看 $ 仍未被转义（双引号内 $(...) 是否仍可执行未做运行验证），修复后版本可能仍被判为可利用，设计 oracle 时要考虑。克隆用的是 GitHub 上的 FreshTomato-Project/freshtomato-arm；Talos 公告和提交说明里提到的 Bitbucket 仓库匿名访问要求登录，未能核对两者是否完全一致。"
+    },
+    {
+      "id": "freshtomato-cve-2023-3991",
+      "project": "FreshTomato",
+      "family": "tomato",
+      "advisory_ids": [
+        "CVE-2023-3991"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-3991",
+        "https://govtech-csg.github.io/security-advisories/2023/10/16/CVE-2023-3991.html"
+      ],
+      "repo_url": "https://github.com/FreshTomato-Project/freshtomato-arm.git",
+      "fix_commits": [
+        "bc96c20d5bd58dc55ef67274590dc9689f7b8ff5"
+      ],
+      "before_commit": "fc55c3a125114369f24126ebc4cc7e3efba8d5d6",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "release/src-rt-6.x.4708/router/httpd/iperf.c",
+          "function": "wo_ttcprun"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "项目取参函数 webcgi_get(\"_host\")，取 iperfrun.cgi 请求的 _host 参数",
+      "sink_kind": "command_exec",
+      "sink_detail": "wo_ttcprun 用 snprintf 把 host 拼到 iperf 命令尾部，调用同文件的静态包装函数 run_program(cmdBuffer)，其内部是 pclose(popen(program, \"r\"))",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "在使用 host 前增加黑名单检查：含 '/'、';' 或反引号就直接返回",
+      "build_system": "固件整树 Makefile（Broadcom SDK）",
+      "build_risk": "high",
+      "build_notes": "同 freshtomato-cve-2022-42484：需要厂商工具链和 nvram/shared 库，主机上只能替身头文件编译",
+      "decision": "accept",
+      "decision_reason": "取参包装函数到 popen 包装函数的直接拼接，补丁 5 行，只动一个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "GovTech 公告没有给提交，只写了 2023-06-26 披露、07-09 修补（公告里的年份写成 2021，应为笔误）；提交按日期 2023-07-09 和提交说明 'httpd: iperf.c: sanitize host name' 定位，属于推断对应。黑名单只有三个字符，| & $() 等仍未拦截，修复后版本可能仍可利用（未做运行验证）。"
+    },
+    {
+      "id": "opennds-cve-2023-38316",
+      "project": "openNDS",
+      "family": "opennds",
+      "advisory_ids": [
+        "CVE-2023-38316"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-38316",
+        "https://github.com/openNDS/openNDS/releases/tag/v10.1.2"
+      ],
+      "repo_url": "https://github.com/openNDS/openNDS.git",
+      "fix_commits": [
+        "8214525bf2156f3c9e92fabf26ae0cbe565ba091"
+      ],
+      "before_commit": "a32cb59c8ffd3f741409798abf7ecfde51c64aa5",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/http_microhttpd.c",
+          "function": "unescape"
+        },
+        {
+          "file": "src/http_microhttpd.c",
+          "function": "start_mhd"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "libmicrohttpd 通过 MHD_OPTION_UNESCAPE_CALLBACK 注册的回调 unescape(void *cls, struct MHD_Connection *c, char *src) 的 src 参数，即 HTTP GET 请求 URL 中待解码的片段",
+      "sink_kind": "command_exec",
+      "sink_detail": "unescape 用 snprintf 拼出 \"/usr/lib/opennds/unescape.sh -url \\\"%s\\\"\"，调用项目包装函数 execute_ret_url_encoded → _execute_ret，后者内部是 popen(cmd, \"r\")（src/util.c）",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "整体删除 unescape 回调、对应配置项和 unescape.sh 脚本",
+      "build_system": "Makefile",
+      "build_risk": "low",
+      "build_notes": "普通 make，依赖 libmicrohttpd；漏洞代码只在配置 unescape_callback_enabled=1 时走到，但函数始终被编译",
+      "decision": "accept",
+      "decision_reason": "回调参数经项目自定义执行函数进入 popen，修复是直接删除该路径，前后版本差异明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 没有引用提交；提交按 v10.1.1..v10.1.2 区间内的提交说明 'Fix - remove deprecated and non-functioning unescape callback' 定位。该提交同时删掉了文档、脚本和 OpenWrt 打包文件里的相关内容（共 11 个文件），C 代码改动在 src/conf.c、src/conf.h、src/http_microhttpd.c/.h。修复后版本里漏洞函数不存在，标签只能落在修复前版本。"
+    },
+    {
+      "id": "dropbear-cve-2025-47203",
+      "project": "Dropbear SSH",
+      "family": "dropbear",
+      "advisory_ids": [
+        "CVE-2025-47203"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-47203",
+        "https://github.com/mkj/dropbear/blob/master/CHANGES"
+      ],
+      "repo_url": "https://github.com/mkj/dropbear.git",
+      "fix_commits": [
+        "e5a0ef27c227f7ae69d9a9fec98a056494409b9b"
+      ],
+      "before_commit": "753eefea3731261a6bd26e5537556ea26067622f",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/cli-runopts.c",
+          "function": "parse_multihop_hostname"
+        },
+        {
+          "file": "src/cli-runopts.c",
+          "function": "multihop_passthrough_args"
+        },
+        {
+          "file": "src/cli-main.c",
+          "function": "cli_proxy_cmd"
+        }
+      ],
+      "source_kind": "argv",
+      "source_detail": "dbclient 命令行里带逗号的多跳主机名参数（parse_multihop_hostname 的 orighostarg）",
+      "sink_kind": "command_exec",
+      "sink_detail": "parse_multihop_hostname 用 m_snprintf 把主机名拼进 cli_opts.proxycmd，cli_proxy_cmd 经 spawn_command(exec_proxy_cmd, ...) 调用项目包装函数 run_shell_command，后者构造 {shell, \"-c\", cmd} 后 execv(usershell, argv)（src/dbutil.c）",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "多跳命令改为构造 argv 数组（cli_opts.proxyexec）并用新增的 run_command 直接 exec，不再经过 shell",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "./configure && make PROGRAMS=dbclient；内置 libtomcrypt/libtommath，无外部硬依赖",
+      "decision": "accept",
+      "decision_reason": "命令行参数经项目自己的 shell 执行包装函数执行，补丁把字符串拼接换成 argv，语义清楚",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只引用 CHANGES 和 cli-main.c，没有给提交；提交按 2025.88 发布前的提交说明 'Execute multihop commands directly, no shell' 定位，仓库内 CHANGES 的 2025.88 一节写明该问题对应 CVE-2025-47203。补丁涉及 5 个文件（cli-main.c、cli-runopts.c、dbutil.c、dbutil.h、runopts.h）。来源是本地命令行参数，威胁模型是脚本把不可信主机名传给 dbclient。"
+    },
+    {
+      "id": "picocom-cve-2015-9059",
+      "project": "picocom",
+      "family": "picocom",
+      "advisory_ids": [
+        "CVE-2015-9059"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2015-9059"
+      ],
+      "repo_url": "https://github.com/npat-efault/picocom.git",
+      "fix_commits": [
+        "1ebc60b20fbe9a02436d5cbbf8951714e749ddb1"
+      ],
+      "before_commit": "d06875591ec9cc76f2a9f87a99c4262eea8e0dc9",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "picocom.c",
+          "function": "run_cmd"
+        },
+        {
+          "file": "picocom.c",
+          "function": "do_command"
+        }
+      ],
+      "source_kind": "other",
+      "source_detail": "发送/接收文件命令时从终端交互读入的文件名（do_command 中的 fname），以及命令行给出的传输程序字符串 xfr_cmd",
+      "sink_kind": "command_exec",
+      "sink_detail": "项目自己的可变参数函数 run_cmd(int fd, ...) 把各段字符串拼成 \"exec ...\" 后 execl(\"/bin/sh\", \"sh\", \"-c\", cmd, NULL)",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "run_cmd 改为用 split_quoted 自行切分参数并 execvp，不再调用 /bin/sh",
+      "build_system": "Makefile",
+      "build_risk": "low",
+      "build_notes": "单目录 make，无外部依赖（linenoise 可选且内置）",
+      "decision": "accept",
+      "decision_reason": "汇点就是名为 run_cmd 的项目包装函数，内部是 sh -c；补丁只改 picocom.c 和 Makefile",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交。来源是本地交互输入，攻击面较弱（需要诱导用户输入文件名或处在受限环境），作为污点形态仍然成立。NVD 归为 CWE-77，这里按补丁内容记为 CWE-78。"
+    },
+    {
+      "id": "asterisk-cve-2017-14100",
+      "project": "Asterisk",
+      "family": "asterisk",
+      "advisory_ids": [
+        "CVE-2017-14100"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-14100",
+        "https://downloads.asterisk.org/pub/security/AST-2017-006.html"
+      ],
+      "repo_url": "https://github.com/asterisk/asterisk.git",
+      "fix_commits": [
+        "1bf3dfffd7f98f7259c04e3276c2f9ef1704eba7"
+      ],
+      "before_commit": "36c1513148d85af188e7e740fb1d6524c17fc3bf",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "apps/app_minivm.c",
+          "function": "run_externnotify"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "ast_channel_caller(chan)->id.name.str 和 ->id.number.str，即来自信令（如 SIP）的主叫名称与号码；取值经项目访问函数 ast_channel_caller()",
+      "sink_kind": "command_exec",
+      "sink_detail": "run_externnotify 用 snprintf 拼出 externnotify 命令后调用项目包装函数 ast_safe_system(arguments)，其内部是 execl(\"/bin/sh\", \"/bin/sh\", \"-c\", s, NULL)（main/asterisk.c）",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "新增 ast_safe_execvp，run_externnotify 改为构造 argv 并调用它；ast_safe_system 保留并加了文档警告",
+      "build_system": "autotools + menuselect",
+      "build_risk": "medium",
+      "build_notes": "./configure && make；工程很大，依赖 jansson、libxml2、sqlite3、libedit、uuid 等；2017 年的 master 在新编译器上可能要调警告选项；app_minivm 需确认在 menuselect 中启用",
+      "decision": "accept",
+      "decision_reason": "来源和汇点都是项目自己的函数（ast_channel_caller → ast_safe_system），厂商公告对数据流描述明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "厂商公告只给了各分支的 diff 文件，没有给 git 提交；提交按提交说明 'AST-2017-006: Fix app_minivm application MinivmNotify command injection' 找到，各发布分支上各有一份，这里取 master 上的那一个。提交共改 9 个文件，但除 apps/app_minivm.c、main/asterisk.c、include/asterisk/app.h、res/res_monitor.c 外都是文档警告。来源是通道结构体字段，由别的模块（通道驱动）写入，静态分析需要把 ast_channel_caller 建模为来源。Asterisk 属于 PBX／语音网关，不是典型路由器固件，入选范围请复核。"
+    },
+    {
+      "id": "cups-filters-cve-2023-24805",
+      "project": "cups-filters",
+      "family": "cups-filters",
+      "advisory_ids": [
+        "CVE-2023-24805",
+        "GHSA-gpxc-v2m8-fr3x"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-24805",
+        "https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-gpxc-v2m8-fr3x"
+      ],
+      "repo_url": "https://github.com/OpenPrinting/cups-filters.git",
+      "fix_commits": [
+        "8f274035756c04efeb77eb654e9d4c4447287d65"
+      ],
+      "before_commit": "a4809b89909c912998fee9bcfedc43aae5bbe505",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "backend/beh.c",
+          "function": "call_backend"
+        }
+      ],
+      "source_kind": "argv",
+      "source_detail": "CUPS 调用后端时传入的 argv[1..5]（作业号、用户名、作业标题、份数、选项），其中标题和选项由提交打印作业的网络用户控制；另有设备 URI 的 scheme 部分",
+      "sink_kind": "command_exec",
+      "sink_detail": "call_backend 用 snprintf 把这些参数加单引号拼成 cmdline，retval = system(cmdline) >> 8",
+      "wrapper_involved": "no",
+      "taint_shape": "yes",
+      "fix_kind": "改为 fork + execv，参数以数组传递；并校验 URI scheme 不含 '/'、不是 . 或 ..",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "2023 年的源码树，configure 需要 libcups 等开发包，可能还需要拆分出去的 libcupsfilters/libppd（未核对该提交的 configure.ac）；只编 backend/beh 一个目标可以降低依赖",
+      "decision": "accept",
+      "decision_reason": "main 的 argv 直接拼进 system()，补丁集中在一个函数，是标准库来源加标准库汇点的基准形态",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交（GHSA 合并提交，单父提交）。本条只在 NVD 接口记录上核对了描述，GHSA 页面本身没有单独抓取。cups-filters 是打印服务器组件，见于 NAS 和嵌入式打印服务器，但不是典型 IoT 固件，入选范围请复核。"
+    },
+    {
+      "id": "moos-ivp-cve-2026-85426",
+      "project": "MOOS-IvP",
+      "family": "moos-ivp",
+      "advisory_ids": [
+        "CVE-2026-85426"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-85426",
+        "https://www.vulncheck.com/advisories/moos-ivp-through-24.8.1-umemwatch-command-injection-via-moos-client-names"
+      ],
+      "repo_url": "https://github.com/moos-ivp/moos-ivp.git",
+      "fix_commits": [
+        "f56c6907aed8b1c4b35b4b7b94593876dfa95646"
+      ],
+      "before_commit": "21cb051494158b072fc50ab3bc774e0787774587",
+      "cwe": "CWE-78",
+      "language": "C++",
+      "vulnerable_functions": [
+        {
+          "file": "ivp/src/uMemWatch/MemWatch.cpp",
+          "function": "MemWatch::measureMemory"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "MOOS 中间件消息取值函数 CMOOSMsg::GetKey() / GetString()（MemWatch::OnNewMail），其中 DB_CLIENTS 邮件里的客户端名称经 handleMailDBClients 存入 m_apps_known_to_db，再由 handleMailInfoPID 按名称匹配后放进 m_app / m_pid",
+      "sink_kind": "command_exec",
+      "sink_detail": "measureMemory 把应用名拼进重定向目标文件名：\"appmem.sh --pid=\" + pid + \" > \" + tmp_file，然后 system(syscall.c_str())；随后还有 system(\"rm -f \" + tmp_file + \" &\")",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "改为调用新增的 runProcessToFile(argv, tmp_file)（lib_mbutil/ProcessUtils.cpp，不经 shell），文件名先过 safeFileName，删除改用 remove()",
+      "build_system": "CMake（build-moos.sh / build-ivp.sh）",
+      "build_risk": "medium",
+      "build_notes": "需要先编 MOOS 核心再编 ivp；完整构建会拉 FLTK 等 GUI 依赖，uMemWatch 本身是无界面程序，可尝试只编该目标和 lib_mbutil",
+      "decision": "accept",
+      "decision_reason": "中间件消息内容经字符串拼接进入 system()，来源是项目专有的消息取值函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用的提交 0b2bd991b0ca7139b1edcf271473d33e7eccfc20 是 PR #121 的测试合并提交（两个父提交），不在任何分支上；主线上的实际修复是 f56c6907…（'Safer system exec in iSay and uMemWatch (#141)'，提交说明写明 Fixes #121），这里取主线提交。该提交同时修了 iSay 的同类问题（#120，可能是另一个编号）并把公共代码挪进 lib_mbutil，共 8 个文件。vulncheck 公告页没有单独抓取，只核对了 NVD 接口记录。MOOS-IvP 是海洋机器人自主系统中间件，属于嵌入式机器人软件而非网络设备固件，入选范围请复核。"
+    },
+    {
+      "id": "netdata-cve-2023-22496",
+      "project": "Netdata",
+      "family": "netdata",
+      "advisory_ids": [
+        "CVE-2023-22496",
+        "GHSA-xg38-3vmw-2978"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-22496",
+        "https://github.com/netdata/netdata/security/advisories/GHSA-xg38-3vmw-2978"
+      ],
+      "repo_url": "https://github.com/netdata/netdata.git",
+      "fix_commits": [
+        "4de2ce54d59a4128425f8dde5924eed4fc6dad97"
+      ],
+      "before_commit": "462988dac901e95e765cd6be2dc24a5c33595526",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "health/health.c",
+          "function": "health_alarm_execute"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "rrdhost_registry_hostname(host)：子节点通过 streaming 连接上报的 registry_hostname，以及同一条命令里其他告警字段",
+      "sink_kind": "command_exec",
+      "sink_detail": "health_alarm_execute 用 snprintfz 把各字段套上单引号拼成 command_to_run，调用项目包装函数 spawn_enq_cmd(command_to_run) 交给 spawn 服务执行",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "新增 sanitize_command_argument_string（去掉前导 '-'、转义单引号）和 prepare_command，逐个参数清洗后再拼接",
+      "build_system": "autotools（当时也有 CMake）",
+      "build_risk": "medium",
+      "build_notes": "工程较大，外部依赖较多（libuv、zlib、libuuid 等，具体清单未逐项核对）；可尝试关闭 cloud、ML 等可选部件来减依赖",
+      "decision": "accept",
+      "decision_reason": "网络上报的主机名经项目自定义执行队列函数进入命令行，GHSA 公告点名了 health_alarm_execute 和 spawn_enq_cmd",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "GHSA 公告没有给提交；提交按日期（公告 2022-12-01 发布，提交 2022-11-29）和提交说明 'Sanitize command arguments. (#14064)' 定位，内容与公告描述的函数一致，属于推断对应。提交共改 8 个文件，含单元测试和 alarm-notify.sh.in。spawn_enq_cmd 之后 spawn 服务端最终如何执行命令（是否 sh -c）本次没有追到具体调用，建标签前需补看 spawn/spawn_server.c。Netdata 是监控代理，常装在嵌入式 Linux 上但不是固件组件，入选范围请复核。"
+    },
+    {
+      "id": "dropbear-cve-2016-7406",
+      "project": "Dropbear SSH",
+      "family": "dropbear",
+      "advisory_ids": [
+        "CVE-2016-7406"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-7406",
+        "https://www.openwall.com/lists/oss-security/2016/09/15/2"
+      ],
+      "repo_url": "https://github.com/mkj/dropbear.git",
+      "fix_commits": [
+        "8fd720c3e319da773b48c0b191f049dbd1e3c7f0"
+      ],
+      "before_commit": "4f5d0756c240db5b71547e9e0737679a1016d46f",
+      "cwe": "CWE-134",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "cli-main.c",
+          "function": "cli_dropbear_exit"
+        },
+        {
+          "file": "svr-session.c",
+          "function": "svr_dropbear_exit"
+        }
+      ],
+      "source_kind": "argv",
+      "source_detail": "客户端：dbclient 命令行的用户名和主机名（cli_opts.username、cli_opts.remotehost）；服务端：认证请求里的用户名 ses.authstate.pw_name（需通过 getpwnam）",
+      "sink_kind": "format",
+      "sink_detail": "两个函数先用 snprintf 把这些字符串拼进 fmtbuf，再把 fmtbuf 当格式串：客户端 vsnprintf(exitmsg, sizeof(exitmsg), fmtbuf, param)，服务端调用项目日志包装函数 _dropbear_log(LOG_INFO, fmtbuf, param)",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "先用调用者的 format 渲染出 exitmsg，再以 \"%s\" 方式拼前缀，最后 dropbear_log(LOG_INFO, \"%s\", fullmsg)",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "./configure && make；2016 年源码树（文件在仓库根目录），内置 libtom*，新编译器下可能有警告",
+      "decision": "accept",
+      "decision_reason": "外部字符串被拼进格式串后再次格式化，是典型的二次格式化；补丁只改两个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "仓库 CHANGES 和 oss-security 邮件给的是 Mercurial 修订 b66a483f3dcb，hg 网页返回 403 无法打开；git 提交是按 2016.74 发布前的提交说明 'Improve exit message formatting' 和补丁内容对应上的，没有哈希级别的直接证据。NVD 把它归为 CWE-20，这里按补丁记为 CWE-134。服务端路径的来源是网络认证请求，source_kind 只能填一个，填了客户端的 argv。"
+    },
+    {
+      "id": "netopeer2-cve-2026-63201",
+      "project": "Netopeer2",
+      "family": "netopeer2",
+      "advisory_ids": [
+        "CVE-2026-63201",
+        "GHSA-25gm-4x89-7r2q"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-63201",
+        "https://github.com/CESNET/netopeer2/security/advisories/GHSA-25gm-4x89-7r2q"
+      ],
+      "repo_url": "https://github.com/CESNET/netopeer2.git",
+      "fix_commits": [
+        "e98beb2d4d8cc82875208bccb8e1348a8e9e95b3"
+      ],
+      "before_commit": "5be28a93e783b41d1c284c1275c9b24237d0454d",
+      "cwe": "CWE-134",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/log.c",
+          "function": "np2log_printf"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "NETCONF get RPC 中非法 subtree filter 的文本；据 NVD 描述由 src/netconf.c 的 np2srv_rpc_get_cb 经 ERR() 宏传给 np2log_printf",
+      "sink_kind": "format",
+      "sink_detail": "np2log_printf 先用 vsnprintf 安全地生成 msg，再把 msg 当格式串传给项目日志包装函数 np2log(priority, \"NP\", msg)，后者内部是 vsyslog(priority, fmt, ap) / vfprintf",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "改为 np2log(priority, \"NP\", \"%s\", msg)",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "依赖 libyang、libnetconf2、sysrepo，三者都要从源码按匹配版本构建",
+      "decision": "accept",
+      "decision_reason": "已格式化的消息再次被当作格式串传给项目日志函数，补丁 2 行，前后差异明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交。从 np2srv_rpc_get_cb 到 np2log_printf 的调用链取自 NVD 描述，本次只读了 src/log.c 的补丁和修复前的 np2log 定义，没有逐行核对 src/netconf.c。GHSA 页面没有单独抓取。NVD 描述提到受影响与修复的版本边界尚不明确（公开仓库没有 2.8.8 标签）。"
+    },
+    {
+      "id": "coturn-cve-2026-68553",
+      "project": "coturn",
+      "family": "coturn",
+      "advisory_ids": [
+        "CVE-2026-68553",
+        "GHSA-4g7c-p5wg-j4hp"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-68553",
+        "https://github.com/coturn/coturn/security/advisories/GHSA-4g7c-p5wg-j4hp"
+      ],
+      "repo_url": "https://github.com/coturn/coturn.git",
+      "fix_commits": [
+        "8fa38032bb4751e11e072d65a8eca3c06c950979"
+      ],
+      "before_commit": "1383f9df27be4dac02018d83ab3ded0972cbe234",
+      "cwe": "CWE-134",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/apps/relay/hiredis_libevent2.c",
+          "function": "send_message_to_redis"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "STUN 报文的 USERNAME / REALM 属性；据公告，它们通过 is_secure_string() 检查后在 src/apps/relay/ns_ioalib_engine_impl.c 的多处调用点被拼进 Redis key",
+      "sink_kind": "format",
+      "sink_detail": "项目包装函数 send_message_to_redis 用 snprintf 把 command 和 key 拼进 rm.format，再作为格式串传给 hiredis 的 redisAsyncCommand(ac, NULL, e, rm.format, rm.arg)",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "改为固定格式串 \"%s %s %s\"，command、key、值都作为数据参数；删除 redis_message.format 字段",
+      "build_system": "CMake / autotools",
+      "build_risk": "medium",
+      "build_notes": "这段 Redis 代码需要 hiredis 和 libevent 的头文件才会参与编译（修复提交的测试说明也这样写）；另需 OpenSSL",
+      "decision": "accept",
+      "decision_reason": "网络属性被拼进第三方库的格式串参数，汇点不是 printf 家族而是 hiredis 的变参格式接口，对汇点建模是个有价值的考验",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交（GHSA 合并提交，同时新增 tests/test_redis_format.c 回归测试）。本次只读了 hiredis_libevent2.c 的补丁；USERNAME/REALM 到 key 的九处调用点取自提交说明和 NVD 描述，没有逐一核对。GHSA 页面没有单独抓取。"
+    },
+    {
+      "id": "sslh-cve-2022-4639",
+      "project": "sslh",
+      "family": "sslh",
+      "advisory_ids": [
+        "CVE-2022-4639"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-4639"
+      ],
+      "repo_url": "https://github.com/yrutschle/sslh.git",
+      "fix_commits": [
+        "b19f8a6046b080e4c2e28354a58556bb26040c6f"
+      ],
+      "before_commit": "f418ae6128b9aaf090df622634d2fbab503b720c",
+      "cwe": "CWE-134",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "probe.c",
+          "function": "hexdump"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "客户端连接上收到的首包数据（probe.c 中 hexdump(msg_packets, buf, len) 的 buf）",
+      "sink_kind": "format",
+      "sink_detail": "hexdump 把可打印字节原样放进 str，再调用项目日志包装函数 print_message(msg_info, str)，str 处于格式串位置；print_message 内部是 vfprintf / vsyslog（log.c）",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "改为 print_message(msg_info, \"%s\", str)",
+      "build_system": "Makefile",
+      "build_risk": "low",
+      "build_notes": "make；依赖 libconfig 和 PCRE（具体版本未核对），另有若干可选库",
+      "decision": "accept",
+      "decision_reason": "报文字节进入项目日志函数的格式串位置，补丁只有一行",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交。只有开启报文转储日志时才会走到这条路径。"
+    },
+    {
+      "id": "domoticz-cve-2019-10678",
+      "project": "Domoticz",
+      "family": "domoticz",
+      "advisory_ids": [
+        "CVE-2019-10678"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-10678"
+      ],
+      "repo_url": "https://github.com/domoticz/domoticz.git",
+      "fix_commits": [
+        "2119afbe74ee0c914c1d5c4c859c594c08b0ad42"
+      ],
+      "before_commit": "ee70db46f81afa582c96b887b73bcd2a86feda00",
+      "cwe": "CWE-78",
+      "language": "C++",
+      "vulnerable_functions": [
+        {
+          "file": "main/Helper.cpp",
+          "function": "IsArgumentSecure"
+        },
+        {
+          "file": "main/WebServer.cpp",
+          "function": "CWebServer::PostSettings"
+        },
+        {
+          "file": "main/Camera.cpp",
+          "function": "CCameraHandler::TakeUVCSnapshot"
+        },
+        {
+          "file": "main/Camera.cpp",
+          "function": "CCameraHandler::TakeRaspberrySnapshot"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "项目取参函数 request::findValue(&req, \"UVCParams\") / \"RaspCamParams\"（CWebServer::PostSettings）",
+      "sink_kind": "command_exec",
+      "sink_detail": "参数通过 IsArgumentSecure 黑名单后由 m_sql.UpdatePreferencesVar 写入 SQLite；之后 TakeUVCSnapshot / TakeRaspberrySnapshot 用 m_sql.GetPreferencesVar 读回，拼成 \"uvccapture ...\" / \"raspistill ...\" 后 system()",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "只在黑名单数组 szInsecureArgumentOptions 里加了 \"\\n\" 和 \"\\r\" 两项，IsArgumentSecure 函数体没有变",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "依赖 boost、openssl、curl、sqlite、lua、mosquitto 等，构建较重但能在 x86-64 上完成",
+      "decision": "needs_review",
+      "decision_reason": "漏洞真实且补丁已核对，但数据流要经过数据库存取（二阶污点），而且修复只改了一个数据数组，修复前后代码路径完全相同，静态分析无法区分两个版本",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出修复提交，归类为 CWE-93。若要收录，需要专门讨论 oracle：修复前后同一条路径都在，差别只在黑名单内容。"
+    },
+    {
+      "id": "dropbear-cve-2016-3116",
+      "project": "Dropbear SSH",
+      "family": "dropbear",
+      "advisory_ids": [
+        "CVE-2016-3116"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-3116",
+        "https://github.com/mkj/dropbear/blob/master/CHANGES"
+      ],
+      "repo_url": "https://github.com/mkj/dropbear.git",
+      "fix_commits": [
+        "18681875e30e1ea251914417829fdbb50534c9ba"
+      ],
+      "before_commit": "5b2e57aa2fd660575ea3e01c7d5565b530d69e5e",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "svr-x11fwd.c",
+          "function": "x11req"
+        },
+        {
+          "file": "svr-x11fwd.c",
+          "function": "x11setauth"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "x11req 中用项目的报文取值函数 buf_getstring(ses.payload, NULL) 读出的 x11authprot 和 x11authcookie",
+      "sink_kind": "other",
+      "sink_detail": "x11setauth 中 authprog = popen(XAUTH_COMMAND, \"w\")，再 fprintf(authprog, \"add %s %s %s\\n\", ...)：外部数据写进 xauth 的标准输入，被 xauth 当作命令解释，命令行本身是常量",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "新增 xauth_valid_string 白名单校验，x11req 里不合法就拒绝",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "./configure && make；修复前版本的 options.h 默认 #define ENABLE_X11FWD",
+      "decision": "accept",
+      "decision_reason": "客户端报文里的 x11authprot 和 x11authcookie 未经校验写进 xauth 的命令流，可注入 xauth 命令；归入命令注入一类（CWE-77/78），注入对象是 xauth 的命令解释器而不是 shell",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "CHANGES 给的是 Mercurial 修订 a3e8389e01ff（hg 网页 403 打不开）；git 提交按 2016-03-09 的提交说明 'Validate xauth input' 和补丁内容对应。NVD 描述为 CRLF 注入（NVD-CWE-Other）。 2026-12-07 复核：popen 的命令行是常量，外部数据经 fprintf 进入被执行程序的标准输入。"
+    },
+    {
+      "id": "inetutils-cve-2026-24061",
+      "project": "GNU Inetutils telnetd",
+      "family": "inetutils",
+      "advisory_ids": [
+        "CVE-2026-24061"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24061",
+        "https://www.openwall.com/lists/oss-security/2026/01/20/2"
+      ],
+      "repo_url": "https://codeberg.org/inetutils/inetutils.git",
+      "fix_commits": [
+        "fd702c02497b2f398e739e3119bed0b23dd7aa7b",
+        "ccba9f748aa8d50a38d7748e2e60362edd6a32cc"
+      ],
+      "before_commit": "52d9686c2211d4c4c8799447eec4fc91f592fe2b",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "telnetd/utility.c",
+          "function": "_var_short_name"
+        }
+      ],
+      "source_kind": "env",
+      "source_detail": "getenv(\"USER\")：该环境变量由远端 telnet 客户端通过 NEW-ENVIRON 选项设置",
+      "sink_kind": "command_exec",
+      "sink_detail": "_var_short_name 的返回值经项目函数 expand_line(login_invocation) 展开进登录命令模板，telnetd/pty.c 用 argcv_get 按空白切分后 execv(argv[0], argv)；没有 shell，注入的是参数（-f root）",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "新增 sanitize()：以 '-' 开头或含 shell 元字符的值替换为空串；第二个提交把它用到所有展开变量上",
+      "build_system": "autotools（gnulib）",
+      "build_risk": "medium",
+      "build_notes": "从 git 构建要先 bootstrap 拉 gnulib；发布包可直接 configure。只需要 telnetd 目标",
+      "decision": "needs_review",
+      "decision_reason": "数据流清楚（环境变量 → 模板展开 → execv 参数），但这是参数注入（NVD 记为 CWE-88），不经过 shell，协议允许的 CWE 列表里没有对应项，暂按 CWE-78 记录",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用里直接给出两个 Codeberg 提交。USER 由 NEW-ENVIRON 设置这一点取自公告，本次没有读 telnetd 处理该选项的代码。Savannah 的 git 地址克隆失败，改用 NVD 引用的 Codeberg 仓库。"
+    },
+    {
+      "id": "dd-wrt-cve-2009-2765",
+      "project": "DD-WRT",
+      "family": "dd-wrt",
+      "advisory_ids": [
+        "CVE-2009-2765"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2009-2765"
+      ],
+      "repo_url": "https://github.com/mirror/dd-wrt.git",
+      "fix_commits": [
+        "95b5e022efd9b1aa672b625e150a8007897287a2",
+        "dcdffcf39bf0ef084abdde85961848ad5afd87cc"
+      ],
+      "before_commit": "8f2abcf26744dbd1574c6481dd92c24235438ade",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/router/httpd/httpd.c",
+          "function": "handle_request"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "handle_request 解析出的请求路径 file（含 cgi-bin 的 URI）和 POST 正文 query",
+      "sink_kind": "command_exec",
+      "sink_detail": "路径被 fprintf 写进脚本文件 /tmp/exec.tmp，随后调用项目包装函数 system2(\"chmod 700 /tmp/exec.tmp\") 和 system2(\"/tmp/exec.tmp>/tmp/shellout.asp\")；传给 system2 的字符串是常量，污点经文件内容间接到达",
+      "wrapper_involved": "yes",
+      "taint_shape": "unclear",
+      "fix_kind": "用 #if 0 整段禁用 cgi-bin 处理分支，并把鉴权检查挪到执行之前（第二个提交）",
+      "build_system": "固件整树 Makefile",
+      "build_risk": "high",
+      "build_notes": "2009 年的固件源码树，httpd 依赖 nvram、libutils 等厂商库和交叉工具链；主机上只能替身头文件编译",
+      "decision": "needs_review",
+      "decision_reason": "漏洞真实，但污点是先写入脚本文件再执行文件，system2 的实参是常量，常规污点查询表达不了；另外年代久远、构建风险高",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 说修复在 build 12533 之前；GitHub 镜像的提交说明带 git-svn-id，r12532 = 95b5e022…（'remove obsolete code'），r12533 = dcdffcf3…（'in case someone turns it on again'）。第二个提交只看了 --stat（只改 httpd.c），没有读完整补丁。镜像仓库很大，本次用 --filter=tree:0 只取提交对象后按需取树。"
+    },
+    {
+      "id": "qbittorrent-cve-2019-13640",
+      "project": "qBittorrent",
+      "family": "qbittorrent",
+      "advisory_ids": [
+        "CVE-2019-13640"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-13640",
+        "https://github.com/qbittorrent/qBittorrent/issues/10925"
+      ],
+      "repo_url": "https://github.com/qbittorrent/qBittorrent.git",
+      "fix_commits": [
+        "a610c8567e55516231d199b551e0e7e2dca70cbf"
+      ],
+      "before_commit": "7f3291c3de09336eee809a1917f0a2dd0feadd94",
+      "cwe": "CWE-78",
+      "language": "C++",
+      "vulnerable_functions": [
+        {
+          "file": "src/app/application.cpp",
+          "function": "Application::runExternalProgram"
+        }
+      ],
+      "source_kind": "other",
+      "source_detail": "种子名称、tracker 等种子元数据（可来自 RSS 订阅自动下载），在 runExternalProgram 中替换进用户配置的命令模板 program",
+      "sink_kind": "command_exec",
+      "sink_detail": "QProcess::startDetached(QLatin1String(\"/bin/sh\"), {QLatin1String(\"-c\"), program})",
+      "wrapper_involved": "no",
+      "taint_shape": "yes",
+      "fix_kind": "改为 QProcess::startDetached(program)，不再经 /bin/sh",
+      "build_system": "qmake / autotools（Qt5）",
+      "build_risk": "medium",
+      "build_notes": "依赖 Qt5、libtorrent-rasterbar、boost；可只编 qbittorrent-nox",
+      "decision": "needs_review",
+      "decision_reason": "污点形态干净、补丁一行，但 qBittorrent 是桌面／NAS 下载程序，不属于协议列出的 IoT 组件类别，是否收录需要决定",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只引用了 issue #10925；提交按提交说明 'Prevent command injection via \"Run external program\" function'（Closes #10925）定位。master 上是 a610c856…，4.1.x 发布分支上另有内容相同的 2ef96eb218f788c51870e0d68c737e62adbb25ff。issue 页面没有单独抓取。"
+    },
+    {
+      "id": "netatalk-cve-2008-5718",
+      "project": "Netatalk",
+      "family": "netatalk",
+      "advisory_ids": [
+        "CVE-2008-5718"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2008-5718"
+      ],
+      "repo_url": "https://github.com/Netatalk/netatalk.git",
+      "fix_commits": [
+        "7fdf387c6afc7d07ee54a45d1e62e8572eeaa21d",
+        "18b1ed14673cfa7b72a67c97dacdf3dde4b86238"
+      ],
+      "before_commit": "f60547a204aa62ed7b1f8548e1705a9b2cdee96e",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "etc/papd/lp.c",
+          "function": "pipexlate"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "PAP 打印请求里的作业属性（如 Title），在 pipexlate 中替换进管道命令模板的 % 变量",
+      "sink_kind": "command_exec",
+      "sink_detail": "据 NVD 描述，展开后的字符串作为打印管道命令执行（提交说明称 'popen variables expansion'）；popen 调用点本次没有读到",
+      "wrapper_involved": "unknown",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "第一个提交新增 quote()，对 $ \\ \" ` 加反斜杠；第二个提交把转义字符表扩大到二十多个",
+      "build_system": "autotools",
+      "build_risk": "high",
+      "build_notes": "2008 年的 CVS 转换历史，旧版 autotools 和 Berkeley DB 依赖，在现代主机上构建风险高",
+      "decision": "needs_review",
+      "decision_reason": "形态是网络字段进入 popen 命令，但修复分两次、相隔五个月，提交与编号的对应是按提交说明推断的，年代久远难以构建",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 没有引用任何提交。两个提交是在 etc/papd/lp.c 的历史里按说明 'quote chars in popen variables expansion'（2008-08-14）和 'Expand list of shell metacharacters to escape in variable substitution'（2009-01-28）找到的，哪一个对应本编号没有直接证据；期间还有一个 'revert lp debian security patch' 提交没有细看。"
+    },
+    {
+      "id": "opennds-cve-2026-38820",
+      "project": "openNDS",
+      "family": "opennds",
+      "advisory_ids": [
+        "CVE-2026-38820"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-38820"
+      ],
+      "repo_url": "https://github.com/openNDS/openNDS.git",
+      "fix_commits": [
+        "8c03750d9a17d601fa7bd03ae7cde20c7c8d1252"
+      ],
+      "before_commit": "f99ef72e2aeb8494f74b2c84e3a9a97b4a181b7d",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "/opennds_preauth/ 端点的 fas 查询参数",
+      "sink_kind": "command_exec",
+      "sink_detail": "注入发生在 shell 脚本 forward_authentication_service/libs/libopennds.sh 内部",
+      "wrapper_involved": "unknown",
+      "taint_shape": "no",
+      "fix_kind": "只在 libopennds.sh 中增加 17 行检查，没有改 C 代码",
+      "build_system": "Makefile",
+      "build_risk": "low",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "修复提交只改 shell 脚本，漏洞逻辑不在 C/C++ 代码里",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "同一批的 CVE-2026-38822（client_params.sh）按 NVD 描述也是脚本问题，没有单独建记录。另外 CVE-2023-38317/38318/38319/38323（配置文件项进入命令）在 v10.1.2..v10.1.3 区间里找不到能对应的提交，也没有收录。"
+    },
+    {
+      "id": "busybox-cve-2011-2716",
+      "project": "BusyBox udhcpc",
+      "family": "busybox",
+      "advisory_ids": [
+        "CVE-2011-2716"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2011-2716",
+        "https://bugs.busybox.net/show_bug.cgi?id=3979"
+      ],
+      "repo_url": "https://git.busybox.net/busybox",
+      "fix_commits": [
+        "7280d2017d8075267a12e469983e38277dcf0374"
+      ],
+      "before_commit": "53782d9221c854be057edfc4e847ea13717dfece",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "networking/udhcp/dhcpc.c",
+          "function": "xmalloc_optname_optval"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DHCP 应答中的 HOST_NAME、DOMAIN_NAME、NIS_DOMAIN、TFTP_SERVER_NAME 选项",
+      "sink_kind": "other",
+      "sink_detail": "选项值由 xmalloc_optname_optval 转成环境变量字符串交给 udhcpc 脚本；真正把它当命令解释的是外部 shell 脚本",
+      "wrapper_involved": "no",
+      "taint_shape": "no",
+      "fix_kind": "新增 OPTION_STRING_HOST 类型和 good_hostname 校验，不合法的值替换为 \"bad\"",
+      "build_system": "Kconfig + Makefile",
+      "build_risk": "low",
+      "build_notes": "make defconfig && make",
+      "decision": "reject",
+      "decision_reason": "C 代码里没有命令执行汇点，危险操作发生在仓库外的 shell 脚本中；C 侧只是把网络数据放进环境变量",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "提交说明写明 Closes 3979，与 NVD 引用的 bugs.busybox.net 编号一致（该 bug 页面没有单独抓取）。这一类“DHCP 选项 → 环境变量 → 钩子脚本”的漏洞很多（dhcpcd、dhclient、wicked、dracut），都卡在同一个原因上。"
+    },
+    {
+      "id": "dhcpcd-cve-2011-0996",
+      "project": "dhcpcd",
+      "family": "dhcpcd",
+      "advisory_ids": [
+        "CVE-2011-0996"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2011-0996"
+      ],
+      "repo_url": "https://github.com/NetworkConfiguration/dhcpcd.git",
+      "fix_commits": [
+        "66fedad6625f9cb6add84ac459f38fdc6397c52d"
+      ],
+      "before_commit": "8d796699f002876a72d7543d426a5d42991f0b05",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "dhcp.c",
+          "function": "print_string"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DHCP 报文中的主机名等字符串选项",
+      "sink_kind": "other",
+      "sink_detail": "print_string 转义后的值作为环境变量交给 dhcpcd-run-hooks 及各钩子脚本，由脚本解释",
+      "wrapper_involved": "no",
+      "taint_shape": "no",
+      "fix_kind": "C 侧只在 print_string 的转义表里加了 | 和 &；主要修复在 dhcpcd-hooks/ 下的 shell 脚本",
+      "build_system": "configure + Makefile",
+      "build_risk": "low",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "汇点在 shell 钩子脚本，C 代码只有两行转义表改动",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "提交说明写的是 'Fixes CVE-2011-996'（少一个 0）；NVD 引用的是作者旧站点的 changeset 地址，没有 GitHub 提交，对应关系来自提交说明。"
+    },
+    {
+      "id": "cups-filters-cve-2014-4336",
+      "project": "cups-filters (cups-browsed)",
+      "family": "cups-filters",
+      "advisory_ids": [
+        "CVE-2014-4336"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2014-4336",
+        "https://www.openwall.com/lists/oss-security/2014/06/19/12"
+      ],
+      "repo_url": "https://github.com/OpenPrinting/cups-filters.git",
+      "fix_commits": [
+        "fdd8fd5a95fe6b142c7fe2ef351f1ab661082aea"
+      ],
+      "before_commit": "c1e88181caa7db6444eded7729a968c4c33c65ed",
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "utils/cups-browsed.c",
+          "function": "generate_local_queue"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "网络上发现的远程 IPP 打印机的主机名、队列名等",
+      "sink_kind": "other",
+      "sink_detail": "这些字符串被写进为队列生成的 System V 接口脚本，命令注入发生在之后脚本被执行时",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "generate_local_queue 里对主机名和队列名调用 remove_bad_chars，同时改了内存释放和空白格式",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "2014 年的 1.0.x 源码树，依赖 cups、avahi、glib、poppler、qpdf 等",
+      "decision": "reject",
+      "decision_reason": "污点先进入生成的脚本文件再被执行，C 代码里没有直接的命令执行汇点；补丁还混有内存管理和格式改动",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用的是 bzr 修订 7194；git 提交按 2014-04-24 的提交说明 'Additional fixing for CVE-2014-2707 (initial fix in 1.0.51)' 对应，它是否就是 bzr 7194 没有直接证据。openwall 邮件页面没有单独抓取，只核对了 NVD 接口记录。"
+    },
+    {
+      "id": "snapcast-cve-2023-36177",
+      "project": "Snapcast",
+      "family": "snapcast",
+      "advisory_ids": [
+        "CVE-2023-36177"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-36177"
+      ],
+      "repo_url": "https://github.com/badaix/snapcast.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C++",
+      "vulnerable_functions": [],
+      "source_kind": "network_recv",
+      "source_detail": "JSON-RPC API 请求（据 NVD 描述）",
+      "sink_kind": "command_exec",
+      "sink_detail": "未核实；NVD 只说可通过 JSON-RPC 请求执行任意代码",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未找到修复提交",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "公开仓库里找不到可以对应的修复提交，NVD 也没有引用任何提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "NVD 引用的第三方分析文章（oxnan.com）返回 404。在 v0.27.0..v0.28.0 的提交说明里按 stream/process/script/security 等关键词没有找到对应修复。NVD 归类为 CWE-94。"
+    },
+    {
+      "id": "freeswitch-cve-2026-116786",
+      "project": "FreeSWITCH",
+      "family": "freeswitch",
+      "advisory_ids": [
+        "CVE-2026-116786",
+        "GHSA-xjxm-9qx6-w3fj"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116786",
+        "https://github.com/signalwire/freeswitch/security/advisories/GHSA-xjxm-9qx6-w3fj"
+      ],
+      "repo_url": "https://github.com/signalwire/freeswitch.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [],
+      "source_kind": "network_recv",
+      "source_detail": "SIP REFER 请求里 Refer-To URI 的参数和头（sofia_handle_sip_i_refer）",
+      "sink_kind": "other",
+      "sink_detail": "值被放进传给 switch_ivr_originate() 的通道变量块，逗号被解析成变量分隔符，从而注入 execute_on_originate 之类的变量，间接触发 system 拨号方案应用",
+      "wrapper_involved": "unknown",
+      "taint_shape": "no",
+      "fix_kind": "未读补丁",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "本质是通道变量注入（解析歧义），命令执行是被注入变量的副作用，不是数据直接流入命令字符串",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "只核对了 NVD 接口记录的描述；NVD 引用的提交 fbac12b451a146fdac5104d25d337145be989e84 没有在本地克隆中确认，因此没有写进 fix_commits。"
+    },
+    {
+      "id": "zoneminder-cve-2026-30971",
+      "project": "ZoneMinder",
+      "family": "zoneminder",
+      "advisory_ids": [
+        "CVE-2026-30971",
+        "GHSA-g66m-77fq-79v9"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-30971",
+        "https://github.com/ZoneMinder/zoneminder/security/advisories/GHSA-g66m-77fq-79v9"
+      ],
+      "repo_url": "https://github.com/ZoneMinder/zoneminder.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C++",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "监视器配置里的 Device 字段",
+      "sink_kind": "command_exec",
+      "sink_detail": "据 NVD 描述，注入发生在 PHP 和 Perl 的控制路径（Perl qx()/反引号、PHP escapeshellcmd）",
+      "wrapper_involved": "unknown",
+      "taint_shape": "no",
+      "fix_kind": "未读补丁",
+      "build_system": "CMake",
+      "build_risk": "medium",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "漏洞代码是 PHP 和 Perl，不是 C/C++",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "ZoneMinder 的 C++ 部件（zmc/zma 等）在 NVD 的 CWE-78/77 条目里没有查到命令注入记录。NVD 引用的提交 419846c8750c3f45b9b8a1df8cd49c189a14dc03 没有在本地确认。language 字段受取值限制填了 C++，实际漏洞语言见拒绝理由。"
+    },
+    {
+      "id": "srs-cve-2023-34105",
+      "project": "SRS",
+      "family": "srs",
+      "advisory_ids": [
+        "CVE-2023-34105",
+        "GHSA-vpr5-779c-cx62"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-34105",
+        "https://github.com/ossrs/srs/security/advisories/GHSA-vpr5-779c-cx62"
+      ],
+      "repo_url": "https://github.com/ossrs/srs.git",
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C++",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "/api/v1/snapshots 端点的 POST 正文",
+      "sink_kind": "command_exec",
+      "sink_detail": "NVD 引用指向 trunk/research/api-server/server.go，即 Go 写的示例 api-server",
+      "wrapper_involved": "unknown",
+      "taint_shape": "no",
+      "fix_kind": "未读补丁",
+      "build_system": "configure + Makefile",
+      "build_risk": "medium",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "SRS 主体是 C++，但这个漏洞在 Go 写的 research/api-server 里",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "NVD 引用的提交 1d878c2daaf913ad01c6d0bc2f247116c8050338 没有在本地确认。language 字段受取值限制填了 C++。"
+    },
+    {
+      "id": "shibby-tomato-cve-2026-10871",
+      "project": "Tomato by Shibby",
+      "family": "tomato",
+      "advisory_ids": [
+        "CVE-2026-10871"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-10871"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [],
+      "source_kind": "project_wrapper",
+      "source_detail": "nvram 变量 ipv6_6rd_borderrelay（由 Web 界面写入）",
+      "sink_kind": "command_exec",
+      "sink_detail": "/sbin/rc 的 start_6rd_tunnel（据 NVD 描述）",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "没有修复",
+      "build_system": "固件整树 Makefile",
+      "build_risk": "high",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "项目已停止维护，NVD 描述明确说只影响不再受支持的产品，没有修复提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "这是 2026 年一批 Shibby Tomato 1.28 编号的代表（CVE-2026-10870 至 10873、15546、15547、19034 至 19036 等），形态上正是 nvram 取值进入命令执行，但全部没有上游修复。FreshTomato 是它的后续分支，是否在 FreshTomato 中被修过没有逐个核查。"
+    },
+    {
+      "id": "dlink-dir-816-cve-2022-37129",
+      "project": "D-Link DIR-816 固件",
+      "family": "dlink-dir-816",
+      "advisory_ids": [
+        "CVE-2022-37129"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-37129"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "/goform/SystemCommand 的 command 参数",
+      "sink_kind": "command_exec",
+      "sink_detail": "据 NVD 描述，参数经 snprintf 拼接后由 doSystem 执行",
+      "wrapper_involved": "yes",
+      "taint_shape": "unclear",
+      "fix_kind": "未知",
+      "build_system": "厂商闭源固件",
+      "build_risk": "high",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "厂商闭源固件，没有公开源码和 git 修复提交",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "作为“websGetVar/doSystem 类厂商固件漏洞”的代表记录一条：NVD 的 CWE-78/77 条目里这类占绝大多数（D-Link、TOTOLINK、Tenda、WAVLINK、NETGEAR 等），描述里常直接写出 doSystem、lxmldbc_system 这样的包装函数名，但都只有逆向出的函数地址。"
+    },
+    {
+      "id": "mgetty-cve-2018-16741",
+      "project": "mgetty",
+      "family": "mgetty",
+      "advisory_ids": [
+        "CVE-2018-16741"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-16741",
+        "https://www.x41-dsec.de/lab/advisories/x41-2018-007-mgetty"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-78",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "fax/faxq-helper.c",
+          "function": "do_activate"
+        }
+      ],
+      "source_kind": "file",
+      "source_detail": "faxq-helper activate <jobid> 处理的作业文件内容",
+      "sink_kind": "command_exec",
+      "sink_detail": "未核实；NVD 描述为 do_activate 没有过滤 shell 元字符",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未知",
+      "build_system": "Makefile",
+      "build_risk": "medium",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "没有找到带修复提交的公开 git 仓库",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "NVD 的引用里没有任何源码仓库或提交链接。本次没有系统地查找 mgetty 的上游仓库，也没有打开 X41 公告页面，所以“没有公开 git”只是未找到，不是已证实；函数和文件名取自 NVD 描述。"
+    }
+  ]
+}

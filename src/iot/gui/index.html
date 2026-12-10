@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IoT_Sentinel</title>
+<style>
+/* Layout: a fixed rail of runs on the left, one working column on the right (table, case, path). */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --line: #dfe3ea; --fg: #1b2330; --muted: #5d6878;
+  --accent: #1f5fd0; --accent-soft: #e6eefc; --good: #1a7f4b; --good-soft: #e2f4ea;
+  --warn: #a15c00; --warn-soft: #fbefd9; --bad: #b3261e; --bad-soft: #fbe6e4; --code: #f1f3f7; --hit: #fff4c7;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12161d; --panel: #1a2029; --line: #2c3442; --fg: #e4e9f1; --muted: #98a3b4;
+    --accent: #7aa7ff; --accent-soft: #1d2b47; --good: #5fd08f; --good-soft: #173425;
+    --warn: #f0b55a; --warn-soft: #3a2c12; --bad: #ff8a80; --bad-soft: #41201d; --code: #141a22; --hit: #4a4012;
+    color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans); display: flex; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 12px; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+@media (prefers-color-scheme: dark) { button.primary { color: #0b1220; } }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, tr:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+
+#rail { width: 264px; flex: none; border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+#rail header { padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+#rail h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
+#rail header p { margin: 2px 0 12px; color: var(--muted); font-size: 12px; }
+#new-button, #bench-button { display: block; width: 100%; }
+#bench-button { margin-top: 8px; }
+th.chosen { color: var(--accent); }
+td.case { max-width: 300px; white-space: normal; overflow-wrap: anywhere; }
+details { margin-top: 18px; }
+details summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+/* One card per method on a benchmark case: its recorded result, and the switch for the output shown below. */
+.methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+button.method { display: grid; gap: 8px; text-align: left; padding: 10px 12px; border-radius: 8px; align-content: start; }
+button.method[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+button.method .head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+button.method .head small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+button.method .pill { white-space: nowrap; flex: none; }
+td.go { color: var(--muted); width: 1%; padding-left: 0; }
+tr.click:hover td.go { color: var(--accent); }
+button.method .facts { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12px; color: var(--muted); }
+button.method .facts b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+button.method .none { font-size: 12px; color: var(--muted); }
+#runs { overflow-y: auto; padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.rail-label { font-size: 11px; color: var(--muted); letter-spacing: .08em; padding: 10px 8px 4px; }
+.run { display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 6px; padding: 7px 8px; }
+.run:hover { background: var(--bg); }
+.run[aria-current="true"] { background: var(--accent-soft); }
+.run b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.run span { color: var(--muted); font-size: 12px; }
+
+main { flex: 1; min-width: 0; overflow-y: auto; padding: 20px 24px 60px; }
+.crumbs { color: var(--muted); font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.crumbs a { cursor: pointer; text-decoration: none; }
+h2 { font-size: 20px; margin: 6px 0 14px; overflow-wrap: anywhere; }
+h3 { font-size: 14px; margin: 22px 0 8px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-width: 120px; }
+.stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.bar input, .bar select { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 8px; }
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--bg); }
+td.num, th.num { text-align: right; }
+td.wrap { white-space: normal; overflow-wrap: anywhere; min-width: 180px; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; }
+.pill.good { background: var(--good-soft); color: var(--good); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.plain { background: var(--code); color: var(--muted); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 16px 0 12px; flex-wrap: wrap; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 6px 12px; color: var(--muted); }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.note { color: var(--muted); font-size: 13px; }
+.split { display: grid; grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .split { grid-template-columns: 1fr; } }
+.alerts { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; max-height: 72vh; overflow-y: auto; }
+.alert { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 8px 12px; }
+.alert:last-child { border-bottom: 0; }
+.alert:hover { background: var(--bg); }
+.alert[aria-current="true"] { background: var(--accent-soft); }
+.alert code { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.alert small { color: var(--muted); display: block; }
+.path { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding-bottom: 14px; position: relative; }
+.step:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 26px; bottom: 0; width: 2px; background: var(--line); }
+.dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--panel); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); z-index: 1; }
+.step.first .dot { border-color: var(--accent); color: var(--accent); }
+.step.last .dot { border-color: var(--bad); color: var(--bad); }
+.step.label .dot { background: var(--hit); }
+.where { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.tag { font-size: 11px; font-weight: 600; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--code); color: var(--muted); }
+.tag.src { background: var(--accent-soft); color: var(--accent); }
+.tag.snk { background: var(--bad-soft); color: var(--bad); }
+.tag.lab { background: var(--hit); color: var(--fg); }
+pre.code { margin: 6px 0 0; background: var(--code); border-radius: 6px; padding: 6px 0; overflow-x: auto; font: 12.5px/1.55 var(--mono); }
+pre.code div { padding: 0 10px; white-space: pre; }
+pre.code div.at { background: var(--hit); }
+pre.code i { font-style: normal; color: var(--muted); display: inline-block; width: 4.5ch; text-align: right; margin-right: 12px; user-select: none; }
+/* A new analysis: an introduction, then one box per step. */
+.intro { max-width: 820px; margin-bottom: 14px; }
+.intro p { margin: 0 0 8px; }
+form.new { max-width: 820px; display: grid; gap: 12px; }
+.stepbox { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px 16px; display: grid; gap: 10px; min-width: 0; }
+.stepbox h3 { margin: 0; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+.stepbox h3 .n { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--panel); display: grid; place-items: center; font-size: 13px; flex: none; }
+.stepbox p { margin: 0; }
+.stepbox > label[for] { font-weight: 600; font-size: 13px; }
+details.stepbox { margin-top: 0; display: block; }
+details.stepbox summary { margin: 0; }
+details.stepbox[open] summary { margin-bottom: 10px; }
+details.stepbox summary .note { font-weight: 400; margin-left: 6px; }
+details.stepbox label { margin-top: 10px; }
+.examples { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+.examples code { margin-right: 8px; }
+.classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 8px; }
+form.new .classes label { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; align-items: start; align-content: start; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-weight: 400; cursor: pointer; }
+form.new .classes label small { grid-column: 2; }
+form.new .classes label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+form.new .classes input { margin-top: 3px; }
+form.new .classes .note { white-space: nowrap; }
+#f-classes { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+form.new label { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
+form.new label small { font-weight: 400; color: var(--muted); }
+form.new input[type=text], form.new input[type=password], form.new textarea { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 7px 9px; width: 100%; font-family: var(--mono); font-size: 13px; }
+form.new select { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 7px 9px; width: 100%; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 800px) { .two { grid-template-columns: 1fr; } body { flex-direction: column; } #rail { width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 16px; } }
+.error { color: var(--bad); font-weight: 600; }
+ul.changes { list-style: none; padding: 0; margin: 6px 0 14px; display: grid; gap: 4px; }
+ul.changes code { font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+pre.log { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 12px; max-height: 50vh; overflow: auto; font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav id="rail" aria-label="Runs">
+  <header>
+    <h1>IoT_Sentinel</h1>
+    <p>Vulnerability candidates in IoT device software</p>
+    <button class="primary" id="new-button" type="button">Analyse a repository</button>
+    <button id="bench-button" type="button">Benchmark results</button>
+  </header>
+  <div id="runs"></div>
+</nav>
+<main id="main" tabindex="-1"></main>
+<script type="application/json" id="en">{
+"运行": "Runs",
+"物联网设备软件的漏洞候选检测": "Vulnerability candidates in IoT device software",
+"分析一个仓库": "Analyse a repository",
+"请求失败": "Request failed",
+"无标注": "no label",
+"是": "yes",
+"否": "no",
+"网络报文": "network packet",
+"网络服务": "network service",
+"管理界面": "management interface",
+"无线链路": "wireless link",
+"云端与升级": "cloud and update",
+"本机进程间": "local IPC",
+"配置存储": "configuration store",
+"外设与调试口": "peripheral and debug port",
+"命令行与本地文件": "command line and local files",
+"其他": "other",
+"本次启动的分析": "STARTED IN THIS SESSION",
+"运行中": "running",
+"已完成": "finished",
+"失败": "failed",
+"我的分析": "MY ANALYSES",
+"已有的运行": "RECORDED RUNS",
+"例": "cases",
+"还没有任何运行结果。": "No runs yet.",
+"读取结果…": "Loading results…",
+"案例": "Cases",
+"检出（路径经过被修复的函数）": "detected (a path passes through a fixed function)",
+"告警落在被修复的函数内": "alert inside a fixed function",
+"修复后不再报": "gone after the fix",
+"告警（修复前版本）": "alerts (vulnerable version)",
+"模型": "Model",
+"模型花费": "model cost",
+"按项目、编号、类别筛选": "Filter by project, identifier, class",
+"筛选案例": "Filter cases",
+"弱点类别": "Weakness class",
+"全部类别": "All classes",
+"结果": "Outcome",
+"全部结果": "All outcomes",
+"已检出": "Detected",
+"未检出": "Not detected",
+"项目": "Project",
+"类别": "Class",
+"检出": "Detected",
+"在被修复函数内": "In fixed function",
+"告警": "Alerts",
+"前": "before",
+"后": "after",
+"花费": "cost",
+"没有符合条件的案例。": "No case matches.",
+"“检出”按": "“Detected” follows the",
+"论文的口径：有一条报出的路径经过修复提交改动的函数。所有结果都是候选，输入是否可控、边界是否成立需要人工复核。": "paper: a reported path passes through a function the fix changed. Every result is a candidate; whether the input is attacker-controlled and the bound is really missing needs human review.",
+"读取案例…": "Loading case…",
+"这个版本没有分析结果。": "This version has no analysis result.",
+"这个版本没有告警。": "This version has no alerts.",
+"在被修复的函数内": "in the fixed function",
+"路径经过被修复的函数": "path through the fixed function",
+"条路径": "path(s)",
+"来源": "source",
+"在左侧选一条告警，查看外部数据从来源到汇点的每一步。": "Select an alert on the left to follow external data from the source to the sink.",
+"这个版本没有保存模型的选择。": "No model selections were saved for this version.",
+"库函数的来源与汇点": "Library sources and sinks",
+"角色": "Role",
+"函数": "Function",
+"参数": "Parameter",
+"依据": "Reason",
+"汇点": "sink",
+"净化": "sanitizer",
+"入口参数": "Entry parameters",
+"攻击面": "Attack surface",
+"文件": "File",
+"长度": "length",
+"数据": "data",
+"请求字段": "Request fields",
+"结构体": "Struct",
+"字段": "Field",
+"传输回调": "Transport callbacks",
+"常量": "Constants",
+"位置": "Location",
+"攻击者位置": "Attacker position",
+"来源数": "Sources",
+"含义": "Meaning",
+"这个版本没有攻击面记录。": "No attack surface was recorded for this version.",
+"修复前": "Vulnerable",
+"修复后": "Fixed",
+"修复前版本": "vulnerable version",
+"修复后版本": "fixed version",
+"经过被修复函数的告警": "alerts through the fixed function",
+"模型的选择": "model selections",
+"公告": "Advisory",
+"修复提交改动的函数": "Functions the fix changed",
+"版本": "Version",
+"告警与攻击路径": "Alerts and attack paths",
+"模型选了什么": "What the model selected",
+"读取路径…": "Loading path…",
+"路径": "path",
+"源码目录已不在本机，只显示位置。": "The source tree is no longer on this machine; only locations are shown.",
+"被修复的函数": "fixed function",
+"这条结果没有数据流路径（常量类结果只有一个位置）。": "This result has no data-flow path (a constant-driven result has one location).",
+"新分析": "New analysis",
+"名称": "Name",
+"结果保存在这个名字下": "results are stored under this name",
+"仓库目录": "Repository directory",
+"仓库": "Repository",
+"或": "or",
+"地址": "address",
+"自动识别。构建不成功时改为不编译、直接读源码": "detect the build. If no build works, the sources are read without building",
+"构建不成功时改为不编译": "if no build works, the sources are read without building",
+"直接读源码": "directly",
+"获取仓库": "fetching the repository",
+"仓库地址不合法": "Not a repository address",
+"构建方式不合法": "Invalid build mode",
+"仓库里没有": "The repository has no",
+"源文件": "source files",
+"仓库获取或数据库构建失败": "Fetching the repository or creating the database failed",
+"见日志": "see the log",
+"本机上的": "a local",
+"源码目录": "source directory",
+"数据库（二选一）": "database (one of the two)",
+"已有的数据库目录": "Existing database directory",
+"填了就直接使用，不再构建": "used as it is when given; nothing is built",
+"构建命令": "Build command",
+"没有数据库时，用这条命令在仓库目录里编译一次来生成；留空则让": "without a database, this command builds the project once to create one; empty lets",
+"自动识别": "detect the build",
+"可执行文件（可选）": "executable (optional)",
+"留空则用启动时指定的路径，其次是": "empty: the path given at start-up, then",
+"，再次是": ", then",
+"模型（任何兼容": "Model (any service with an",
+"接口的服务）": "style API)",
+"地址": "base URL",
+"例如": "for example",
+"；本机模型可用": "; for a local model",
+"模型名": "Model name",
+"密钥": "key",
+"只交给本机的分析进程，不写入磁盘、不进日志，也不会被浏览器记住": "handed only to the local analysis process; not written to disk or logs, not remembered by the browser",
+"附加请求字段（可选）": "Extra request fields (optional)",
+"对象，用于某家服务特有的开关，例如关闭推理：": "object for a switch only one provider knows, for example reasoning off:",
+"仓库里的源码片段会发送给你填写的模型服务；只对允许外发的代码使用托管模型。": "Source excerpts of the repository are sent to the model service you enter; use a hosted model only with code you may disclose.",
+"开始分析": "Start analysis",
+"启动失败": "Could not start",
+"分析任务": "Analysis job",
+"完成": "done",
+"查看结果": "Open results",
+"日志（末尾）": "Log (tail)",
+"…": "…",
+"内存越界写": "Out-of-bounds write",
+"内存越界读": "Out-of-bounds read",
+"命令注入": "Command injection",
+"路径遍历": "Path traversal",
+"格式化字符串": "Format string",
+"硬编码凭据": "Hard-coded credential",
+"硬编码密钥": "Hard-coded key",
+"证书校验被关闭": "Certificate check disabled",
+"内存写": "memory write",
+"内存读": "memory read",
+"常量类": "constant-driven",
+"构建": "Building",
+"数据库": "database",
+"数据库构建失败，见日志": "database build failed, see the log",
+"分析": "Analysing",
+"所有类别的分析都失败了，见日志": "Every class failed, see the log",
+"名称只能用字母、数字和": "A name may use letters, digits and",
+"，最长": ", at most",
+"个字符": "characters",
+"仓库目录不存在": "The repository directory does not exist",
+"数据库目录里没有": "The database directory has no",
+"至少选择一个弱点类别": "Select at least one weakness class",
+"模型名不合法": "Invalid model name",
+"地址必须是": "base URL must be an",
+"附加请求字段必须是一个": "Extra request fields must be a",
+"对象": "object",
+"找不到": "Cannot find",
+"：在表单里填": ": give the path of the",
+"可执行文件的路径，或启动本程序时加": "executable in the form, or start this program with",
+"已有一个分析在运行；这台机器一次只跑一个": "An analysis is already running; this machine runs one at a time",
+"这个名称已经用过，换一个": "This name is taken; choose another",
+"排队": "queued",
+"没有这次运行": "No such run",
+"没有这个案例": "No such case",
+"没有这条告警": "No such alert",
+"没有这个任务": "No such job",
+"请求格式不对": "Malformed request",
+"仓库网址": "repository URL",
+"网址后加": "append",
+"可分析指定版本": "to analyse that version",
+"建库方式": "How the database is created",
+"没有数据库时怎样生成": "used when no database is given",
+"自动：先编译，不成功则直接读源码": "Automatic: build first; if that fails, read the sources without building",
+"必须编译": "Build required",
+"不编译，直接读源码": "No build: read the sources directly",
+"版本对比": "Comparison of two versions",
+"与较早的一次分析对比": "Compare with an earlier analysis",
+"不对比": "no comparison",
+"较早": "Earlier",
+"这一次": "This one",
+"消失": "gone",
+"新增": "new",
+"不变": "unchanged",
+"两次分析没有共同的类别。": "The two analyses share no weakness class.",
+"按告警的源行和汇点行的文本配对，所以行号移动不算变化。两次分析各自由模型选择入口，差别也可能来自选择不同。": "Alerts are matched by the text of their source and sink lines, so moved lines do not count as changes. Each analysis has its own model selections, so a difference can also come from a different selection.",
+"没有这两次分析": "No such pair of analyses",
+"点“分析一个仓库”开始": "Click \"Analyse a repository\" to start",
+"还没有分析": "No analyses yet",
+"没有找到基准结果文件": "The benchmark results file was not found",
+"本机保存的详细运行": "Detailed runs stored on this machine",
+"自带安全规则": "security queries",
+"每种方法在同一批数据库上各跑一次": "Each method was run once on the same databases",
+"每种方法一列": "One column per method",
+"是否检出": "detected or not",
+"右边三列是所选方法的结果": "The three columns on the right show the selected method",
+"方法": "Method",
+"逐例结果": "Results per case",
+"基准结果": "Benchmark results",
+"点一行打开这个案例": "Click a row to open the case",
+"这条结果只有一个位置，没有数据流路径。": "This result has one location and no data-flow path.",
+"查看每种方法的输出": "and see the output of each method",
+"下面每种方法一张卡片": "One card per method below",
+"点一张查看这种方法的输出": "click one to see what that method reported",
+"本机没有详细输出": "no detailed output on this machine",
+"本机没有这种方法在这个案例上的详细输出": "This machine does not have the detailed output of this method on this case",
+"仓库里只带上面的汇总结果": "The repository carries only the summary above",
+"按复现文档重跑之后": "after a rerun as described in docs/REPRODUCING.md",
+"告警和路径可以在这里查看": "the alerts and paths can be read here",
+"这些案例在开发期间可见": "the cases were visible during development",
+"个已公开修复的设备软件漏洞": "publicly fixed vulnerabilities in device software"
+}</script>
+<script>
+const TOKEN = '__TOKEN__';
+// Language: the page is shown in English. Its texts are written in Chinese in the code below; every Chinese run of a
+// rendered text node or label is replaced from the table above (whole run first, then word by word between
+// punctuation). Source code, model reasons and anything marked data-keep are left as they are. Never use a displayed
+// text as a value: give options and buttons their own value or data attribute.
+const EN = JSON.parse(document.getElementById('en').textContent);
+const RUN = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef\u201c\u201d\u2026]+/g, PUNCT = { '（': ' (', '）': ') ', '、': ', ', '：': ': ', '。': '. ', '；': '; ', '，': ', ' };
+const english = text => text.replace(RUN, run => EN[run] !== undefined ? ' ' + EN[run] + ' ' :
+  run.split(/([（）、：。；，])/).map(part => PUNCT[part] || (EN[part] !== undefined ? ' ' + EN[part] + ' ' : part)).join('')).replace(/ {2,}/g, ' ').replace(/ ([,.;:)])/g, '$1').replace(/\( /g, '(');
+function localize(node) {
+  if (node.nodeType === 3) { if (node.parentElement && node.parentElement.closest('pre, code, td.wrap, [data-keep], script, style')) return; if (RUN.test(node.data)) { RUN.lastIndex = 0; const t = english(node.data); if (t !== node.data) node.data = t; } RUN.lastIndex = 0; return; }
+  if (node.nodeType !== 1 || node.closest('pre, code, td.wrap, [data-keep], script, style')) return;
+  for (const a of ['placeholder', 'aria-label', 'title']) { const v = node.getAttribute(a); if (v && RUN.test(v)) node.setAttribute(a, english(v).trim()); RUN.lastIndex = 0; }
+  if (node.matches('pre, code, td.wrap, [data-keep], script, style')) return;
+  for (const child of [...node.childNodes]) localize(child);
+}
+localize(document.body);
+new MutationObserver(list => { for (const m of list) { if (m.type === 'characterData') localize(m.target); else m.addedNodes.forEach(localize); } })
+  .observe(document.body, { childList: true, subtree: true, characterData: true });
+// The address keeps the place, so a view can be reopened or linked and the browser's Back and Forward work:
+// #run, #run/case/version/alert, #~benchmark, #~benchmark/case/method/version/alert, #~new, #~job/id.
+// A page is the first two parts. Going to another page adds a history entry; a change inside a page (method, version,
+// alert) replaces the entry, so Back always leaves the page. After Back, Forward or a typed address (`arrived`), the
+// entry that is already there is kept.
+let arrived = true;
+const page = list => list.slice(0, 2).join('/'), here = () => page(location.hash.slice(1).split('/'));
+const tops = {};          // how far each page was scrolled, so the way back to a list arrives where it was left
+const place = (...parts) => {
+  const next = parts.map(encodeURIComponent), push = !arrived && page(next) !== here();
+  if (!arrived) tops[here()] = main.scrollTop;       // leaving through the page itself: the address still names what is shown
+  arrived = false;
+  try { history[push ? 'pushState' : 'replaceState'](null, '', '#' + next.join('/')); } catch (e) {}
+};
+const main = document.getElementById('main'), rail = document.getElementById('runs');
+main.addEventListener('scroll', () => { tops[here()] = main.scrollTop; });        // covers leaving with the browser's Back
+let state = { runs: [], classes: {}, jobs: [], run: null, table: null, filter: '', group: '', only: '', compare: '' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const get = async (path, params) => {
+  const r = await fetch(path + (params ? '?' + new URLSearchParams(params) : ''));
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || '请求失败');
+  return data;
+};
+const yes = (v, text) => v === undefined ? '<span class="pill plain">无标注</span>' : v ? `<span class="pill good">${text || '是'}</span>` : '<span class="pill plain">否</span>';
+const SURFACES = { 'network.packet': '网络报文', 'network.service': '网络服务', 'web.management': 'Web 管理界面', 'wireless.link': '无线链路',
+  'cloud.update': '云端与升级', 'ipc.bus': '本机进程间', 'config.store': '配置存储', 'peripheral.io': '外设与调试口', 'local.cli': '命令行与本地文件', 'other': '其他' };
+const surface = s => esc(SURFACES[s] || s);
+
+async function loadRuns() {
+  const data = await get('/api/runs');
+  Object.assign(state, { runs: data.runs, classes: data.classes, jobs: data.jobs });
+  let html = '';
+  const running = data.jobs.filter(j => j.state === 'running');
+  if (data.jobs.length) {
+    html += '<div class="rail-label">本次启动的分析</div>';
+    for (const j of data.jobs) html += `<button class="run" data-job="${esc(j.id)}"><b>${esc(j.name)}</b><span>${j.state === 'running' ? '运行中：' + esc(j.stage) : j.state === 'finished' ? '已完成' : '失败'}</span></button>`;
+  }
+  const mine = data.runs.filter(r => r.kind === 'mine');
+  if (mine.length) {
+    html += '<div class="rail-label">我的分析</div>';
+    for (const r of mine) html += `<button class="run" data-run="${esc(r.run)}" aria-current="${state.run === r.run}"><b>${esc(r.run)}</b><span>${r.cases} 例${r.model ? ' · ' + esc(r.model) : ''}</span></button>`;
+  }
+  rail.innerHTML = html || '<p class="note" style="padding:8px">还没有分析。点“分析一个仓库”开始。</p>';
+  return running.length;
+}
+rail.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.run) showRun(b.dataset.run); else if (b.dataset.job) showJob(b.dataset.job);
+});
+document.getElementById('new-button').addEventListener('click', showNew);
+document.getElementById('bench-button').addEventListener('click', () => showBenchmark());
+
+function fail(err) { main.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+
+async function showRun(run) {
+  const top = tops[encodeURIComponent(run)] || 0;
+  current = null; state.run = run; place(run);
+  if (!state.table || state.table.run !== run) { state.filter = ''; state.group = ''; state.only = ''; }      // back from a case: the filters stay
+  main.innerHTML = '<p class="note">读取结果…</p>';
+  try { state.table = await get('/api/run', { run }); } catch (err) { return fail(err); }
+  loadRuns(); renderRun(); localize(main); main.scrollTop = top;      // texts first: their final length decides the heights
+}
+function renderRun() {
+  const rows = state.table.rows, info = state.runs.find(r => r.run === state.run) || {};
+  const labelled = rows.filter(r => r.labelled);
+  const sum = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
+  const groups = [...new Set(rows.map(r => r.group).filter(Boolean))];
+  const others = info.kind === 'mine' ? state.runs.filter(r => r.kind === 'mine' && r.run !== state.run) : [];
+  if (!others.some(r => r.run === state.compare)) state.compare = '';
+  const shown = rows.filter(r => (!state.group || r.group === state.group) &&
+    (!state.only || (state.only === 'hit' ? r.detected : state.only === 'miss' ? r.labelled && !r.detected : r.apart)) &&
+    (!state.filter || (r.case + ' ' + r.project + ' ' + r.cwe + ' ' + r.advisory).toLowerCase().includes(state.filter.toLowerCase())));
+  const pairs = labelled.length || rows.some(r => r.ran_after);      // benchmark cases have a version before and after the fix; one's own repository has one
+  main.innerHTML = `
+    <div class="crumbs">${info.kind === 'recorded' ? '<a data-bench>基准结果</a><span>/</span>' : ''}<span>运行</span></div>
+    <h2>${esc(state.run)}</h2>
+    ${info.source ? `<p class="note">仓库 <code>${esc(info.source)}</code>${info.database_mode ? ` · 建库方式 <code>${esc(info.database_mode)}</code>` : ''}</p>` : ''}
+    <div class="stats">
+      <div class="stat"><b>${rows.length}</b><span>案例</span></div>
+      ${labelled.length ? `<div class="stat"><b>${labelled.filter(r => r.detected).length} / ${labelled.length}</b><span>检出（路径经过被修复的函数）</span></div>
+      <div class="stat"><b>${labelled.filter(r => r.in_function).length}</b><span>告警落在被修复的函数内</span></div>
+      <div class="stat"><b>${labelled.filter(r => r.apart).length}</b><span>修复后不再报</span></div>` : ''}
+      <div class="stat"><b>${sum('alerts')}</b><span>${pairs ? '告警（修复前版本）' : '告警'}</span></div>
+      ${info.model ? `<div class="stat"><b style="font-size:14px;line-height:30px">${esc(info.model)}</b><span>模型</span></div>` : ''}
+      ${info.cost ? `<div class="stat"><b>$${info.cost.toFixed(2)}</b><span>模型花费</span></div>` : ''}
+    </div>
+    <div class="bar">
+      <input id="filter" type="search" placeholder="按项目、编号、类别筛选" value="${esc(state.filter)}" aria-label="筛选案例">
+      <select id="group" aria-label="弱点类别"><option value="">全部类别</option>${groups.map(g => `<option value="${esc(g)}" ${g === state.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>
+      <select id="only" aria-label="结果"><option value="">全部结果</option><option value="hit" ${state.only === 'hit' ? 'selected' : ''}>已检出</option><option value="miss" ${state.only === 'miss' ? 'selected' : ''}>未检出</option><option value="apart" ${state.only === 'apart' ? 'selected' : ''}>修复后不再报</option></select>
+      <span class="note">${shown.length} 例</span>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>案例</th><th>项目</th><th>类别</th>${labelled.length ? '<th>检出</th><th>在被修复函数内</th><th>修复后不再报</th>' : ''}${pairs ? '<th class="num">告警 前</th><th class="num">后</th>' : '<th class="num">告警</th>'}<th class="num">token</th><th class="num">花费</th></tr></thead>
+      <tbody>${shown.map(r => `<tr class="click" tabindex="0" data-case="${esc(r.case)}">
+        <td>${esc(r.case)}</td><td>${esc(r.project)}</td><td>${esc(r.cwe)}${r.group ? ' · ' + esc(r.group) : ''}</td>
+        ${labelled.length ? `<td>${yes(r.detected, '检出')}</td><td>${yes(r.in_function)}</td><td>${yes(r.apart)}</td>` : ''}
+        <td class="num">${r.alerts}</td>${pairs ? `<td class="num">${r.ran_after ? r.alerts_after : '–'}</td>` : ''}
+        <td class="num">${r.tokens ? r.tokens.toLocaleString() : '–'}</td><td class="num">${r.cost ? '$' + r.cost.toFixed(3) : '–'}</td></tr>`).join('') || '<tr><td colspan="10" class="note">没有符合条件的案例。</td></tr>'}</tbody>
+    </table></div>
+    <p class="note">“检出”按 IRIS 论文的口径：有一条报出的路径经过修复提交改动的函数。所有结果都是候选，输入是否可控、边界是否成立需要人工复核。</p>
+    ${others.length ? `<h3>版本对比</h3>
+    <div class="bar"><label for="cmp">与较早的一次分析对比</label><select id="cmp"><option value="">不对比</option>${others.map(r => `<option value="${esc(r.run)}" title="${esc(r.source || '')}" ${state.compare === r.run ? 'selected' : ''}>${esc(r.run)}</option>`).join('')}</select></div>
+    <div id="cmp-out"></div>` : ''}`;
+  const bench = main.querySelector('[data-bench]'); if (bench) bench.addEventListener('click', () => showBenchmark());
+  const cmp = document.getElementById('cmp');
+  if (cmp) { cmp.addEventListener('change', () => { state.compare = cmp.value; showCompare(); }); showCompare(); }
+  const filter = document.getElementById('filter');
+  filter.addEventListener('input', () => { state.filter = filter.value; const at = filter.selectionStart; renderRun(); const f = document.getElementById('filter'); f.focus(); f.setSelectionRange(at, at); });
+  document.getElementById('group').addEventListener('change', e => { state.group = e.target.value; renderRun(); });
+  document.getElementById('only').addEventListener('change', e => { state.only = e.target.value; renderRun(); });
+  const open = e => { const tr = e.target.closest('tr[data-case]'); if (tr && (e.type === 'click' || e.key === 'Enter')) showCase(state.run, tr.dataset.case, 'before'); };
+  main.querySelector('tbody').addEventListener('click', open); main.querySelector('tbody').addEventListener('keydown', open);
+}
+
+let bench = null;
+async function loadBenchmark() {
+  if (bench) return;            // filters and the place in the list are kept while a case is open
+  const d = await get('/api/benchmark');
+  bench = { d, filter: '', group: '', only: '', method: (d.methods.find(m => m.key !== 'codeql') || d.methods[0] || {}).key || '' };
+}
+async function showBenchmark() {
+  const top = tops['~benchmark'] || 0;
+  state.run = null; current = null; place('~benchmark'); loadRuns();
+  main.innerHTML = '<p class="note">读取结果…</p>';
+  try { await loadBenchmark(); } catch (err) { return fail(err); }
+  renderBenchmark(); localize(main); main.scrollTop = top;
+}
+// A benchmark case: what every method reported on it, and the output of the one that is selected.
+async function showBenchCase(name, method, version, tab, alert) {
+  state.run = null;
+  try { await loadBenchmark(); } catch (err) { return fail(err); }
+  const row = bench.d.rows.find(r => r.case === name), keys = bench.d.methods.map(m => m.key);
+  if (!row) return showBenchmark();
+  const has = key => (row.results[key] || {}).paths;
+  if (!keys.includes(method)) method = has(bench.method) ? bench.method : keys.find(has) || bench.method;
+  version = version === 'after' ? 'after' : 'before';
+  place('~benchmark', name, method, version);
+  const same = current && current.row === row;       // switching method or version: keep the page until the new output is there
+  if (!same) main.innerHTML = '<p class="note">读取案例…</p>';
+  let d; try { d = await get('/api/case', { method, case: name, version }); } catch (err) { return fail(err); }
+  current = { d, tab: method === 'codeql' ? 'alerts' : tab || 'alerts', alert, row, method };
+  renderCase(); if (!same) main.scrollTop = 0;
+}
+function renderBenchmark() {
+  const { d } = bench, rows = d.rows, methods = d.methods;
+  if (!rows.length) { main.innerHTML = '<div class="crumbs"><span>基准结果</span></div><h2>基准结果</h2><p class="note">没有找到基准结果文件。</p>'; return; }
+  const of = (r, key) => r.results[key] || {};
+  const count = (key, field) => rows.filter(r => of(r, key)[field]).length;
+  const total = key => rows.reduce((a, r) => a + (of(r, key).alerts || 0), 0);
+  const groups = [...new Set(rows.map(r => r.group).filter(Boolean))];
+  const chosen = methods.find(m => m.key === bench.method) || methods[0];
+  const shown = rows.filter(r => (!bench.group || r.group === bench.group) &&
+    (!bench.only || (bench.only === 'hit' ? of(r, chosen.key).detected : bench.only === 'miss' ? !of(r, chosen.key).detected : of(r, chosen.key).apart)) &&
+    (!bench.filter || (r.case + ' ' + r.project + ' ' + r.cwe + ' ' + r.advisory).toLowerCase().includes(bench.filter.toLowerCase())));
+  const cell = (r, m) => `<td>${yes(of(r, m.key).detected ?? undefined)}</td>`;
+  main.innerHTML = `
+    <div class="crumbs"><span>基准结果</span></div>
+    <h2>基准结果</h2>
+    <p class="note">${rows.length} 个已公开修复的设备软件漏洞。每种方法在同一批数据库上各跑一次；这些案例在开发期间可见。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>方法</th><th class="num">检出</th><th class="num">在被修复函数内</th><th class="num">修复后不再报</th><th class="num">告警 前</th></tr></thead>
+      <tbody>${methods.map(m => `<tr><td><b>${esc(m.title)}</b></td><td class="num"><b>${count(m.key, 'detected')}</b> / ${rows.length}</td><td class="num">${count(m.key, 'in_function')}</td><td class="num">${count(m.key, 'apart')}</td><td class="num">${total(m.key).toLocaleString()}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">“检出”按 IRIS 论文的口径：有一条报出的路径经过修复提交改动的函数。所有结果都是候选，输入是否可控、边界是否成立需要人工复核。</p>
+    <h3>逐例结果</h3>
+    <p class="note">点一行打开这个案例，查看每种方法的输出。每种方法一列：是否检出。右边三列是所选方法的结果。</p>
+    <div class="bar">
+      <input id="b-filter" type="search" placeholder="按项目、编号、类别筛选" value="${esc(bench.filter)}" aria-label="筛选案例">
+      <select id="b-group" aria-label="弱点类别"><option value="">全部类别</option>${groups.map(g => `<option value="${esc(g)}" ${g === bench.group ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>
+      <select id="b-method" aria-label="方法">${methods.map(m => `<option value="${esc(m.key)}" ${m.key === chosen.key ? 'selected' : ''}>${esc(m.title)}</option>`).join('')}</select>
+      <select id="b-only" aria-label="结果"><option value="">全部结果</option><option value="hit" ${bench.only === 'hit' ? 'selected' : ''}>已检出</option><option value="miss" ${bench.only === 'miss' ? 'selected' : ''}>未检出</option><option value="apart" ${bench.only === 'apart' ? 'selected' : ''}>修复后不再报</option></select>
+      <span class="note">${shown.length} 例</span>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>案例</th>${methods.map(m => `<th class="${m.key === chosen.key ? 'chosen' : ''}">${esc(m.title.replace('IoT_Sentinel + ', '').split(' ')[0] === 'CodeQL' ? 'CodeQL' : m.title.replace('IoT_Sentinel + ', ''))}</th>`).join('')}<th>在被修复函数内</th><th>修复后不再报</th><th class="num">告警 前 → 后</th><th></th></tr></thead>
+      <tbody>${shown.map(r => { const x = of(r, chosen.key); return `<tr class="click" tabindex="0" data-case="${esc(r.case)}">
+        <td class="case">${esc(r.case)}<br><span class="note">${r.advisory && !r.case.toLowerCase().endsWith(r.advisory.toLowerCase()) ? esc(r.advisory) + ' · ' : ''}${r.project ? esc(r.project) + ' · ' : ''}${esc(r.cwe)}${r.group ? ' · ' + esc(r.group) : ''}</span></td>
+        ${methods.map(m => cell(r, m)).join('')}
+        <td>${yes(x.in_function === null ? undefined : x.in_function)}</td><td>${yes(x.apart === null ? undefined : x.apart)}</td>
+        <td class="num">${x.alerts ?? '–'} → ${x.alerts_after ?? '–'}</td><td class="go" aria-hidden="true">›</td></tr>`; }).join('') || `<tr><td colspan="${methods.length + 5}" class="note">没有符合条件的案例。</td></tr>`}</tbody>
+    </table></div>
+    ${d.runs.length ? `<details><summary>本机保存的详细运行（${d.runs.length}）</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>运行</th><th>模型</th><th class="num">案例</th></tr></thead>
+      <tbody>${d.runs.map(r => `<tr class="click" tabindex="0" data-run="${esc(r.run)}"><td>${esc(r.run)}</td><td>${esc(r.model || '–')}</td><td class="num">${r.cases}</td></tr>`).join('')}</tbody>
+    </table></div></details>` : ''}`;
+  const filter = document.getElementById('b-filter');
+  filter.addEventListener('input', () => { bench.filter = filter.value; const at = filter.selectionStart; renderBenchmark(); const f = document.getElementById('b-filter'); f.focus(); f.setSelectionRange(at, at); });
+  for (const [id, key] of [['b-group', 'group'], ['b-method', 'method'], ['b-only', 'only']]) document.getElementById(id).addEventListener('change', e => { bench[key] = e.target.value; renderBenchmark(); });
+  const open = e => {
+    if (e.type !== 'click' && e.key !== 'Enter') return;
+    const tr = e.target.closest('tr[data-case], tr[data-run]');
+    if (tr && tr.dataset.case) showBenchCase(tr.dataset.case); else if (tr) showRun(tr.dataset.run);
+  };
+  main.querySelectorAll('tbody').forEach(body => { body.addEventListener('click', open); body.addEventListener('keydown', open); });
+}
+
+async function showCompare() {
+  const out = document.getElementById('cmp-out'); if (!out) return;
+  if (!state.compare) { out.innerHTML = ''; return; }
+  out.innerHTML = '<p class="note">读取结果…</p>';
+  let d; try { d = await get('/api/compare', { old: state.compare, new: state.run }); } catch (err) { out.innerHTML = `<p class="error">${esc(err.message)}</p>`; return; }
+  if (!d.classes.length) { out.innerHTML = '<p class="note">两次分析没有共同的类别。</p>'; return; }
+  out.innerHTML = `<div class="scroll"><table>
+      <thead><tr><th>类别</th><th class="num">较早</th><th class="num">这一次</th><th class="num">消失</th><th class="num">新增</th><th class="num">不变</th></tr></thead>
+      <tbody>${d.classes.map(c => `<tr><td>${esc(c.cwe)}${c.title ? ' · ' + esc(c.title) : ''}</td><td class="num">${c.alerts_old}</td><td class="num">${c.alerts_new}</td><td class="num">${c.gone.length}</td><td class="num">${c.new.length}</td><td class="num">${c.kept}</td></tr>`).join('')}</tbody>
+    </table></div>
+    ${d.classes.filter(c => c.gone.length || c.new.length).map(c => `<h4>${esc(c.cwe)}</h4><ul class="changes">
+      ${c.gone.map(w => `<li><span class="pill good">消失</span> <code>${esc(w)}</code></li>`).join('')}${c.new.map(w => `<li><span class="pill bad">新增</span> <code>${esc(w)}</code></li>`).join('')}</ul>`).join('')}
+    <p class="note">按告警的源行和汇点行的文本配对，所以行号移动不算变化。两次分析各自由模型选择入口，差别也可能来自选择不同。</p>`;
+}
+
+let current = null;
+function methodCards() {
+  return `<div class="methods" role="tablist" aria-label="方法">${bench.d.methods.map(m => { const x = current.row.results[m.key] || {};
+    return `<button class="method" role="tab" data-method="${esc(m.key)}" aria-selected="${m.key === current.method}">
+      <span class="head"><span><b>${esc(m.key === 'codeql' ? 'CodeQL' : m.title.replace('IoT_Sentinel + ', ''))}</b><small>${m.key === 'codeql' ? '自带安全规则' : 'IoT_Sentinel'}</small></span>${x.detected ? '<span class="pill good">已检出</span>' : '<span class="pill plain">未检出</span>'}</span>
+      <span class="facts"><span>在被修复函数内</span><b>${x.in_function ? '是' : '否'}</b><span>修复后不再报</span><b>${x.apart ? '是' : '否'}</b>
+        <span>告警 前 → 后</span><b>${x.alerts ?? '–'} → ${x.alerts_after ?? '–'}</b></span>
+      ${x.paths ? '' : '<span class="none">本机没有详细输出</span>'}</button>`; }).join('')}</div>`;
+}
+async function showCase(run, name, version, tab, alert) {
+  place(run, name, version);
+  main.innerHTML = '<p class="note">读取案例…</p>';
+  let d; try { d = await get('/api/case', { run, case: name, version }); } catch (err) { return fail(err); }
+  current = { d, tab: tab || 'alerts', alert };
+  renderCase(); main.scrollTop = 0;
+}
+function renderCase() {
+  const { d, tab } = current, m = d.meta, s = d.selections, row = current.row, baseline = current.method === 'codeql';
+  const versions = row || d.label.length || d.other_version || d.version === 'after';       // a benchmark case has a version before and after the fix
+  const ids = (m.advisory_ids || []).map((id, i) => (m.advisory_urls || [])[i] ? `<a href="${esc(m.advisory_urls[i])}" target="_blank" rel="noreferrer">${esc(id)}</a>` : esc(id)).join('、');
+  const through = d.alerts.filter(a => a.through_label).length;
+  const nsel = s.library.length + s.entries.length + s.fields.length + s.transports.length + s.constants.length;
+  let body = '';
+  if (tab === 'alerts') {
+    body = !d.analysed ? `<p class="note">${row && !d.other_version ? '本机没有这种方法在这个案例上的详细输出。仓库里只带上面的汇总结果；按复现文档重跑之后，告警和路径可以在这里查看。' : '这个版本没有分析结果。'}</p>` : !d.alerts.length ? '<p class="note">这个版本没有告警。</p>' : `
+      <div class="split"><div class="alerts" id="alerts">${d.alerts.map(a => `<button class="alert" data-index="${a.index}">
+        <code>${esc(a.file)}:${a.line}</code>${a.in_label ? '<span class="tag lab">在被修复的函数内</span>' : a.through_label ? '<span class="tag lab">路径经过被修复的函数</span>' : ''}
+        <small>${baseline && a.rule ? `<span data-keep>${esc(a.rule)}</span> · ` : ''}${a.paths} 条路径 · 来源 ${esc(a.source.file.split('/').pop())}:${a.source.line}${a.surfaces.length ? ' · ' + a.surfaces.map(surface).join('、') : ''}</small></button>`).join('')}</div>
+      <div class="path" id="path"><p class="note">在左侧选一条告警，查看外部数据从来源到汇点的每一步。</p></div></div>`;
+  } else if (tab === 'selections') {
+    const table = (title, heads, rows) => rows.length ? `<h3>${title}（${rows.length}）</h3><div class="scroll"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '';
+    body = (nsel ? '' : '<p class="note">这个版本没有保存模型的选择。</p>') +
+      table('库函数的来源与汇点', ['角色', '函数', '参数', '依据'], s.library.map(x => `<tr><td>${x.role === 'source' ? '来源' : x.role === 'sink' ? '汇点' : '净化'}</td><td><code>${esc(x.function)}</code></td><td>${esc(x.argument ?? '')}</td><td class="wrap">${esc(x.evidence)}</td></tr>`)) +
+      table('入口参数', ['函数', '参数', '角色', '攻击面', '文件', '依据'], s.entries.map(x => `<tr><td><code>${esc(x.function)}</code></td><td>${esc(x.parameter)}</td><td>${x.role === 'length' ? '长度' : '数据'}</td><td>${surface(x.surface)}</td><td>${esc(x.file)}</td><td class="wrap">${esc(x.evidence)}</td></tr>`)) +
+      table('请求字段', ['结构体', '字段', '攻击面', '依据'], s.fields.map(x => `<tr><td><code>${esc(x.struct)}</code></td><td><code>${esc(x.field)}</code></td><td>${surface(x.surface)}</td><td class="wrap">${esc(x.evidence)}</td></tr>`)) +
+      table('传输回调', ['结构体', '字段', '攻击面', '依据'], s.transports.map(x => `<tr><td><code>${esc(x.struct)}</code></td><td><code>${esc(x.field)}</code></td><td>${surface(x.surface)}</td><td class="wrap">${esc(x.evidence)}</td></tr>`)) +
+      table('常量', ['位置', '类别', '依据'], s.constants.map(x => `<tr><td><code>${esc(x.id)}</code></td><td>${esc(x.category)}</td><td class="wrap">${esc(x.evidence)}</td></tr>`));
+  } else {
+    const rows = Object.entries(d.surfaces).filter(([, v]) => v.sources).sort((a, b) => b[1].sources - a[1].sources);
+    body = rows.length ? `<div class="scroll"><table><thead><tr><th>攻击面</th><th>攻击者位置</th><th class="num">来源数</th><th>含义</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${surface(k)}</td><td>${esc(v.position)}</td><td class="num">${v.sources}</td><td class="wrap">${esc(v.title)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="note">这个版本没有攻击面记录。</p>';
+  }
+  main.innerHTML = `
+    <div class="crumbs">${row ? '<a data-bench>基准结果</a><span>/</span>' : `${(state.runs.find(r => r.run === d.run) || {}).kind === 'recorded' ? '<a data-bench>基准结果</a><span>/</span>' : ''}<a data-back>${esc(d.run)}</a><span>/</span>`}<span>案例</span></div>
+    <h2>${esc(m.project ? m.project + ' · ' : '')}${esc(d.case)}</h2>
+    ${row ? `<p class="note">${esc(row.cwe)}${row.group ? ' · ' + esc(row.group) : ''}。下面每种方法一张卡片；点一张查看这种方法的输出。</p>${methodCards()}` : `<div class="stats">
+      <div class="stat"><b>${esc(d.cwe || '–')}</b><span>${esc(state.classes[d.cwe] || '弱点类别')}</span></div>
+      <div class="stat"><b>${d.alerts.length}</b><span>${versions ? `告警（${d.version === 'before' ? '修复前' : '修复后'}版本）` : '告警'}</span></div>
+      ${d.label.length ? `<div class="stat"><b>${through}</b><span>经过被修复函数的告警</span></div>` : ''}
+      <div class="stat"><b>${nsel}</b><span>模型的选择</span></div>
+    </div>`}
+    <p class="note">${ids ? '公告：' + ids + '。' : ''}${d.label.length ? ' 修复提交改动的函数：' + d.label.map(l => `<code>${esc(l.function)}</code>（${esc(l.file)}:${l.start_line}–${l.end_line}）`).join('、') + '。' : ''}</p>
+    ${versions ? `<div class="bar"><span>版本</span>
+      <button data-version="before" ${d.version === 'before' ? 'class="primary"' : ''}>修复前</button>
+      <button data-version="after" ${d.version === 'after' ? 'class="primary"' : ''} ${d.version === 'before' && !d.other_version ? 'disabled' : ''}>修复后</button></div>` : ''}
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="alerts" aria-selected="${tab === 'alerts'}">告警与攻击路径${d.analysed ? `（${d.alerts.length}）` : ''}</button>
+      ${baseline ? '' : `<button role="tab" data-tab="selections" aria-selected="${tab === 'selections'}">模型选了什么${nsel ? `（${nsel}）` : ''}</button>
+      <button role="tab" data-tab="surfaces" aria-selected="${tab === 'surfaces'}">攻击面</button>`}</div>
+    ${baseline && d.analysed ? '<p class="note" data-keep>All alerts of CodeQL\'s built-in security queries (cpp-security-extended); no model is involved. Each alert is preceded by the query that reported it.</p>' : ''}
+    ${body}`;
+  const back = main.querySelector('[data-back]'); if (back) back.addEventListener('click', () => showRun(d.run));
+  main.querySelectorAll('[data-method]').forEach(b => b.addEventListener('click', () => showBenchCase(d.case, b.dataset.method, d.version, current.tab)));
+  const toBench = main.querySelector('[data-bench]'); if (toBench) toBench.addEventListener('click', () => showBenchmark());
+  main.querySelectorAll('[data-version]').forEach(b => b.addEventListener('click', () => row ? showBenchCase(d.case, current.method, b.dataset.version, current.tab) : showCase(d.run, d.case, b.dataset.version, current.tab)));
+  main.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { current.tab = b.dataset.tab; renderCase(); }));
+  const list = document.getElementById('alerts');
+  if (list) { list.addEventListener('click', e => { const b = e.target.closest('.alert'); if (b) showPath(+b.dataset.index); }); showPath(d.alerts.some(a => a.index === current.alert) ? current.alert : d.alerts[0].index); }
+}
+// A source excerpt, without the indentation its lines share: deeply nested code would otherwise start outside the view.
+const codeBlock = (lines, at) => {
+  if (!lines) return '';
+  const cut = Math.min(...lines.filter(l => l.text.trim()).map(l => l.text.match(/^[ \t]*/)[0].length), 400);
+  return `<pre class="code">${lines.map(l => `<div class="${l.n === at ? 'at' : ''}"><i>${l.n}</i>${esc(l.text.slice(cut)) || ' '}</div>`).join('')}</pre>`;
+};
+async function showPath(index, which = 0) {
+  const { d } = current, box = document.getElementById('path');
+  const from = current.row ? { method: current.method } : { run: d.run };
+  current.alert = index; current.row ? place('~benchmark', d.case, current.method, d.version, index) : place(d.run, d.case, d.version, index);
+  document.querySelectorAll('.alert').forEach(b => b.setAttribute('aria-current', +b.dataset.index === index));
+  box.innerHTML = '<p class="note">读取路径…</p>';
+  let p; try { p = await get('/api/paths', { ...from, case: d.case, version: d.version, index }); } catch (err) { box.innerHTML = `<p class="error">${esc(err.message)}</p>`; return; }
+  const steps = p.paths[which] || [];
+  box.innerHTML = `
+    <div class="bar"><b>${esc(p.sink.file)}:${p.sink.line}</b>${p.paths.length > 1 ? `<span class="note">路径</span>${p.paths.map((_, i) => `<button data-which="${i}" ${i === which ? 'class="primary"' : ''}>${i + 1}</button>`).join('')}` : ''}</div>
+    <p class="note">${esc(p.message)}${p.source_available ? '' : ' 源码目录已不在本机，只显示位置。'}</p>
+    ${steps.length > 1 ? steps.map((s, i) => `<div class="step ${i === 0 ? 'first' : ''} ${i === steps.length - 1 ? 'last' : ''} ${s.in_label ? 'label' : ''}">
+      <div class="dot">${i + 1}</div><div>
+      <div class="where">${esc(s.file)}:${s.line}${i === 0 ? '<span class="tag src">来源</span>' : ''}${i === steps.length - 1 ? '<span class="tag snk">汇点</span>' : ''}${s.in_label ? '<span class="tag lab">被修复的函数</span>' : ''}</div>
+      ${s.notes.length ? `<div class="note">${s.notes.map(esc).join(' → ')}</div>` : ''}${codeBlock(s.code, s.line)}</div></div>`).join('')
+      : `<p class="note">${current.method === 'codeql' ? '这条结果只有一个位置，没有数据流路径。' : '这条结果没有数据流路径（常量类结果只有一个位置）。'}</p>` + codeBlock(p.sink.code, p.sink.line)}`;
+  box.querySelectorAll('[data-which]').forEach(b => b.addEventListener('click', () => showPath(index, +b.dataset.which)));
+}
+
+// The form for a new analysis. Its texts are written in English here; only the class names and the server's messages
+// go through the table above.
+const CLASS_NOTES = { 'CWE-122': 'outside data decides how much is written into a buffer', 'CWE-125': 'outside data decides how far a buffer is read',
+  'CWE-78': 'outside data becomes part of a shell command', 'CWE-22': 'outside data becomes part of a file path',
+  'CWE-134': 'outside data is used as a printf-style format', 'CWE-798': 'a password or account name written into the code',
+  'CWE-321': 'a cryptographic key written into the code', 'CWE-295': 'TLS certificate verification switched off' };
+const CONSTANT_CLASSES = ['CWE-798', 'CWE-321', 'CWE-295'];
+const MODEL_PRESETS = [
+  { key: 'deepseek', title: 'DeepSeek', base: 'https://api.deepseek.com', model: 'deepseek-flash', extra: '' },
+  { key: 'gateway', title: 'Vercel AI Gateway', base: 'https://ai-gateway.vercel.sh/v1', model: 'anthropic/claude-haiku-5.5', extra: '{"reasoning": {"effort": "none"}}' },
+  { key: 'local', title: 'Local model (Ollama)', base: 'http://localhost:11434/v1', model: '', extra: '' }];
+// A library of the benchmark at the commit before a published fix: small, public, analysed in about two minutes without a build.
+const EXAMPLE = { source: 'https://github.com/eclipse-paho/paho.mqtt.embedded-c@67b01ab384a205a60e5c00500c61c749f8b4bc69', mode: 'none', classes: ['CWE-122'] };
+function showNew() {
+  current = null; state.run = null; loadRuns(); place('~new'); main.scrollTop = 0;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('iot-iris-form') || '{}'); } catch (e) {}
+  const v = k => esc(saved[k] || '');
+  const chosen = saved.classes || ['CWE-122', 'CWE-78'];
+  const boxes = keys => keys.map(k => `<label><input type="checkbox" value="${k}" ${chosen.includes(k) ? 'checked' : ''}><span><b>${esc(state.classes[k])}</b> <span class="note">${k}</span></span><small>${CLASS_NOTES[k] || ''}</small></label>`).join('');
+  const all = Object.keys(state.classes), advanced = saved.database || saved.build || saved.codeql || saved.extra || (saved.mode && saved.mode !== 'auto');
+  main.innerHTML = `
+    <div class="crumbs"><span>New analysis</span></div>
+    <h2>Analyse a repository</h2>
+    <div class="intro">
+      <p>Point the tool at the source code of device software written in C or C++. It builds a code database, asks a language model which functions and fields receive data from outside the device, and reports every path on which such data reaches a dangerous operation. Every result is a candidate for review, not a confirmed vulnerability.</p>
+      <p class="note">Three things are needed: <b>a repository</b>, <b>what to look for</b> and <b>a model</b>. A small library takes about two minutes and costs under one cent with a small hosted model.</p>
+      <div class="bar"><button type="button" id="f-example">Fill in an example</button><span class="note">Eclipse Paho MQTT Embedded C just before the fix of CVE-2021-41036. Only the model is left for you to fill in.</span></div>
+    </div>
+    <form class="new" id="new-form" novalidate>
+      <section class="stepbox">
+        <h3><span class="n">1</span>Repository</h3>
+        <label for="f-source">GitHub address, or a folder on this machine</label>
+        <input type="text" id="f-source" value="${v('source')}" placeholder="https://github.com/owner/project" autocomplete="off" spellcheck="false">
+        <ul class="examples">
+          <li><code>https://github.com/owner/project</code> the default branch</li>
+          <li><code>https://github.com/owner/project@v1.2</code> a tag, a branch or a commit</li>
+          <li><code>/home/me/firmware</code> a folder with C or C++ sources</li>
+        </ul>
+        <p class="note">An address is cloned into this tool's workspace. The project is then built once to create the code database; if no build works, the sources are read without building.</p>
+      </section>
+      <section class="stepbox">
+        <h3><span class="n">2</span>What to look for</h3>
+        <div id="f-classes">
+          <p class="note">Data from outside the device reaches a dangerous operation</p>
+          <div class="classes">${boxes(all.filter(k => !CONSTANT_CLASSES.includes(k)))}</div>
+          <p class="note">Insecure constants in the code</p>
+          <div class="classes">${boxes(all.filter(k => CONSTANT_CLASSES.includes(k)))}</div>
+        </div>
+        <p class="note">Each class is a separate pass with its own model requests, so more classes take longer and cost more.</p>
+      </section>
+      <section class="stepbox">
+        <h3><span class="n">3</span>Model</h3>
+        <p class="note">Any service with an OpenAI-compatible chat interface works. Start from one of these, or fill in the fields yourself.</p>
+        <div class="chips">${MODEL_PRESETS.map(m => `<button type="button" data-preset="${m.key}">${m.title}</button>`).join('')}</div>
+        <div class="two">
+          <label>API address<small>the service's base address, usually ending in /v1</small><input type="text" id="f-base" value="${v('base')}" placeholder="https://api.deepseek.com" autocomplete="off" spellcheck="false"></label>
+          <label>Model name<small>as the service spells it</small><input type="text" id="f-model" value="${v('model')}" placeholder="deepseek-flash" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <label>API key<small>passed only to the analysis process on this machine; never written to disk or to a log, and not remembered by the browser. Leave it empty for a local model, or when this program was started with IOT_LLM_API_KEY set.</small><input type="password" id="f-key" autocomplete="off"></label>
+        <p class="note" id="f-preset-note" hidden></p>
+        <p class="note">Excerpts of the repository's source code are sent to this service. Use a hosted model only for code that may leave your machine.</p>
+      </section>
+      <details class="stepbox" id="f-advanced" ${advanced ? 'open' : ''}>
+        <summary>Advanced options <span class="note">database, build, CodeQL, request fields. Usually not needed.</span></summary>
+        <label>How the database is created<select id="f-mode">${[['auto', 'Automatic: build first; if that fails, read the sources without building'], ['build', 'A build is required'], ['none', 'No build: read the sources directly (fastest, slightly less precise)']].map(([k, text]) => `<option value="${k}" ${(saved.mode || 'auto') === k ? 'selected' : ''}>${text}</option>`).join('')}</select></label>
+        <label>Build command<small>run once in the repository to create the database; empty lets CodeQL detect the build</small><input type="text" id="f-build" value="${v('build')}" placeholder="make -j4" autocomplete="off" spellcheck="false"></label>
+        <label>Existing CodeQL database<small>a database directory you already have; it is used as it is and nothing is built</small><input type="text" id="f-database" value="${v('database')}" placeholder="/home/me/firmware-db" autocomplete="off" spellcheck="false"></label>
+        <label>CodeQL executable<small>empty: the path given when this program was started, then CODEQL_PATH, then PATH</small><input type="text" id="f-codeql" value="${v('codeql')}" placeholder="/opt/codeql/codeql" autocomplete="off" spellcheck="false"></label>
+        <label>Extra request fields<small>a JSON object added to every model request, for a switch one service has; for example, reasoning off: {"reasoning": {"effort": "none"}}</small><input type="text" id="f-extra" value="${v('extra')}" autocomplete="off" spellcheck="false"></label>
+      </details>
+      <section class="stepbox">
+        <h3><span class="n">4</span>Start</h3>
+        <label>Name of this analysis<small>the results are kept under this name; it is filled in from the repository and can be changed</small><input type="text" id="f-name" autocomplete="off" spellcheck="false"></label>
+        <div class="bar"><button class="primary" type="submit">Start the analysis</button><span class="error" id="f-error" role="alert"></span></div>
+        <p class="note">Next you see the progress and the log. When the analysis has finished, <b>View results</b> opens the alerts and the path of each one. One analysis runs at a time.</p>
+      </section>
+    </form>`;
+  const el = id => document.getElementById(id), val = id => el(id).value.trim();
+  // The name follows the repository until the user types one.
+  let named = false;
+  const suggest = () => {
+    if (named) return;
+    let base = (val('f-source').replace(/[\\/]+$/, '').split(/[\\/]/).pop() || '').replace(/@.*$/, '').replace(/\.git$/, '').replace(/[^A-Za-z0-9._+-]+/g, '-').replace(/^[^A-Za-z0-9]+|[-.]+$/g, '').slice(0, 60);
+    if (!base) { el('f-name').value = ''; return; }
+    const used = new Set([...state.runs.map(r => r.run), ...state.jobs.map(j => j.name)]);
+    let n = 1; while (used.has(`${base}-${n}`)) n++;
+    el('f-name').value = `${base}-${n}`;
+  };
+  el('f-name').addEventListener('input', () => { named = val('f-name') !== ''; });
+  el('f-source').addEventListener('input', suggest); suggest();
+  const marked = () => main.querySelectorAll('[data-preset]').forEach(b => { const m = MODEL_PRESETS.find(x => x.key === b.dataset.preset); b.setAttribute('aria-pressed', val('f-base') === m.base); });
+  main.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    const m = MODEL_PRESETS.find(x => x.key === b.dataset.preset), note = el('f-preset-note');
+    el('f-base').value = m.base; el('f-model').value = m.model; el('f-extra').value = m.extra; marked();
+    note.hidden = false;
+    note.textContent = m.key === 'local' ? 'Type the name of a model that is installed locally (as "ollama list" shows it). No key is needed.'
+      : m.key === 'gateway' ? 'Any model of the gateway can be named, as provider/model. Reasoning is switched off through the extra request fields under Advanced options. Add your key.'
+      : 'Add your key.';
+    el(m.model ? 'f-key' : 'f-model').focus();
+  }));
+  el('f-base').addEventListener('input', marked); marked();
+  el('f-example').addEventListener('click', () => {
+    el('f-source').value = EXAMPLE.source; el('f-mode').value = EXAMPLE.mode; el('f-build').value = ''; el('f-database').value = '';
+    document.querySelectorAll('#f-classes input').forEach(i => { i.checked = EXAMPLE.classes.includes(i.value); });
+    named = false; suggest(); el('f-advanced').open = true;
+    el('f-error').textContent = ''; (val('f-model') ? el('f-key') : main.querySelector('[data-preset]')).focus();
+  });
+  el('new-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const classes = [...document.querySelectorAll('#f-classes input:checked')].map(i => i.value), error = el('f-error');
+    const stop = (text, field) => { error.textContent = text; if (field) { field.focus(); field.scrollIntoView({ block: 'center' }); } };
+    if (!val('f-source')) return stop('Step 1: enter a repository address or a folder.', el('f-source'));
+    if (!classes.length) return stop('Step 2: select at least one class.', document.querySelector('#f-classes input'));
+    if (!val('f-model')) return stop('Step 3: enter the model name.', el('f-model'));
+    if (!val('f-name')) return stop('Step 4: give the analysis a name.', el('f-name'));
+    const body = { name: val('f-name'), source: val('f-source'), database: val('f-database'), build_command: val('f-build'), build_mode: val('f-mode'), codeql_path: val('f-codeql'), classes,
+      api_base: val('f-base'), model: val('f-model'), api_key: val('f-key'), api_extra: val('f-extra') };
+    try { localStorage.setItem('iot-iris-form', JSON.stringify({ source: body.source, database: body.database, build: body.build_command, mode: body.build_mode, codeql: body.codeql_path, classes, base: body.api_base, model: body.model, extra: body.api_extra })); } catch (err) {}
+    error.textContent = '';
+    const r = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-IoT-Token': TOKEN }, body: JSON.stringify(body) });
+    const data = await r.json();
+    if (!r.ok) { error.textContent = data.error || '启动失败'; return; }
+    showJob(data.id);
+  });
+}
+
+let timer = null;
+async function showJob(id) {
+  clearTimeout(timer); current = null; state.run = null; place('~job', id);
+  let j; try { j = await get('/api/job', { id }); } catch (err) { return fail(err); }
+  const label = j.state === 'running' ? `<span class="pill warn">运行中</span> ${esc(j.stage)}` : j.state === 'finished' ? '<span class="pill good">已完成</span>' : '<span class="pill bad">失败</span>';
+  main.innerHTML = `
+    <div class="crumbs"><span>分析任务</span></div>
+    <h2>${esc(j.name)}</h2>
+    <p>${label} <span class="note">模型 ${esc(j.model)} · ${j.classes.map(esc).join('、')}</span></p>
+    ${j.error ? `<p class="error">${esc(j.error)}</p>` : ''}
+    ${j.done.length ? `<p>${j.done.map(x => `<span class="pill ${x.ok ? 'good' : 'bad'}">${esc(x.cwe)} ${x.ok ? '完成' : '失败'}</span>`).join(' ')}</p>` : ''}
+    ${j.done.some(x => x.ok) ? `<div class="bar"><button class="primary" id="open-run">查看结果</button></div>` : ''}
+    <h3>日志（末尾）</h3><pre class="log" id="log">${esc(j.log) || '…'}</pre>`;
+  const log = document.getElementById('log'); log.scrollTop = log.scrollHeight;
+  const open = document.getElementById('open-run'); if (open) open.addEventListener('click', () => showRun(j.name));
+  loadRuns();
+  if (j.state === 'running') timer = setTimeout(() => { if (main.querySelector('#log')) showJob(id); }, 3000);
+}
+
+// Shows the page the address names: at start, and after the browser's Back or Forward.
+async function route() {
+  arrived = true; clearTimeout(timer);
+  const [run, name, version, alert, more] = location.hash.slice(1).split('/').map(decodeURIComponent);
+  if (run === '~benchmark') return name ? showBenchCase(name, version, alert, 'alerts', more === undefined ? undefined : +more) : showBenchmark();
+  if (run === '~new') return showNew();
+  if (run === '~job' && name) return showJob(name);
+  const known = state.runs.find(r => r.run === run), first = known || state.runs.find(r => r.kind === 'mine');
+  if (known && name) { state.run = run; await showCase(run, name, version === 'after' ? 'after' : 'before', 'alerts', alert === undefined ? undefined : +alert); loadRuns(); }
+  else if (first) showRun(first.run); else showNew();
+}
+window.addEventListener('popstate', () => route().catch(fail));
+(async () => { try { await loadRuns(); await route(); } catch (err) { fail(err); } })();
+</script>
+</body>
+</html>

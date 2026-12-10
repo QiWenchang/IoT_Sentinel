@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "multimon-ng-fmt-82a0bd8",
+  "project": "multimon-ng",
+  "family": "multimon-ng",
+  "advisory_ids": [
+    "COMMIT-82a0bd8b6672"
+  ],
+  "advisory_urls": [
+    "https://github.com/EliasOenal/multimon-ng/commit/82a0bd8b667295d00e10b16470aa1cf7740bba42"
+  ],
+  "repo_url": "https://github.com/EliasOenal/multimon-ng.git",
+  "cwe": "CWE-134",
+  "language": "C",
+  "split": "development",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "abb7288c0c070705c122ec11c954976eb962609d"
+    },
+    "after": {
+      "commit": "82a0bd8b667295d00e10b16470aa1cf7740bba42"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "CMake, X11 and PulseAudio support switched off."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "demod_flex_next.c",
+        "function": "parse_alphanumeric"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "demod_flex_next.c",
+          "function": "parse_alphanumeric",
+          "start_line": 597,
+          "end_line": 635
+        }
+      ],
+      "after": [
+        {
+          "file": "demod_flex_next.c",
+          "function": "parse_alphanumeric",
+          "start_line": 597,
+          "end_line": 635
+        }
+      ]
+    },
+    "basis": "Functions changed by the fix commit 82a0bd8b6672; a function-level location proxy."
+  },
+  "source_kind": "other",
+  "source_detail": "解调得到的 FLEX 寻呼报文内容（无线电输入经位级状态机还原出的字符）",
+  "sink_kind": "format",
+  "sink_detail": "parse_alphanumeric 中 verbprintf(0, message)，message 处于格式串位置；verbprintf 是展开为 _verbprintf 的宏",
+  "wrapper_involved": "yes",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": true,
+  "notes": "无 CVE，以修复提交标识。来源是解调后的无线电数据，不经过任何接收调用。"
+}

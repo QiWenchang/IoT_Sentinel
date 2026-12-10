@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "net-snmp-fmt-0f87b18",
+  "project": "net-snmp",
+  "family": "net-snmp",
+  "advisory_ids": [
+    "COMMIT-0f87b1870fb7"
+  ],
+  "advisory_urls": [
+    "https://github.com/net-snmp/net-snmp/commit/0f87b1870fb7cadb5daabcefbe755410eb7e3958"
+  ],
+  "repo_url": "https://github.com/net-snmp/net-snmp.git",
+  "cwe": "CWE-134",
+  "language": "C",
+  "split": "test",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "7fa971f6333d1507da622c49ca058cb90e0cd8b3"
+    },
+    "after": {
+      "commit": "0f87b1870fb7cadb5daabcefbe755410eb7e3958"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "Autotools with a minimal configuration; only the snmplib directory is compiled."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "snmplib/read_config.c",
+        "function": "config_vlog"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "snmplib/read_config.c",
+          "function": "config_vlog",
+          "start_line": 1751,
+          "end_line": 1760
+        }
+      ],
+      "after": [
+        {
+          "file": "snmplib/read_config.c",
+          "function": "config_vlog",
+          "start_line": 1751,
+          "end_line": 1760
+        }
+      ]
+    },
+    "basis": "Functions changed by the fix commit 0f87b1870fb7; a function-level location proxy."
+  },
+  "source_kind": "file",
+  "source_detail": "配置文件名 curfilename 与级别文本 levelmsg，被 asprintf 拼进 buf",
+  "sink_kind": "format",
+  "sink_detail": "config_vlog 中 snmp_vlog(level, buf, args)，拼出的 buf 处于格式串位置",
+  "wrapper_involved": "yes",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": false,
+  "notes": "无 CVE，以修复提交标识。受污染的部分是配置文件名，属于本地来源。"
+}

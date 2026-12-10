@@ -1,0 +1,67 @@
+# Example: run IoT_Sentinel on every push and pull request of a C or C++ device project.
+# Copy to .github/workflows/ in the project to analyse and add the secret IOT_LLM_API_KEY and the variables IOT_MODEL
+# and IOT_API_BASE.
+name: IoT_Sentinel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  IOT_SENTINEL_REPOSITORY: QiWenchang/IoT_Sentinel
+  CODEQL_VERSION: v2.23.2
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+        with:
+          path: project
+          submodules: recursive
+
+      - name: Check out IoT_Sentinel
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.IOT_SENTINEL_REPOSITORY }}
+          path: iot-sentinel
+
+      - name: Install the CodeQL bundle
+        run: |
+          curl -sSL -o codeql.tar.gz \
+            "https://github.com/github/codeql-action/releases/download/codeql-bundle-${CODEQL_VERSION}/codeql-bundle-linux64.tar.gz"
+          tar -xzf codeql.tar.gz
+          echo "CODEQL_PATH=$PWD/codeql/codeql" >> "$GITHUB_ENV"
+
+      - name: Analyse
+        env:
+          IOT_LLM_API_KEY: ${{ secrets.IOT_LLM_API_KEY }}
+        run: |
+          python3 iot-sentinel/src/iot_sentinel.py analyze project \
+            --name current --cwe all --workspace out \
+            --model "${{ vars.IOT_MODEL }}" --api-base "${{ vars.IOT_API_BASE }}"
+
+      - name: Collect the SARIF files
+        run: |
+          mkdir sarif
+          for f in out/analyses/current/*/barrier/before/results.sarif; do
+            cp "$f" "sarif/$(basename "$(dirname "$(dirname "$(dirname "$f")")")").sarif"
+          done
+
+      - name: Show the alerts in code scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif
+
+      - name: Keep the results
+        uses: actions/upload-artifact@v4
+        with:
+          name: iot-sentinel-results
+          path: out/analyses/current

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "note": "Accepted candidates that could not be built under the tier A rules (upstream build system, no source changes, no shim headers). Their last build script is kept under excluded/<id>/ for a later retry; they are not part of any split denominator.",
+  "excluded": [
+    {
+      "id": "freshtomato-cve-2022-42484",
+      "advisory_ids": [
+        "CVE-2022-42484"
+      ],
+      "family": "tomato",
+      "cwe": "CWE-78",
+      "split": "development",
+      "stage": "build",
+      "reason": "router/httpd needs a vendor board configuration (router/.config), the ARM/MIPS cross toolchain and the nvram/shared libraries; the tree has no host-buildable target, so it cannot be built without shim headers."
+    },
+    {
+      "id": "freshtomato-cve-2023-3991",
+      "advisory_ids": [
+        "CVE-2023-3991"
+      ],
+      "family": "tomato",
+      "cwe": "CWE-78",
+      "split": "development",
+      "stage": "build",
+      "reason": "Same as freshtomato-cve-2022-42484."
+    },
+    {
+      "id": "minidlna-cve-2020-28926",
+      "advisory_ids": [
+        "CVE-2020-28926"
+      ],
+      "family": "minidlna",
+      "cwe": "CWE-122",
+      "split": "test",
+      "stage": "build",
+      "reason": "Link error, last line: scanner.c:904: undefined reference to `av_register_all` (also monitor.c:646). FFmpeg 6.1 removed av_register_all, so the 2020 source cannot link without source changes. An earlier link error was 'multiple definition of setjmp_buffer' (needs -fcommon). Also autopoint needs gettext 0.18 data, which is not available (only 0.21)."
+    },
+    {
+      "id": "radvd-cve-2011-3601",
+      "advisory_ids": [
+        "CVE-2011-3601"
+      ],
+      "family": "radvd",
+      "cwe": "CWE-121",
+      "split": "test",
+      "stage": "build",
+      "reason": "includes.h:76 includes <sys/sysctl.h>, which glibc 2.39 no longer provides; radvd also calls sysctl(), which glibc no longer exports. Fixing needs a shim header or a source change, which is not allowed. Last error: includes.h:76:10: fatal error: sys/sysctl.h: No such file or directory"
+    },
+    {
+      "id": "zephyr-cve-2026-12633",
+      "advisory_ids": [
+        "CVE-2026-12633",
+        "GHSA-h5m5-hm6j-cgpf"
+      ],
+      "family": "zephyr-rtos",
+      "cwe": "CWE-787",
+      "split": "development",
+      "stage": "build",
+      "reason": "Needs a west workspace; west is not installed and pip install --user is refused by the externally managed Python environment (PEP 668). Not built."
+    },
+    {
+      "id": "zephyr-cve-2026-15894",
+      "advisory_ids": [
+        "CVE-2026-15894",
+        "GHSA-x37p-38wq-cgwj"
+      ],
+      "family": "zephyr-rtos",
+      "cwe": "CWE-121",
+      "split": "development",
+      "stage": "build",
+      "reason": "Same as zephyr-cve-2026-12633: west is not available on this machine."
+    }
+  ]
+}

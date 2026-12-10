@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "inadyn-ssl-8e790b896690",
+  "project": "inadyn",
+  "family": "inadyn",
+  "advisory_ids": [
+    "COMMIT-8e790b896690"
+  ],
+  "advisory_urls": [
+    "https://github.com/troglobit/inadyn/commit/8e790b8966907c093965acde61c3038dba0dc812"
+  ],
+  "repo_url": "https://github.com/troglobit/inadyn.git",
+  "cwe": "CWE-295",
+  "language": "C",
+  "split": "test",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "a0e54ef7e4a9b6e81f2ac98e9fd9cc2170bc8de9"
+    },
+    "after": {
+      "commit": "8e790b8966907c093965acde61c3038dba0dc812"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "Autotools with --enable-openssl. Under $IOT_BENCH_SYSROOT/inadyn-ssl-8e790b896690: OpenSSL 1.0.2u built from source into openssl102 (the fix reads X509_STORE_CTX members, which OpenSSL 1.1 and later hide), libite v1.6.0 built from source into prefix (later releases lack the UNUSED macro these sources use), libconfuse development package extracted into usr. Both snapshots are built the same way. The script runs git clean in the snapshot."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "src/openssl.c",
+        "function": "ssl_open"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "src/openssl.c",
+          "function": "ssl_open",
+          "start_line": 36,
+          "end_line": 88
+        }
+      ],
+      "after": [
+        {
+          "file": "src/openssl.c",
+          "function": "ssl_open",
+          "start_line": 84,
+          "end_line": 138
+        }
+      ]
+    },
+    "basis": "The function in which fix commit 8e790b896690 turns validation on; verify_callback is new in the fix, and ssl_init/ssl_exit only gain set-up calls, so they are not labelled. A function-level location proxy."
+  },
+  "source_kind": "other",
+  "source_detail": "TLS 握手得到的对端证书",
+  "sink_kind": "verification_setting",
+  "sink_detail": "ssl_open 建立连接时不设置校验模式、不加载 CA，也不检查校验结果",
+  "wrapper_involved": "no",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": false,
+  "notes": "无 CVE（上游 issue #61），以修复提交标识。漏做校验，不是显式关闭。2016 年的代码，需用 OpenSSL 1.0.2 构建。"
+}

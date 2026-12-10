@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "target": "gammu-smsd",
+  "generator": "CMake default",
+  "selected_options": {
+    "before": {
+      "BUILD_TESTING": "OFF",
+      "CMAKE_BUILD_TYPE": "Release",
+      "INSTALL_DOC": "OFF",
+      "WITH_BLUETOOTH": "OFF",
+      "WITH_USB": "OFF",
+      "WITH_IRDA": "OFF"
+    },
+    "after": {
+      "BUILD_TESTING": "OFF",
+      "CMAKE_BUILD_TYPE": "Release",
+      "INSTALL_DOC": "OFF",
+      "WITH_BLUETOOTH": "OFF",
+      "WITH_USB": "OFF",
+      "WITH_IRDA": "OFF"
+    }
+  },
+  "selected_options_equal": true,
+  "build_parallelism": 2,
+  "cmake_version": "cmake version 3.28.3",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "source_commits": {
+    "before": "30785ae613428e878f143d55cdc4d855b20d8558",
+    "after": "6790f7e84477a33cea77513cd305a5ff51569080"
+  },
+  "cache_sha256": {
+    "before": "b350c861e837797f6fa5b057cdc06d426351f6e21d20f5ea9ddc055b29fed4dd",
+    "after": "cd0c8374e2ab327acc52e101c9762ba015bfb5fd5db32f97fbdf9fd2f3868127"
+  }
+}

@@ -1,0 +1,380 @@
+[
+ {
+  "function": "length_unchecked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "length_unchecked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "length_checked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "length_checked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "index_unchecked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "index_unchecked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "index_checked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "index_checked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "index_in_range",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "index_in_range",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "offset_unchecked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "offset_unchecked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "offset_checked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "offset_checked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_unchecked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_unchecked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_checked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_checked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_over_received",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_over_received",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "scan_unlimited",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "scan_unlimited",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "scan_limited",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "scan_limited",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "scan_string",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "scan_string",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "short_unchecked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "short_unchecked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "short_checked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "short_checked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "short_decrement",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "short_decrement",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_constant_max",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "loop_constant_max",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "end_checked",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "end_checked",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "amount_checked_after",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "amount_checked_after",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "class_lookup",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "class_lookup",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "store_only",
+  "file": "main.c",
+  "parameter": 0,
+  "role": "data",
+  "depth": 1,
+  "kind": "callback",
+  "surface": "network.service"
+ },
+ {
+  "function": "store_only",
+  "file": "main.c",
+  "parameter": 1,
+  "role": "length",
+  "depth": 0,
+  "kind": "callback",
+  "surface": "network.service"
+ }
+]

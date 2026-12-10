@@ -1,0 +1,4102 @@
+{
+ "accel-ppp-cve-2022-24704": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 112,
+   "alerts_after": 112,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 66,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 59,
+   "alerts_after": 59,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 35,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "accel-ppp"
+ },
+ "asterisk-cve-2017-14100": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 77,
+   "alerts_after": 77,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 370,
+   "alerts_after": 371,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Asterisk"
+ },
+ "atftp-cve-2019-11365": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 26,
+   "alerts_after": 23,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 5,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "atftp"
+ },
+ "axel-cve-2020-13614": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-295",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "axel"
+ },
+ "azure-c-shared-utility-cve-2024-29195": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Azure C shared utility"
+ },
+ "bacnet-stack-cve-2026-21878": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "BACnet Stack"
+ },
+ "bluez-cve-2022-0204": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 57,
+   "alerts_after": 57,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 21,
+   "alerts_after": 21,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 68,
+   "alerts_after": 68,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 47,
+   "alerts_after": 47,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "BlueZ"
+ },
+ "bluez-cve-2023-50230": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 76,
+   "alerts_after": 76,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 81,
+   "alerts_after": 81,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 79,
+   "alerts_after": 79,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 49,
+   "alerts_after": 49,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "BlueZ"
+ },
+ "busybox-cve-2016-2148": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 302,
+   "alerts_after": 302,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 413,
+   "alerts_after": 413,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 305,
+   "alerts_after": 305,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 236,
+   "alerts_after": 236,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "BusyBox udhcpc"
+ },
+ "busybox-cve-2023-39810": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 13,
+   "alerts_after": 13,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "BusyBox"
+ },
+ "cgi-io-cve-2026-62947": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 11,
+   "alerts_after": 11,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 4,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "OpenWrt cgi-io"
+ },
+ "civetweb-cve-2020-27304": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 20,
+   "alerts_after": 21,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 21,
+   "alerts_after": 21,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 52,
+   "alerts_after": 52,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "CivetWeb"
+ },
+ "civetweb-cve-2025-55763": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 32,
+   "alerts_after": 32,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 40,
+   "alerts_after": 40,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 46,
+   "alerts_after": 46,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 45,
+   "alerts_after": 45,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "CivetWeb"
+ },
+ "civetweb-cve-2026-29035": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 37,
+   "alerts_after": 38,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 43,
+   "alerts_after": 41,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 55,
+   "alerts_after": 56,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 54,
+   "alerts_after": 55,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "CivetWeb"
+ },
+ "connman-cve-2017-12865": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 29,
+   "alerts_after": 29,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 31,
+   "alerts_after": 31,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 25,
+   "alerts_after": 25,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "connman"
+ },
+ "connman-cve-2021-26675": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 32,
+   "alerts_after": 32,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 11,
+   "alerts_after": 11,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 35,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 26,
+   "alerts_after": 26,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "connman"
+ },
+ "connman-cve-2023-28488": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 30,
+   "alerts_after": 30,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 32,
+   "alerts_after": 32,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 27,
+   "alerts_after": 27,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "connman"
+ },
+ "contiki-ng-cve-2021-32771": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 25,
+   "alerts_after": 24,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 7,
+   "alerts_after": 7,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 22,
+   "alerts_after": 21,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 22,
+   "alerts_after": 21,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Contiki-NG"
+ },
+ "contiki-ng-cve-2022-36054": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 27,
+   "alerts_after": 27,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 5,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 25,
+   "alerts_after": 25,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 25,
+   "alerts_after": 25,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Contiki-NG"
+ },
+ "contiki-ng-cve-2026-81503": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 24,
+   "alerts_after": 24,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 4,
+   "alerts_after": 4,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 24,
+   "alerts_after": 24,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 23,
+   "alerts_after": 23,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Contiki-NG"
+ },
+ "core-moos-cve-2026-85451": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 7,
+   "alerts_after": 7,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-798",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 2,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "core-moos"
+ },
+ "coturn-cve-2026-68553": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 26,
+   "alerts_after": 26,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "coturn"
+ },
+ "cups-filters-cve-2023-24805": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 3,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 2,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "cups-filters"
+ },
+ "dhcpcd-cve-2019-11577": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 76,
+   "alerts_after": 76,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 75,
+   "alerts_after": 75,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "dhcpcd"
+ },
+ "dnsmasq-cve-2017-14491": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 111,
+   "alerts_after": 110,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 66,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 106,
+   "alerts_after": 105,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 67,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "dnsmasq"
+ },
+ "dnsmasq-cve-2017-14492": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 111,
+   "alerts_after": 111,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 66,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 104,
+   "alerts_after": 104,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 66,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "dnsmasq"
+ },
+ "dnsmasq-cve-2017-14493": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 105,
+   "alerts_after": 104,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 66,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 67,
+   "alerts_after": 66,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 66,
+   "alerts_after": 65,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "dnsmasq"
+ },
+ "dnsmasq-cve-2020-25683": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 16,
+   "alerts_after": 3,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 4,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 15,
+   "alerts_after": 2,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "dnsmasq"
+ },
+ "dropbear-cve-2016-3116": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 25,
+   "alerts_after": 25,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Dropbear SSH"
+ },
+ "dropbear-cve-2016-7406": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 82,
+   "alerts_after": 82,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 25,
+   "alerts_after": 24,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 27,
+   "alerts_after": 27,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Dropbear SSH"
+ },
+ "dropbear-cve-2025-47203": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 6,
+   "alerts_after": 7,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Dropbear SSH"
+ },
+ "esp-idf-cve-2026-45542": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "ESP-IDF protocomm"
+ },
+ "freertos-plus-tcp-cve-2025-5688": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 5,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 25,
+   "alerts_after": 25,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 16,
+   "alerts_after": 16,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "FreeRTOS-Plus-TCP"
+ },
+ "freertos-plus-tcp-cve-2026-7426": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 20,
+   "alerts_after": 20,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 4,
+   "alerts_after": 4,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 27,
+   "alerts_after": 25,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 15,
+   "alerts_after": 15,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "FreeRTOS-Plus-TCP"
+ },
+ "golioth-pouch-cve-2026-23750": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Golioth Pouch"
+ },
+ "ike-scan-fmt-f8dfa4c": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 2,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "ike-scan"
+ },
+ "inadyn-ssl-8e790b896690": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 5,
+   "alerts_after": 4,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-295",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "inadyn"
+ },
+ "libcoap-cve-2025-34468": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 114,
+   "alerts_after": 113,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 23,
+   "alerts_after": 23,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-120",
+  "deepseek": {
+   "alerts": 101,
+   "alerts_after": 100,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 96,
+   "alerts_after": 95,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libcoap"
+ },
+ "libmicrohttpd-cve-2021-3466": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 33,
+   "alerts_after": 32,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 36,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 33,
+   "alerts_after": 32,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "GNU libmicrohttpd"
+ },
+ "libmodbus-cve-2019-14462": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 13,
+   "alerts_after": 13,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libmodbus"
+ },
+ "libmodbus-cve-2022-0367": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 15,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 13,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 10,
+   "alerts_after": 9,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libmodbus"
+ },
+ "libmodbus-cve-2024-10918": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 9,
+   "alerts_after": 9,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libmodbus"
+ },
+ "libubox-cve-2020-7248": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 2,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libubox (OpenWrt)"
+ },
+ "libwebsockets-cve-2025-11678": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 57,
+   "alerts_after": 57,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 51,
+   "alerts_after": 51,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libwebsockets"
+ },
+ "libwebsockets-cve-2026-19773": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 62,
+   "alerts_after": 62,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 74,
+   "alerts_after": 74,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 23,
+   "alerts_after": 23,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libwebsockets"
+ },
+ "lighttpd-cve-2014-2324": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 33,
+   "alerts_after": 33,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 22,
+   "alerts_after": 22,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 22,
+   "alerts_after": 22,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "lighttpd"
+ },
+ "lighttpd-cve-2018-19052": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 33,
+   "alerts_after": 33,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 4,
+   "alerts_after": 4,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "lighttpd"
+ },
+ "lighttpd-cve-2022-22707": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 158,
+   "alerts_after": 158,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 29,
+   "alerts_after": 29,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 156,
+   "alerts_after": 156,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 91,
+   "alerts_after": 91,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "lighttpd"
+ },
+ "linuxptp-cve-2021-3570": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 24,
+   "alerts_after": 24,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 7,
+   "alerts_after": 7,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 35,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 22,
+   "alerts_after": 22,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "linuxptp"
+ },
+ "lldpd-cve-2015-8011": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 72,
+   "alerts_after": 72,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 50,
+   "alerts_after": 50,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 44,
+   "alerts_after": 44,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 47,
+   "alerts_after": 47,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "lldpd"
+ },
+ "lwip-cve-2026-112062": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 57,
+   "alerts_after": 56,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 43,
+   "alerts_after": 42,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 30,
+   "alerts_after": 29,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "lwIP"
+ },
+ "lwip-cve-2026-8836": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 54,
+   "alerts_after": 54,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 51,
+   "alerts_after": 51,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 31,
+   "alerts_after": 31,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "lwIP"
+ },
+ "miniupnpc-cve-2015-6031": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 39,
+   "alerts_after": 39,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-120",
+  "deepseek": {
+   "alerts": 38,
+   "alerts_after": 38,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 36,
+   "alerts_after": 36,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "miniupnpc"
+ },
+ "miniupnpc-cve-2017-8798": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 35,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 35,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 34,
+   "alerts_after": 34,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "miniupnpc"
+ },
+ "mmdvmhost-fmt-fa4c54a": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 3,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 16,
+   "alerts_after": 16,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "MMDVMHost"
+ },
+ "mongoose-cve-2019-12951": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 9,
+   "alerts_after": 9,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Mongoose (Cesanta)"
+ },
+ "mongoose-cve-2022-25299": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 2,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 9,
+   "alerts_after": 9,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 1,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Mongoose (Cesanta)"
+ },
+ "mongoose-cve-2026-73255": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 5,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 6,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Mongoose"
+ },
+ "moos-ivp-cve-2026-85426": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 16,
+   "alerts_after": 16,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "MOOS-IvP"
+ },
+ "multimon-ng-fmt-82a0bd8": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "multimon-ng"
+ },
+ "mvrpd-fmt-7f92ba338ab4": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "mvrpd"
+ },
+ "nanomq-cve-2023-33660": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 127,
+   "alerts_after": 127,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 7,
+   "alerts_after": 7,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 83,
+   "alerts_after": 83,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 36,
+   "alerts_after": 36,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "NanoMQ (NanoNNG)"
+ },
+ "nanomq-cve-2026-32135": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 148,
+   "alerts_after": 148,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 44,
+   "alerts_after": 44,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 100,
+   "alerts_after": 100,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 65,
+   "alerts_after": 65,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "NanoMQ"
+ },
+ "net-snmp-fmt-0f87b18": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 33,
+   "alerts_after": 33,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "net-snmp"
+ },
+ "netatalk-cve-2018-1160": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 125,
+   "alerts_after": 124,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 41,
+   "alerts_after": 41,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 137,
+   "alerts_after": 136,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 89,
+   "alerts_after": 88,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "netatalk"
+ },
+ "netatalk-cve-2022-23125": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 137,
+   "alerts_after": 136,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 41,
+   "alerts_after": 41,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 89,
+   "alerts_after": 88,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 87,
+   "alerts_after": 86,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "netatalk"
+ },
+ "netatalk-cve-2022-43634": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 106,
+   "alerts_after": 106,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 43,
+   "alerts_after": 43,
+   "apart": true,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 99,
+   "alerts_after": 99,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 91,
+   "alerts_after": 91,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "netatalk"
+ },
+ "netdata-cve-2023-22496": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 204,
+   "alerts_after": 204,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Netdata"
+ },
+ "netopeer2-cve-2026-63201": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Netopeer2"
+ },
+ "netxduo-cve-2026-102721": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 445,
+   "alerts_after": 445,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 12,
+   "alerts_after": 12,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 388,
+   "alerts_after": 388,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 371,
+   "alerts_after": 371,
+   "apart": true,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Eclipse ThreadX NetX Duo"
+ },
+ "nuttx-apps-login-c02683e28296": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 3,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 32,
+   "alerts_after": 35,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-798",
+  "deepseek": {
+   "alerts": 3,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 3,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Apache NuttX apps"
+ },
+ "odhcpd-cve-2026-53921": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 19,
+   "alerts_after": 19,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 19,
+   "alerts_after": 19,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 19,
+   "alerts_after": 19,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "odhcpd (OpenWrt)"
+ },
+ "openfortivpn-cve-2020-7041": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-295",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "openfortivpn"
+ },
+ "opennds-cve-2023-38316": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 48,
+   "alerts_after": 47,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "openNDS"
+ },
+ "opennds-cve-2023-41101": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 48,
+   "alerts_after": 48,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "openNDS"
+ },
+ "openwrt-ead-cve-2026-55490": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 18,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 6,
+   "alerts_after": 6,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 18,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 19,
+   "alerts_after": 18,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "OpenWrt ead (Emergency Access Daemon)"
+ },
+ "paho-mqtt-c-ssl-695563fccb5d": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 33,
+   "alerts_after": 33,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-295",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "paho.mqtt.c"
+ },
+ "paho-mqtt-embedded-c-cve-2021-41036": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 11,
+   "alerts_after": 10,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-120",
+  "deepseek": {
+   "alerts": 11,
+   "alerts_after": 10,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 10,
+   "alerts_after": 9,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Eclipse Paho MQTT Embedded C"
+ },
+ "picocom-cve-2015-9059": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 6,
+   "alerts_after": 6,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "picocom"
+ },
+ "pjproject-cve-2026-42225": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 7,
+   "alerts_after": 7,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 5,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-295",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "pjproject"
+ },
+ "pppd-cve-2020-8597": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 67,
+   "alerts_after": 63,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 49,
+   "alerts_after": 49,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 75,
+   "alerts_after": 71,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 50,
+   "alerts_after": 46,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "pppd"
+ },
+ "pupnp-cve-2012-5958": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 74,
+   "alerts_after": 74,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 23,
+   "alerts_after": 23,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 81,
+   "alerts_after": 81,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 72,
+   "alerts_after": 72,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libupnp (pupnp)"
+ },
+ "pupnp-cve-2016-8863": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 67,
+   "alerts_after": 67,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 67,
+   "alerts_after": 67,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 54,
+   "alerts_after": 54,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "libupnp (pupnp)"
+ },
+ "riot-cve-2023-33975": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 33,
+   "alerts_after": 33,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 3,
+   "alerts_after": 3,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 36,
+   "alerts_after": 36,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 27,
+   "alerts_after": 27,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "RIOT OS"
+ },
+ "riot-cve-2024-31225": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 32,
+   "alerts_after": 30,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": false
+  },
+  "cwe": "CWE-120",
+  "deepseek": {
+   "alerts": 33,
+   "alerts_after": 31,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 23,
+   "alerts_after": 21,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "RIOT OS"
+ },
+ "riot-cve-2025-66647": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 20,
+   "alerts_after": 20,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-787",
+  "deepseek": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 17,
+   "alerts_after": 17,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "RIOT OS"
+ },
+ "shadowsocks-libev-cve-2017-15924": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 270,
+   "alerts_after": 270,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "shadowsocks-libev"
+ },
+ "sslh-cve-2022-4639": {
+  "class": "format",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 9,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-134",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "sslh"
+ },
+ "sthttpd-cve-2017-10671": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 47,
+   "alerts_after": 46,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 52,
+   "alerts_after": 52,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 60,
+   "alerts_after": 59,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 49,
+   "alerts_after": 48,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "sthttpd (thttpd fork)"
+ },
+ "tpm2-tools-cve-2021-3565": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 21,
+   "alerts_after": 21,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-321",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "tpm2-tools"
+ },
+ "ubus-cve-2025-62526": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 11,
+   "alerts_after": 11,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 11,
+   "alerts_after": 11,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 11,
+   "alerts_after": 11,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "ubus / ubusd (OpenWrt)"
+ },
+ "uhttpd-cve-2019-19945": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 2,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": true,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 4,
+   "alerts_after": 4,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 5,
+   "alerts_after": 5,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "uhttpd (OpenWrt)"
+ },
+ "umdns-cve-2026-30871": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "umdns / mdnsd (OpenWrt)"
+ },
+ "umdns-cve-2026-30872": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 15,
+   "alerts_after": 15,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-121",
+  "deepseek": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 14,
+   "alerts_after": 14,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "umdns / mdnsd (OpenWrt)"
+ },
+ "unbound-cve-2019-18934": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 24,
+   "alerts_after": 24,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Unbound"
+ },
+ "ustream-ssl-fs3465-c6b4c48": {
+  "class": "constant",
+  "claude-haiku-5.5": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-295",
+  "deepseek": {
+   "alerts": 1,
+   "alerts_after": 1,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 1,
+   "alerts_after": 2,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "ustream-ssl"
+ },
+ "wakaama-cve-2021-41040": {
+  "class": "memory read",
+  "claude-haiku-5.5": {
+   "alerts": 63,
+   "alerts_after": 63,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 5,
+   "alerts_after": 6,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-125",
+  "deepseek": {
+   "alerts": 27,
+   "alerts_after": 27,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 43,
+   "alerts_after": 43,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Eclipse Wakaama"
+ },
+ "wpa-supplicant-cve-2014-3686": {
+  "class": "command",
+  "claude-haiku-5.5": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 8,
+   "alerts_after": 4,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-78",
+  "deepseek": {
+   "alerts": 2,
+   "alerts_after": 0,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "wpa_supplicant / hostapd"
+ },
+ "wpa-supplicant-cve-2015-1863": {
+  "class": "memory write",
+  "claude-haiku-5.5": {
+   "alerts": 123,
+   "alerts_after": 122,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 104,
+   "alerts_after": 104,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-122",
+  "deepseek": {
+   "alerts": 136,
+   "alerts_after": 135,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 105,
+   "alerts_after": 104,
+   "apart": true,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "wpa_supplicant"
+ },
+ "zephyr-cve-2026-8023": {
+  "class": "path",
+  "claude-haiku-5.5": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "codeql": {
+   "alerts": 10,
+   "alerts_after": 10,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "cwe": "CWE-22",
+  "deepseek": {
+   "alerts": 8,
+   "alerts_after": 8,
+   "apart": false,
+   "detected": true,
+   "in_function": true,
+   "ran": true,
+   "ran_after": true
+  },
+  "gpt-6-luna": {
+   "alerts": 0,
+   "alerts_after": 0,
+   "apart": false,
+   "detected": false,
+   "in_function": false,
+   "ran": true,
+   "ran_after": true
+  },
+  "project": "Zephyr RTOS"
+ }
+}

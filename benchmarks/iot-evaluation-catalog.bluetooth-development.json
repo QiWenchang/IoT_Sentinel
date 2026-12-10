@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "mongoose",
+      "project": "Mongoose",
+      "family": "mongoose",
+      "cve": "CVE-2026-73255",
+      "cwe": "CWE-22",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/mongoose-7.21",
+          "source_root": ".cache/benchmarks/mongoose-7.21",
+          "commit": "b1c2ffe1a0aa13e3d94075b1a2c66b8b43ac9116"
+        },
+        "after": {
+          "database": ".cache/codeql/mongoose-7.22",
+          "source_root": ".cache/benchmarks/mongoose-7.22",
+          "commit": "c288ac1f38424ffdd4d2fd5e1893fd4962642db3"
+        }
+      }
+    },
+    {
+      "id": "civetweb",
+      "project": "CivetWeb",
+      "family": "civetweb",
+      "cve": "CVE-2020-27304",
+      "cwe": "CWE-22",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/civetweb-1.14",
+          "source_root": ".cache/benchmarks/civetweb-1.14",
+          "commit": "c1d08d3c35bc939da7bec09973bda77c702c1d00"
+        },
+        "after": {
+          "database": ".cache/codeql/civetweb-1.15",
+          "source_root": ".cache/benchmarks/civetweb-1.15",
+          "commit": "eefb26f82b233268fc98577d265352720d477ba4"
+        }
+      }
+    },
+    {
+      "id": "wpa",
+      "project": "wpa_supplicant / hostapd",
+      "family": "wpa",
+      "cve": "CVE-2014-3686",
+      "cwe": "CWE-78",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/wpa-entry-vulnerable-v1",
+          "source_root": ".cache/benchmarks/wpa-2014-vulnerable",
+          "commit": "376e1c49a92868fb0f2785ff01da2f5954341474"
+        },
+        "after": {
+          "database": ".cache/codeql/wpa-entry-fixed-v1",
+          "source_root": ".cache/benchmarks/wpa-2014-fixed",
+          "commit": "772e12cfed81754a9fd890be7bc77bc602a549b5"
+        }
+      }
+    },
+    {
+      "id": "busybox",
+      "project": "BusyBox",
+      "family": "busybox",
+      "cve": "CVE-2023-39810",
+      "cwe": "CWE-22",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/busybox-39810-before",
+          "source_root": ".cache/benchmarks/busybox-39810-before",
+          "commit": "fc466720b5e8611f485bc574c0114d5037525f92"
+        },
+        "after": {
+          "database": ".cache/codeql/busybox-39810-after",
+          "source_root": ".cache/benchmarks/busybox-39810-after",
+          "commit": "9a8796436b9b0641e13480811902ea2ac57881d3"
+        }
+      }
+    },
+    {
+      "id": "dnsmasq",
+      "project": "dnsmasq",
+      "family": "dnsmasq",
+      "cve": "CVE-2020-25683",
+      "cwe": "CWE-122",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/dnsmasq-entry-before-v1",
+          "source_root": ".cache/benchmarks/dnsmasq-25683-before",
+          "commit": "a2a7e040b128a8ec369ba8f22beca2705435b85b"
+        },
+        "after": {
+          "database": ".cache/codeql/dnsmasq-entry-after-v1",
+          "source_root": ".cache/benchmarks/dnsmasq-25683-after",
+          "commit": "4e96a4be685c9e4445f6ee79ad0b36b9119b502a"
+        }
+      }
+    },
+    {
+      "id": "cgi-io",
+      "project": "OpenWrt cgi-io",
+      "family": "openwrt-cgi-io",
+      "cve": "CVE-2026-62947",
+      "cwe": "CWE-22",
+      "split": "holdout",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/cgi-io-before-v1",
+          "source_root": ".cache/benchmarks/cgi-io-before",
+          "commit": "658b14bda2a0fb617fa456401daee61aae42c805"
+        },
+        "after": {
+          "database": ".cache/codeql/cgi-io-after-v1",
+          "source_root": ".cache/benchmarks/cgi-io-after",
+          "commit": "72990b7489872112df31c94032637c907760bae4"
+        }
+      }
+    },
+    {
+      "id": "bacnet",
+      "project": "BACnet Stack",
+      "family": "bacnet-stack",
+      "cve": "CVE-2026-21878",
+      "cwe": "CWE-22",
+      "split": "holdout",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/bacnet-before-full-v1",
+          "source_root": ".cache/benchmarks/bacnet-before-full",
+          "commit": "715e45eb5c3568be638e3272dc23d68d108a33a0"
+        },
+        "after": {
+          "database": ".cache/codeql/bacnet-after-full-v1",
+          "source_root": ".cache/benchmarks/bacnet-after-full",
+          "commit": "c5dc00a77b4bc2550befa67a930b333e299c18f3"
+        }
+      }
+    },
+    {
+      "id": "azure-shared",
+      "project": "Azure C shared utility",
+      "family": "azure-c-shared-utility",
+      "cve": "CVE-2024-29195",
+      "cwe": "CWE-122",
+      "split": "holdout",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/azure-shared-before-v1",
+          "source_root": ".cache/benchmarks/azure-shared-before",
+          "commit": "13ea9a78c54ab1e27678b86bc5a7dc52c6933000"
+        },
+        "after": {
+          "database": ".cache/codeql/azure-shared-after-v1",
+          "source_root": ".cache/benchmarks/azure-shared-after",
+          "commit": "1129147c38ac02ad974c4c701a1e01b2141b9fe2"
+        }
+      }
+    },
+    {
+      "id": "esp-idf-protocomm",
+      "project": "ESP-IDF protocomm",
+      "family": "esp-idf",
+      "cve": "CVE-2026-45542",
+      "cwe": "CWE-122",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/esp-idf-protocomm-before-dev-v1",
+          "source_root": ".cache/benchmarks/esp-idf-dev-before",
+          "commit": "f8f8219e139061d387caa014484d43897d564adf"
+        },
+        "after": {
+          "database": ".cache/codeql/esp-idf-protocomm-after-dev-v1",
+          "source_root": ".cache/benchmarks/esp-idf-dev-after",
+          "commit": "a2f4554f10ba075c98cbc67464db096ba32497cf"
+        }
+      }
+    },
+    {
+      "id": "golioth-pouch",
+      "project": "Golioth Pouch",
+      "family": "golioth-pouch",
+      "cve": "CVE-2026-23750",
+      "cwe": "CWE-122",
+      "split": "development",
+      "versions": {
+        "before": {
+          "database": ".cache/codeql/golioth-pouch-before-dev-v1",
+          "source_root": ".cache/benchmarks/golioth-pouch-dev-before",
+          "commit": "968ffc8cdcf918ce1ec20dadc82b85e57bc84a26"
+        },
+        "after": {
+          "database": ".cache/codeql/golioth-pouch-after-dev-v1",
+          "source_root": ".cache/benchmarks/golioth-pouch-dev-after",
+          "commit": "1b2219a159bcbef3f37caa303bbf14d14e979c11"
+        }
+      }
+    }
+  ]
+}

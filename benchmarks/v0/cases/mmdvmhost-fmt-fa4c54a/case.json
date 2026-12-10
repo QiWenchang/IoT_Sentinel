@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "mmdvmhost-fmt-fa4c54a",
+  "project": "MMDVMHost",
+  "family": "mmdvmhost",
+  "advisory_ids": [
+    "COMMIT-fa4c54a25933"
+  ],
+  "advisory_urls": [
+    "https://github.com/g4klx/MMDVMHost/commit/fa4c54a259331cdf7293e57f1c6e6d5081283074"
+  ],
+  "repo_url": "https://github.com/g4klx/MMDVMHost.git",
+  "cwe": "CWE-134",
+  "language": "C++",
+  "split": "development",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "a2309124c7298fb1c21f39966ecc839b50d85153"
+    },
+    "after": {
+      "commit": "fa4c54a259331cdf7293e57f1c6e6d5081283074"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "Upstream Makefile. Needs libmosquitto and nlohmann-json development files: installed system-wide, or extracted from libmosquitto-dev, libmosquitto1 and nlohmann-json3-dev into $IOT_BENCH_SYSROOT. A failing link step is tolerated as long as every object is compiled."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "RemoteControl.cpp",
+        "function": "getCommand"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "RemoteControl.cpp",
+          "function": "getCommand",
+          "start_line": 48,
+          "end_line": 210
+        }
+      ],
+      "after": [
+        {
+          "file": "RemoteControl.cpp",
+          "function": "getCommand",
+          "start_line": 48,
+          "end_line": 210
+        }
+      ]
+    },
+    "basis": "Functions changed by the fix commit fa4c54a25933; a function-level location proxy."
+  },
+  "source_kind": "network_recv",
+  "source_detail": "远程控制 UDP 端口收到的命令文本（CRemoteControl::getCommand 中的 buffer）",
+  "sink_kind": "format",
+  "sink_detail": "LogWarning(buffer) 与 LogMessage(buffer)：项目日志包装函数，buffer 处于格式串位置",
+  "wrapper_involved": "yes",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": true,
+  "notes": "无 CVE，以修复提交标识。"
+}

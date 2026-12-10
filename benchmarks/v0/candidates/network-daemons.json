@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "group": "network-daemons",
+  "candidates": [
+    {
+      "id": "pupnp-cve-2012-5958",
+      "project": "libupnp (pupnp)",
+      "family": "pupnp",
+      "advisory_ids": [
+        "CVE-2012-5958",
+        "CVE-2012-5959",
+        "CVE-2012-5960"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2012-5958",
+        "https://nvd.nist.gov/vuln/detail/CVE-2012-5959",
+        "https://nvd.nist.gov/vuln/detail/CVE-2012-5960"
+      ],
+      "repo_url": "https://github.com/pupnp/pupnp.git",
+      "fix_commits": [
+        "f015a132e82239cbf40dcb2346d7bee83685531b"
+      ],
+      "before_commit": "40e90e89fc406f0ed665d3753b5fb3b7071787d3",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "upnp/src/ssdp/ssdp_server.c",
+          "function": "unique_service_name"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "readFromSSDPSocket 中 recvfrom 收到的 SSDP UDP 报文，其头部字段作为 cmd 传入 unique_service_name",
+      "sink_kind": "string_copy",
+      "sink_detail": "unique_service_name 中 strncpy(TempBuf, ptr1, n) 与 strncpy(Evt->UDN, ..., n)，n 由报文内指针相减得到，未与目标缓冲区大小比较",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前把长度 n 截断到目标缓冲区大小",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "2012 年的 1.6.x 分支，bootstrap + configure + make，无外部依赖；旧 autotools 文件在新版 autoconf 下可能需要小调整",
+      "decision": "accept",
+      "decision_reason": "SSDP 报文内容决定 strncpy 长度并写入栈缓冲区，补丁只改一个函数、只加长度截断",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "一个提交同时修复 CVE-2012-5958/5959/5960（提交说明逐条列出）。此处取 branch-1.6.x 上的原始提交；主干上的 cherry-pick 为 2bb79879b77dd215a26c92d1348adf2ae406dfd8。NVD 三个编号均已取回核对。"
+    },
+    {
+      "id": "pupnp-cve-2016-8863",
+      "project": "libupnp (pupnp)",
+      "family": "pupnp",
+      "advisory_ids": [
+        "CVE-2016-8863"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-8863"
+      ],
+      "repo_url": "https://github.com/pupnp/pupnp.git",
+      "fix_commits": [
+        "a0f6e719bc03c4d2fe6a4a42ef6b8761446f520b"
+      ],
+      "before_commit": "cd328742069f79f63977217e43e41f77db02438b",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "upnp/src/gena/gena_device.c",
+          "function": "create_url_list"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "GENA SUBSCRIBE 请求的 CALLBACK 头（url_list）",
+      "sink_kind": "other",
+      "sink_detail": "create_url_list 中 parse_uri 以 &out->parsedURLs[URLcount] 为输出，URLcount 可超过 malloc 的元素个数，属于数组下标越界写而非复制函数",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "第二遍解析改用独立计数器并在达到已分配个数时提前退出",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "1.6.x 分支，bootstrap + configure + make",
+      "decision": "accept",
+      "decision_reason": "GENA SUBSCRIBE 请求的 CALLBACK 头里的 URL 个数决定写入 parsedURLs 的下标，可超过分配的元素个数；补丁加了一个下标与已分配个数的比较",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "取 branch-1.6.x 上的原始提交；主干 cherry-pick 为 9c099c2923ab4d98530ab5204af1738be5bddba7。 2026-12-07 复核：重读补丁：修复是新增 URLcount2 >= URLcount 时提前退出，属于“修复只加检查”，taint_shape 由 unclear 改为 needs_barrier。"
+    },
+    {
+      "id": "pppd-cve-2020-8597",
+      "project": "pppd",
+      "family": "ppp",
+      "advisory_ids": [
+        "CVE-2020-8597"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-8597"
+      ],
+      "repo_url": "https://github.com/ppp-project/ppp.git",
+      "fix_commits": [
+        "8d7970b8f3db727fe798b65f3377fe6787575426"
+      ],
+      "before_commit": "858976b1fc3107f1261aae337831959b511b83c2",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "pppd/eap.c",
+          "function": "eap_request"
+        },
+        {
+          "file": "pppd/eap.c",
+          "function": "eap_response"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "对端 EAP MD5-Challenge/Response 报文（inp, len），其中 vallen 之后的剩余字节作为 rhostname",
+      "sink_kind": "memory_copy",
+      "sink_detail": "BCOPY(inp + vallen, rhostname, len - vallen) 写入栈上 char rhostname[256]；BCOPY 是 pppd.h 中展开为 memcpy 的宏",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "修正长度比较（vallen >= len + sizeof(rhostname) 改为 len - vallen >= sizeof(rhostname)）",
+      "build_system": "自带 configure 脚本 + make",
+      "build_risk": "low",
+      "build_notes": "修复前提交处是手写 configure（非 autotools）生成 Makefile.linux，eap.c 默认编入 pppd；函数为 K&R 风格定义",
+      "decision": "accept",
+      "decision_reason": "对端报文长度直接控制对栈缓冲区的 memcpy，补丁只改两处边界比较",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用的是 github.com/paulusmack/ppp 的同一 SHA，本地克隆自 ppp-project/ppp，SHA 一致。"
+    },
+    {
+      "id": "dnsmasq-cve-2017-14493",
+      "project": "dnsmasq",
+      "family": "dnsmasq",
+      "advisory_ids": [
+        "CVE-2017-14493"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-14493",
+        "https://security.googleblog.com/2017/10/behind-masq-yet-more-dns-and-dhcp.html"
+      ],
+      "repo_url": "https://thekelleys.org.uk/git/dnsmasq.git",
+      "fix_commits": [
+        "3d4ff1ba8419546490b464418223132529514033"
+      ],
+      "before_commit": "24036ea507862c7b7898b68289c8130f85599c10",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/rfc3315.c",
+          "function": "dhcp6_maybe_relay"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DHCPv6 请求（经 dhcp6.c 中 recv_dhcp_packet 收包），OPTION6_CLIENT_MAC 选项的长度 opt6_len(opt) 与内容 opt6_ptr(opt, 2)",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(&state->mac[0], opt6_ptr(opt, 2), state->mac_len)，mac 为 DHCP_CHADDR_MAX(16) 字节，struct state 在 dhcp6_reply 的栈上",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前增加选项长度上限检查",
+      "build_system": "plain make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile 直接 make，无外部依赖，HAVE_DHCP6 默认开启",
+      "decision": "accept",
+      "decision_reason": "报文选项长度直接作为 memcpy 长度写入栈上结构体，补丁 3 行",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "修复前提交即 CVE-2017-14492 的修复提交（三个安全修复连续提交）。来源经项目包装 recv_dhcp_packet 与取选项函数 opt6_find/opt6_len/opt6_ptr。"
+    },
+    {
+      "id": "dnsmasq-cve-2017-14492",
+      "project": "dnsmasq",
+      "family": "dnsmasq",
+      "advisory_ids": [
+        "CVE-2017-14492"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-14492",
+        "https://security.googleblog.com/2017/10/behind-masq-yet-more-dns-and-dhcp.html"
+      ],
+      "repo_url": "https://thekelleys.org.uk/git/dnsmasq.git",
+      "fix_commits": [
+        "24036ea507862c7b7898b68289c8130f85599c10"
+      ],
+      "before_commit": "0549c73b7ea6b22a3c49beb4d432f185a81efcbc",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/radv.c",
+          "function": "icmp6_packet"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "ICMPv6 Router Solicitation 报文（recv_dhcp_packet 收包），源链路层地址选项长度字节 packet[9]",
+      "sink_kind": "format",
+      "sink_detail": "print_mac(daemon->namebuff, &packet[10], packet[9]*8-2)：util.c 的 print_mac 循环 sprintf 到堆缓冲区 namebuff（MAXDNAME）",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "调用 print_mac 前增加长度上限检查",
+      "build_system": "plain make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile 直接 make，无外部依赖",
+      "decision": "accept",
+      "decision_reason": "报文中的长度字节决定 print_mac 内 sprintf 循环次数并写出堆缓冲区，补丁 3 行",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "汇点在项目包装函数 print_mac（src/util.c）内部，补丁没有修改 print_mac 本身，标注函数取调用者 icmp6_packet。修复前提交即 CVE-2017-14491 的修复提交。"
+    },
+    {
+      "id": "dnsmasq-cve-2017-14491",
+      "project": "dnsmasq",
+      "family": "dnsmasq",
+      "advisory_ids": [
+        "CVE-2017-14491"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-14491",
+        "https://security.googleblog.com/2017/10/behind-masq-yet-more-dns-and-dhcp.html"
+      ],
+      "repo_url": "https://thekelleys.org.uk/git/dnsmasq.git",
+      "fix_commits": [
+        "0549c73b7ea6b22a3c49beb4d432f185a81efcbc"
+      ],
+      "before_commit": "b697fbb7f17ee80ce579361920cb6a879fb868e8",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/rfc1035.c",
+          "function": "add_resource_record"
+        },
+        {
+          "file": "src/util.c",
+          "function": "do_rfc1035_name"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "上游 DNS 应答中被缓存的域名，随后在构造应答时写出",
+      "sink_kind": "memory_copy",
+      "sink_detail": "add_resource_record 与 do_rfc1035_name 向应答包缓冲区逐字段写入（memcpy、PUTSHORT、逐字节写），原先只在末尾检查 limit",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "给 do_rfc1035_name 增加 limit 参数，并在 add_resource_record 每次写入前检查剩余空间",
+      "build_system": "plain make",
+      "build_risk": "low",
+      "build_notes": "顶层 Makefile 直接 make",
+      "decision": "accept",
+      "decision_reason": "应答包里写出的域名来自上游 DNS 应答（先进缓存），add_resource_record 和 do_rfc1035_name 写入前不检查剩余空间，只在末尾比较 limit；补丁在每次写入前加 CHECK_LIMIT 并把 limit 传给 do_rfc1035_name",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "提交存在且已读补丁；是否入选留待复核，同家族已有两个更干净的案例。 2026-12-07 复核：重读补丁。taint_shape 由 unclear 改为 needs_barrier，结论由 needs_review 改为 accept。提示：来源经过缓存，溢出只有 2 字节，路径不如另外三个 dnsmasq 案例直接；dnsmasq 至此共 4 个案例。"
+    },
+    {
+      "id": "connman-cve-2017-12865",
+      "project": "connman",
+      "family": "connman",
+      "advisory_ids": [
+        "CVE-2017-12865"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-12865"
+      ],
+      "repo_url": "https://git.kernel.org/pub/scm/network/connman/connman.git",
+      "fix_commits": [
+        "5c281d182ecdd0a424b64f7698f32467f8f67b71"
+      ],
+      "before_commit": "f70611bf6ac92dc7be19cfe150054a2994371715",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/dnsproxy.c",
+          "function": "get_name"
+        },
+        {
+          "file": "src/dnsproxy.c",
+          "function": "parse_rr"
+        },
+        {
+          "file": "src/dnsproxy.c",
+          "function": "parse_response"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "上游 DNS 服务器应答（dnsproxy.c 中 recv 收到的 buf），应答内域名各 label 的长度字节与内容",
+      "sink_kind": "memory_copy",
+      "sink_detail": "get_name 中 memcpy(name + *name_len, p + 1, label_len + 1)，name 是 parse_response 栈上的 char name[NS_MAXDNAME + 1]",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "给 get_name/parse_rr 增加 max_name 参数并在复制前检查累计长度",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap + configure + make；configure.ac 要求 glib-2.0、dbus-1、xtables（或 nftables）开发包",
+      "decision": "accept",
+      "decision_reason": "DNS 应答中的 label 长度驱动对栈缓冲区的 memcpy，补丁集中在一个文件的三个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "复制发生在 get_name（递归处理压缩指针），目标缓冲区在 parse_response，跨两层调用。"
+    },
+    {
+      "id": "connman-cve-2021-26675",
+      "project": "connman",
+      "family": "connman",
+      "advisory_ids": [
+        "CVE-2021-26675"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-26675"
+      ],
+      "repo_url": "https://git.kernel.org/pub/scm/network/connman/connman.git",
+      "fix_commits": [
+        "e4079a20f617a4b076af503f6e4e8b0304c9f2cb"
+      ],
+      "before_commit": "a74524b3e3fad81b0fd1084ffdf9f2ea469cd9b1",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/dnsproxy.c",
+          "function": "uncompress"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "上游 DNS 服务器应答（recv 后进入 forward_dns_reply），资源记录中的域名与固定字段",
+      "sink_kind": "memory_copy",
+      "sink_detail": "uncompress 中 strncpy(uptr, name, ...) 之后的 memcpy(uptr, ptr, NS_RRFIXEDSZ) 等写入 forward_dns_reply 栈上的 char uncompressed[NS_MAXDNAME]，uptr 推进没有上界",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "增加 uncomp_end 上界并在每次复制前检查",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap + configure + make；configure.ac 要求 glib-2.0、dbus-1、xtables（或 nftables）开发包",
+      "decision": "accept",
+      "decision_reason": "DNS 应答内容经多次复制累积写出栈缓冲区，补丁只改 uncompress 一个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "溢出是多条记录累计推进 uptr 造成的，单次复制长度本身有限；污点分析需要建模写指针的推进。"
+    },
+    {
+      "id": "connman-cve-2023-28488",
+      "project": "connman",
+      "family": "connman",
+      "advisory_ids": [
+        "CVE-2023-28488"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-28488"
+      ],
+      "repo_url": "https://git.kernel.org/pub/scm/network/connman/connman.git",
+      "fix_commits": [
+        "99e2c16ea1cced34a5dc450d76287a1c3e762138"
+      ],
+      "before_commit": "9971144ae862e83f1f5d8cb84c0b62f2542dcdec",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "gdhcp/client.c",
+          "function": "dhcp_recv_l2_packet"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DHCP 客户端原始套接字 read(fd, &packet, sizeof(packet)) 读到的报文，IP 头 tot_len 字段",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(dhcp_pkt, &packet.data, bytes - (sizeof(packet.ip) + sizeof(packet.udp)))，bytes 被报文中的 tot_len 覆盖且未再检查下界",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "调整长度检查顺序：先用 tot_len 规整 bytes，再做最小长度检查",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap + configure + make；configure.ac 要求 glib-2.0、dbus-1、xtables（或 nftables）开发包",
+      "decision": "accept",
+      "decision_reason": "报文头部长度字段直接决定 memcpy 长度，补丁只改一个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "CWE 取公告所述的栈溢出；目标 dhcp_pkt 由调用者提供，未逐一核对其分配位置。NVD 引用的是 kernel.googlesource.com 镜像上的同一 SHA。"
+    },
+    {
+      "id": "netatalk-cve-2018-1160",
+      "project": "netatalk",
+      "family": "netatalk",
+      "advisory_ids": [
+        "CVE-2018-1160"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-1160"
+      ],
+      "repo_url": "https://github.com/Netatalk/netatalk.git",
+      "fix_commits": [
+        "6243b6b89d21754c55f04e168dcfe8bb643a4285",
+        "750f9b55844b444b8ff1a38206fd2bdbab85c21f"
+      ],
+      "before_commit": "7df85420cecacfef0b79988fdb9d37f3b70eb0ef",
+      "cwe": "CWE-787",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "libatalk/dsi/dsi_opensess.c",
+          "function": "dsi_opensession"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DSI OpenSession 请求的选项区 dsi->commands（由 dsi_tcp_open 经 dsi_stream_read 从套接字读入），选项长度字节 dsi->commands[i]",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(&dsi->attn_quantum, dsi->commands + i + 1, dsi->commands[i])，目标是 4 字节的结构体成员，可覆盖 DSI 结构体后续字段",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "解析选项时增加长度检查，要求选项长度等于 sizeof(attn_quantum)",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap + configure + make；configure.ac 通过 AC_NETATALK_PATH_BDB 要求 Berkeley DB，另检查 libevent、tdb",
+      "decision": "accept",
+      "decision_reason": "未认证客户端发来的长度字节直接作为 memcpy 长度，漏洞函数单一明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "取 branch-netatalk-3-1（公告所指 3.1.12 发布线）上的两个提交：第一个是准备性重构（拆分变量 i），第二个是实际边界检查；修复前版本取第一个提交的父提交。主干上的对应提交为 67256322aa5a1fff01de471d6787d1d862678746 与 b6895be1cb5b915254ee92c2150e309cd31ebff6。来源经项目包装 dsi_stream_read。"
+    },
+    {
+      "id": "netatalk-cve-2022-43634",
+      "project": "netatalk",
+      "family": "netatalk",
+      "advisory_ids": [
+        "CVE-2022-43634"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-43634",
+        "https://github.com/Netatalk/netatalk/pull/186"
+      ],
+      "repo_url": "https://github.com/Netatalk/netatalk.git",
+      "fix_commits": [
+        "e6a9ce5b8145d0b39851fbf80916035a714e9d59"
+      ],
+      "before_commit": "96f4fa3355c470ae6763327a2d270f400f75c210",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "libatalk/dsi/dsi_write.c",
+          "function": "dsi_writeinit"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DSI 写请求：dsi->header.dsi_len 与 dsi_doff（网络头部字段）算出的 datasize，以及读缓冲区中已收到的数据 dsi->start..dsi->eof",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memmove(buf, dsi->start, bytes)，bytes = MIN(dsi->eof - dsi->start, dsi->datasize)，参数 buflen 被忽略",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "memmove 长度改为 MIN(buflen, bytes)",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap + configure + make；configure.ac 通过 AC_NETATALK_PATH_BDB 要求 Berkeley DB，另检查 libevent、tdb",
+      "decision": "accept",
+      "decision_reason": "网络头部字段决定 memmove 长度而目标缓冲区大小未参与，补丁 2 行",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "取 branch-netatalk-3-1 上的提交；主干上同名提交为 5fcb4ab02aced14484310165b3d754bb2f0820ca。NVD 只链接了 PR #186（页面可访问，未逐条核对 PR 内提交列表），提交说明自述 fix CVE-2022-43634。调用者在 etc/afpd/fork.c（rcvbuf = dsi->commands，rcvbuflen = dsi->server_quantum）。"
+    },
+    {
+      "id": "netatalk-cve-2022-23125",
+      "project": "netatalk",
+      "family": "netatalk",
+      "advisory_ids": [
+        "CVE-2022-23125"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-23125"
+      ],
+      "repo_url": "https://github.com/Netatalk/netatalk.git",
+      "fix_commits": [
+        "2ae478a1e9813832b4a03c5df2150127acf6aa0b"
+      ],
+      "before_commit": "65fa178184dc1c5779c729eec0cb3bc82cd71645",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "etc/afpd/appl.c",
+          "function": "copyapplfile"
+        }
+      ],
+      "source_kind": "file",
+      "source_detail": "卷上 APPL 映射文件（.AppleDesktop 下，由 AFP 客户端的 AddAPPL 等操作写入）中每条记录的 len 字段",
+      "sink_kind": "other",
+      "sink_detail": "read(sa.sdt_fd, p, len) 读入栈上 char buf[MAXPATHLEN]，len 来自文件内容；汇点是 read 而不是 memcpy/strcpy",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "read 前增加 len 上限检查",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "bootstrap + configure + make；configure.ac 通过 AC_NETATALK_PATH_BDB 要求 Berkeley DB，另检查 libevent、tdb",
+      "decision": "accept",
+      "decision_reason": "APPL 映射文件每条记录的 len 字段（内容由 AFP 客户端写入）不经检查就作为 read() 的长度，读进栈上 buf[MAXPATHLEN]；补丁在 read 前加了 len 的上限检查",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "取 branch-netatalk-3-1 上的提交；主干对应提交为 d801ed421800bcd5df9045f7327c92cd4fc944aa。同一批 2022-03 的加固提交还涉及 CVE-2022-23121/23123，未收录。 2026-12-07 复核：重读补丁，结论由 needs_review 改为 accept。汇点是按外部长度向定长缓冲区读入的 read()，算作向缓冲区写入。"
+    },
+    {
+      "id": "miniupnpc-cve-2015-6031",
+      "project": "miniupnpc",
+      "family": "miniupnp",
+      "advisory_ids": [
+        "CVE-2015-6031"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2015-6031"
+      ],
+      "repo_url": "https://github.com/miniupnp/miniupnp.git",
+      "fix_commits": [
+        "79cca974a4c2ab1199786732a67ff6d898051b78"
+      ],
+      "before_commit": "1e7b2342fab15a7650851ed97b31d81887940629",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "miniupnpc/igd_desc_parse.c",
+          "function": "IGDstartelt"
+        }
+      ],
+      "source_kind": "callback_param",
+      "source_detail": "minixml 解析器通过函数指针 parser.starteltfunc 回调 IGDstartelt(d, name, l)，name/l 是远端 UPnP 设备返回的 XML 描述中的元素名及其长度",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(datas->cureltname, name, l)，cureltname 为 MINIUPNPC_URL_MAXSIZE 字节",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前把 l 截断到 MINIUPNPC_URL_MAXSIZE-1",
+      "build_system": "plain make",
+      "build_risk": "low",
+      "build_notes": "miniupnpc 子目录下直接 make（另有 CMakeLists.txt），无外部依赖",
+      "decision": "accept",
+      "decision_reason": "远端 XML 元素名长度直接作为 memcpy 长度，补丁 2 行，漏洞函数单一",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "数据经函数指针回调到达，CodeQL 需要解析间接调用。NVD 引用了该修复提交和 Talos 报告 TALOS-2015-0035（http 链接，未单独取回）。struct IGDdatas 的分配位置由调用者决定，未逐一核对，CWE 取 CWE-120。"
+    },
+    {
+      "id": "miniupnpc-cve-2017-8798",
+      "project": "miniupnpc",
+      "family": "miniupnp",
+      "advisory_ids": [
+        "CVE-2017-8798"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-8798",
+        "https://github.com/tintinweb/pub/tree/master/pocs/cve-2017-8798"
+      ],
+      "repo_url": "https://github.com/miniupnp/miniupnp.git",
+      "fix_commits": [
+        "f0f1f4b22d6a98536377a1bb07e7c20e4703d229"
+      ],
+      "before_commit": "086c3879245370a427d41fbbe341887360316f71",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "miniupnpc/miniwget.c",
+          "function": "getHTTPResponse"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "远端 HTTP 服务器应答（getHTTPResponse 内收包缓冲 buf），chunked 编码的 chunksize 与 Content-Length",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(content_buf + content_buf_used, buf + i, bytestocopy)，bytestocopy 由 (int)chunksize 与 (n - i) 的有符号比较得出",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "把长度比较改为无符号并补充 content_length >= 0 检查",
+      "build_system": "plain make",
+      "build_risk": "low",
+      "build_notes": "miniupnpc 子目录下直接 make，无外部依赖",
+      "decision": "accept",
+      "decision_reason": "报文中的 chunk 长度经符号错误的比较后成为 memcpy 长度，补丁集中在一个函数",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 的 CWE 字段为空；按补丁判断为堆缓冲区上的越界复制（content_buf 由 realloc 分配）。提交说明自述 Fix CVE-2017-8798。"
+    },
+    {
+      "id": "lldpd-cve-2015-8011",
+      "project": "lldpd",
+      "family": "lldpd",
+      "advisory_ids": [
+        "CVE-2015-8011"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2015-8011"
+      ],
+      "repo_url": "https://github.com/lldpd/lldpd.git",
+      "fix_commits": [
+        "dd4f16e7e816f2165fba76e3d162cd8d2978dcb2"
+      ],
+      "before_commit": "3ca100866133aef2d21cdb193ed8d9c39bf56cc0",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/daemon/protocols/lldp.c",
+          "function": "lldp_decode"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "lldp_decode(cfg, frame, s, ...) 的入参帧，Management Address TLV 中的地址串长度字节 addr_str_length",
+      "sink_kind": "memory_copy",
+      "sink_detail": "PEEK_BYTES(addr_str_buffer, addr_str_length)：frame.h 中展开为 memcpy 的宏，目标是栈上 u_int8_t addr_str_buffer[32]",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前检查 addr_str_length 不超过 sizeof(addr_str_buffer)",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "autogen.sh + configure + make；.gitmodules 中 libevent、libnl 为 git 子模块，configure.ac 使用 AX_ 系列宏",
+      "decision": "accept",
+      "decision_reason": "帧内长度字节直接作为 memcpy 长度写入 32 字节栈数组，补丁集中在一个 case 分支",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用的是 github.com/vincentbernat/lldpd 的同一 SHA，本地克隆自 lldpd/lldpd。来源是函数参数 frame（收包在上层接口代码），汇点经宏 PEEK_BYTES。"
+    },
+    {
+      "id": "dhcpcd-cve-2019-11577",
+      "project": "dhcpcd",
+      "family": "dhcpcd",
+      "advisory_ids": [
+        "CVE-2019-11577"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-11577"
+      ],
+      "repo_url": "https://github.com/NetworkConfiguration/dhcpcd.git",
+      "fix_commits": [
+        "43961c178e83483eab538b52b5a7722d4c4093fd"
+      ],
+      "before_commit": "4ccf319e1280a2f4303bcbe33d243a833696a934",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/dhcp6.c",
+          "function": "dhcp6_findna"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DHCPv6 服务器应答中的 IA_ADDR 选项，dhcp6_findoption 返回的选项长度 ol 与数据 o",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(&ia, o, ol)，ia 是栈上的 struct dhcp6_ia_addr，原先只检查 ol 的下界",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "memcpy 长度由选项长度 ol 改为 sizeof(ia)",
+      "build_system": "configure 脚本 + make",
+      "build_risk": "low",
+      "build_notes": "自带 configure（非 autotools）+ BSD 风格 Makefile，无外部依赖",
+      "decision": "accept",
+      "decision_reason": "报文选项长度直接作为对栈结构体的 memcpy 长度，补丁 2 行，修复后污点长度不再到达汇点",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 引用的是 roy.marples.name 仓库中的 8d11b33f6c60e2db257130fa383ba76b6018bcf6；GitHub 上的 NetworkConfiguration/dhcpcd 历史 SHA 不同，同一补丁在 master 上是 43961c178e83483eab538b52b5a7722d4c4093fd（作者、日期、说明相同，补丁增删行逐行比对一致），此处取后者。8d11b33f 在 GitHub 克隆中能按需取到对象，但不在任何分支或标签上。来源经项目取选项函数 dhcp6_findoption。"
+    },
+    {
+      "id": "wpa-supplicant-cve-2015-1863",
+      "project": "wpa_supplicant",
+      "family": "wpa",
+      "advisory_ids": [
+        "CVE-2015-1863"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2015-1863",
+        "https://w1.fi/security/2015-1/wpa_supplicant-p2p-ssid-overflow.txt"
+      ],
+      "repo_url": "https://w1.fi/hostap.git",
+      "fix_commits": [
+        "9ed4eee345f85e3025c33c6e20aa25696e341ccd"
+      ],
+      "before_commit": "90758f09ec6d55937e5ddb9c8e7c353a88219d23",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/p2p/p2p.c",
+          "function": "p2p_add_device"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "对端管理帧（Probe Response、P2P Public Action 等）中的 SSID 信息元素，msg.ssid[1] 为 8 位长度字段",
+      "sink_kind": "memory_copy",
+      "sink_detail": "os_memcpy(dev->oper_ssid, msg.ssid + 2, msg.ssid[1])，oper_ssid 为堆上 struct p2p_device 内的 32 字节数组；os_memcpy 是项目对 memcpy 的包装",
+      "wrapper_involved": "yes",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前增加 msg.ssid[1] <= sizeof(dev->oper_ssid) 检查",
+      "build_system": "plain make（.config）",
+      "build_risk": "medium",
+      "build_notes": "wpa_supplicant 目录下由 defconfig 生成 .config 后 make；必须显式打开 CONFIG_P2P=y（defconfig 中为注释状态）；defconfig 默认启用 DRIVER_NL80211，预计需要 libnl 与 openssl 开发包（未试构建）",
+      "decision": "accept",
+      "decision_reason": "帧内长度字节直接作为 memcpy 长度写入堆上定长数组，补丁 1 行",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "与已有案例 CVE-2014-3686 同属 hostap 代码库，family 记为 hostap；若已有案例用的是别的 family 名需统一。帧数据经驱动事件与 p2p_parse_ies 进入 msg，属于项目内来源。官方公告页已取回。"
+    },
+    {
+      "id": "dropbear-cve-2016-7406",
+      "project": "dropbear",
+      "family": "dropbear",
+      "advisory_ids": [
+        "CVE-2016-7406"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-7406"
+      ],
+      "repo_url": "https://github.com/mkj/dropbear.git",
+      "fix_commits": [
+        "8fd720c3e319da773b48c0b191f049dbd1e3c7f0"
+      ],
+      "before_commit": "4f5d0756c240db5b71547e9e0737679a1016d46f",
+      "cwe": "CWE-134",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "svr-session.c",
+          "function": "svr_dropbear_exit"
+        },
+        {
+          "file": "cli-main.c",
+          "function": "cli_dropbear_exit"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "服务端：SSH 认证请求中的用户名 ses.authstate.pw_name（须能通过 getpwnam）；客户端：命令行给出的 cli_opts.username / remotehost",
+      "sink_kind": "format",
+      "sink_detail": "snprintf 先把用户名拼进 fmtbuf，再把 fmtbuf 当作格式串交给 _dropbear_log(LOG_INFO, fmtbuf, param)（服务端）或 vsnprintf(exitmsg, sizeof(exitmsg), fmtbuf, param)（客户端）",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "先用原格式串渲染消息，再以 \"%s\" 输出拼接后的完整消息",
+      "build_system": "autoconf + make",
+      "build_risk": "low",
+      "build_notes": "仓库内只有 configure.ac 与 Makefile.in，需先 autoconf/autoheader 生成 configure；libtomcrypt/libtommath 随源码自带",
+      "decision": "reject",
+      "decision_reason": "与 command-injection 组的同一记录重复（两组独立得到相同的修复提交），保留 command-injection 组的记录。原判断：外部可控的用户名进入格式串，补丁清楚地把它移出格式串位置，CWE-134 的典型形态",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 链接的是上游 Mercurial 修订 b66a483f3dcb，该页面返回 403 未能取回；Git 提交是按内容与 2016.74 的 CHANGES 条目对应出来的（同时修改 cli-main.c 与 svr-session.c，对应公告中的 username 与 host 两个向量），hg 修订与 Git SHA 的一一对应没有直接证据。服务端来源经 getpwnam 校验，可利用性取决于系统能否创建含 % 的用户名。"
+    },
+    {
+      "id": "minidlna-cve-2020-28926",
+      "project": "minidlna (ReadyMedia)",
+      "family": "minidlna",
+      "advisory_ids": [
+        "CVE-2020-28926"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-28926",
+        "https://www.rootshellsecurity.net/remote-heap-corruption-bug-discovery-minidlna/"
+      ],
+      "repo_url": "https://git.code.sf.net/p/minidlna/git",
+      "fix_commits": [
+        "9fba41008adebc1da0f4f6c6e27ae422ace3fe4a"
+      ],
+      "before_commit": "06ee114731612462eb1eb1266f0431ccf59269d2",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "upnphttp.c",
+          "function": "ProcessHttpQuery_upnphttp"
+        },
+        {
+          "file": "upnphttp.c",
+          "function": "ParseHttpHeaders"
+        }
+      ],
+      "source_kind": "http_request",
+      "source_detail": "UPnP HTTP 请求体（h->req_buf），chunked 编码中由 strtol 解析出的块长度 h->req_chunklen",
+      "sink_kind": "memory_copy",
+      "sink_detail": "ProcessHttpQuery_upnphttp 中 memmove(endbuf, endptr, h->req_chunklen)，req_chunklen 可为负数",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "解析块长度时拒绝非正值（循环条件加 > 0）",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "autogen.sh + configure + make；依赖 ffmpeg(libavformat/avutil)、libjpeg、libexif、libid3tag、FLAC、vorbis、sqlite3 开发包，旧代码对新版 ffmpeg 可能需要适配",
+      "decision": "accept",
+      "decision_reason": "HTTP 请求中的块长度经 strtol 后直接作为 memmove 长度，补丁 4 行，提交说明自带 CVE 编号",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 未直接链接提交，提交说明含 [CVE-2020-28926]，1.3.0 的 NEWS 也列有此条。补丁中 ParseHttpHeaders 的改法 h->req_chunklen = strtol(...) > 0 因运算符优先级把比较结果赋给了 req_chunklen（后续提交 9bd58553fae5aef3e6dd22f51642d2c851225aec 标题为 Fix chunk length parsing，未读其补丁）；带 memmove 的汇点在 ProcessHttpQuery_upnphttp，该处修复写法正确。rootshellsecurity 文章页未单独取回，以 NVD 记录为准。"
+    },
+    {
+      "id": "atftp-cve-2019-11365",
+      "project": "atftp",
+      "family": "atftp",
+      "advisory_ids": [
+        "CVE-2019-11365"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-11365",
+        "https://pulsesecurity.co.nz/advisories/atftpd-multiple-vulnerabilities"
+      ],
+      "repo_url": "https://git.code.sf.net/p/atftp/code",
+      "fix_commits": [
+        "abed7d245d8e8bdfeab24f9f7f55a52c3140f96b"
+      ],
+      "before_commit": "382f76a90b44f81fec00e2f609a94def4a5d3580",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "tftpd_file.c",
+          "function": "tftpd_receive_file"
+        },
+        {
+          "file": "tftpd_file.c",
+          "function": "tftpd_send_file"
+        },
+        {
+          "file": "tftpd_mtftp.c",
+          "function": "tftpd_mtftp_send_file"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "tftp_get_packet 收到的 ERROR 报文，报文长度 data_size 与消息体 tftphdr->th_msg",
+      "sink_kind": "string_copy",
+      "sink_detail": "Strncpy(string, tftphdr->th_msg, data_size - 4 ...)：tftp_def.c 中包装 strncpy 的 Strncpy，目标是栈上 char string[MAXLEN]；data_size < 4 时长度下溢",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "复制长度由报文长度推导改为 sizeof(string)",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "autogen.sh + configure + make；pthread 必需，readline/libwrap/libpcre 默认启用、可用 --disable-* 关闭；tftp_def.c 中 Strncpy 以 inline 定义，新版 gcc 下可能需要调整内联语义（未试构建）",
+      "decision": "accept",
+      "decision_reason": "报文长度直接参与 strncpy 长度计算并写入栈缓冲区，三处相同模式，修复后污点长度不再到达汇点",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "来源经项目包装 tftp_get_packet，汇点经项目包装 Strncpy。公告还提到 tftp_file.c 与 tftp_mtftp.c（客户端）中的同类模式，本提交只改了服务端两个文件。pulsesecurity 公告页未单独取回，以 NVD 记录与提交说明为准。"
+    },
+    {
+      "id": "atftp-cve-2021-41054",
+      "project": "atftp",
+      "family": "atftp",
+      "advisory_ids": [
+        "CVE-2021-41054"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41054"
+      ],
+      "repo_url": "https://git.code.sf.net/p/atftp/code",
+      "fix_commits": [
+        "d255bf90834fb45be52decf9bc0b4fb46c90f205"
+      ],
+      "before_commit": "a8190d296b78bd21dc84876aa3787729b24df770",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "tftpd_file.c",
+          "function": "tftpd_receive_file"
+        },
+        {
+          "file": "tftpd_file.c",
+          "function": "tftpd_send_file"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "客户端请求中的 blksize 等 TFTP 选项",
+      "sink_kind": "other",
+      "sink_detail": "过小的 blksize 使 data_buffer 被缩小，随后在别处构造 OACK 时写出缓冲区；补丁所在函数里没有带污点长度的复制",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "协商 blksize 时要求其不小于选项串长度",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "autogen.sh + configure + make",
+      "decision": "reject",
+      "decision_reason": "属于缓冲区尺寸协商的逻辑问题：补丁只改选项校验，溢出写发生在未被补丁触及的 OACK 构造代码，漏洞函数不明确",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "提交存在且已读补丁。"
+    },
+    {
+      "id": "accel-ppp-cve-2022-24704",
+      "project": "accel-ppp",
+      "family": "accel-ppp",
+      "advisory_ids": [
+        "CVE-2022-24704"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-24704",
+        "https://github.com/accel-ppp/accel-ppp/pull/35"
+      ],
+      "repo_url": "https://github.com/accel-ppp/accel-ppp.git",
+      "fix_commits": [
+        "d4cb89721cc8e5b3dd3fbefaf173eb77ecb85615"
+      ],
+      "before_commit": "cca47ac174d1f2a99ee4969423e2bbc4b2fb6af8",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "accel-pppd/radius/packet.c",
+          "function": "rad_packet_recv"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "rad_packet_recv 中 recvfrom/read 读入 pack->buf 的 RADIUS 报文，属性长度字节 len",
+      "sink_kind": "memory_copy",
+      "sink_detail": "memcpy(&attr->val.integer, ptr, len)（IPADDR/IFID/IPV6ADDR 类型）与 memcpy(&attr->val.ipv6prefix.prefix, ptr + 2, len - 2)，attr 来自 mempool_alloc(attr_pool)",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "复制前检查属性长度等于字典给出的固定长度，并限制 ipv6prefix 长度范围",
+      "build_system": "cmake",
+      "build_risk": "medium",
+      "build_notes": "cmake + make；必需 libpcre 与 openssl 开发包，内核模块与 lua 为可选项，radius 插件默认编入",
+      "decision": "accept",
+      "decision_reason": "来源 recvfrom 与汇点 memcpy 在同一函数内，报文属性长度直接作为复制长度",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 只链接 PR #35；本地合并提交 0b4ef9862c65bffd7c2e5798cb35948548ac724d 的标题为 Merge pull request #35 from svlobanov/fix-radius-overflow，据此定位到该提交（PR 页面未单独取回）。补丁同时在 dict.c 的 dict_load 中为属性类型补上 size。"
+    },
+    {
+      "id": "radvd-cve-2011-3601",
+      "project": "radvd",
+      "family": "radvd",
+      "advisory_ids": [
+        "CVE-2011-3601"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2011-3601"
+      ],
+      "repo_url": "https://github.com/radvd-project/radvd.git",
+      "fix_commits": [
+        "9dfaaaf740ce784541e76e68de4ae04dce2c0921"
+      ],
+      "before_commit": "eefcc524e4a7b1966bd38b694358f2841e602810",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "process.c",
+          "function": "process_ra"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "process_ra(iface, msg, len, ...) 的入参 RA 报文，DNSSL 选项中的 label 长度字节 label_len",
+      "sink_kind": "string_copy",
+      "sink_detail": "strncat(suffix, &dnsslinfo->nd_opt_dnssli_suffixes[offset], label_len)，suffix 是栈上 char suffix[256]；label_len 为有符号 int 时可绕过前面的长度检查",
+      "wrapper_involved": "no",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "把 offset/label_len 改为无符号并补充溢出与选项边界检查",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "2011 年的代码，configure.in + Makefile.am，需要 autoreconf 及 lex/yacc（scanner.l、gram.y）；旧 autotools 输入在新版工具下可能需要调整（未试构建）",
+      "decision": "accept",
+      "decision_reason": "报文内长度字节作为 strncat 长度写入栈缓冲区，补丁只改 process_ra",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 未链接提交（只给出 CHANGES）；提交说明里没有 CVE 编号，但仓库内 v1.8.2 标签处的 CHANGES 把 process_ra 中 DNSSL label_len 未检查负值导致 suffix 溢出一条标为 CVE-2011-3601，与该提交说明内容一致，据此对应。"
+    },
+    {
+      "id": "nbd-cve-2022-26496",
+      "project": "nbd-server",
+      "family": "nbd",
+      "advisory_ids": [
+        "CVE-2022-26496"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-26496"
+      ],
+      "repo_url": "https://github.com/NetworkBlockDevice/nbd.git",
+      "fix_commits": [
+        "3740ff7fc9c3847d309c180a1a9fc9bc895342d5"
+      ],
+      "before_commit": "c9970dbd2366a98a26048645cbabf010d1da0559",
+      "cwe": "CWE-121",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "nbd-server.c",
+          "function": "handle_info"
+        }
+      ],
+      "source_kind": "project_wrapper",
+      "source_detail": "socket_read(client, &len, sizeof(len)) 从客户端读到的 NBD_OPT_INFO/NBD_OPT_GO 选项长度 len",
+      "sink_kind": "other",
+      "sink_detail": "socket_read(client, buf, len - sizeof(namelen)) 按污点长度向栈上 char buf[1024] 读入；汇点是项目的套接字读包装而不是 memcpy/strcpy",
+      "wrapper_involved": "yes",
+      "taint_shape": "yes",
+      "fix_kind": "改用带缓冲区大小参数的 consume()",
+      "build_system": "autotools",
+      "build_risk": "medium",
+      "build_notes": "autogen.sh + configure + make；configure.ac 要求 glib-2.0、bison、pkg-config 与 autoconf-archive，gnutls/libnl 可选",
+      "decision": "needs_review",
+      "decision_reason": "污点长度到达的是读套接字包装函数的长度参数，来源与汇点是同一个项目包装 socket_read；补丁 1 行、函数清晰，但需确认 v0 是否把这类汇点算作内存复制",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "提交说明自带 CVE-2022-26496。紧随其后的提交 4e5c5d2ed71cc9c34559e5fbeeb7f390661e530c 修复 CVE-2022-26495（长度 0xffffffff 导致 malloc(0)，整数溢出，未收录）。 2026-12-07 复核：本次不收：nbd-server 是通用的 Linux 存储服务，扩充到 100 例时优先设备专用和设备常用组件；污点形态本身成立，保持待定。"
+    },
+    {
+      "id": "busybox-cve-2016-2148",
+      "project": "BusyBox udhcpc",
+      "family": "busybox",
+      "advisory_ids": [
+        "CVE-2016-2148"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-2148"
+      ],
+      "repo_url": "https://git.busybox.net/busybox",
+      "fix_commits": [
+        "352f79acbd759c14399e39baef21fc4ffe180ac2"
+      ],
+      "before_commit": "5bec08cebd559c906eb94b8b957afb9f0b8db338",
+      "cwe": "CWE-122",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "networking/udhcp/dhcpc.c",
+          "function": "xmalloc_optname_optval"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "DHCP 服务器应答中的 OPTION_6RD 选项长度与内容",
+      "sink_kind": "format",
+      "sink_detail": "xmalloc_optname_optval 按 len_of_option_as_string/dhcp_option_lengths 表估算长度后 xmalloc，再用 sprintf 逐项写入；估算偏小导致堆溢出",
+      "wrapper_involved": "no",
+      "taint_shape": "yes",
+      "fix_kind": "修正长度估算表（OPTION_6RD 的单位长度与字符串宽度）及上取整公式",
+      "build_system": "Kconfig + make",
+      "build_risk": "low",
+      "build_notes": "make defconfig && make，udhcpc 默认启用",
+      "decision": "accept",
+      "decision_reason": "DHCP 应答中 OPTION_6RD 选项的长度决定 xmalloc_optname_optval 里 sprintf 写多少，分配大小按表估算得偏小，写越过堆缓冲区。补丁只改估算常量和取整公式，写入路径修复前后都在，预计无法靠检查区分修复前后",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "与已有案例 BusyBox CVE-2023-39810 同家族。 2026-12-07 复核：重读补丁。taint_shape 由 unclear 改为 yes（外部长度到达写入，补丁不加检查），结论由 needs_review 改为 accept。udhcpc 是路由器和嵌入式设备上的标准 DHCP 客户端。"
+    },
+    {
+      "id": "linuxptp-cve-2021-3570",
+      "project": "linuxptp",
+      "family": "linuxptp",
+      "advisory_ids": [
+        "CVE-2021-3570"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-3570"
+      ],
+      "repo_url": "https://github.com/richardcochran/linuxptp.git",
+      "fix_commits": [
+        "ce15e4de5926724557e8642ec762a210632f15ca"
+      ],
+      "before_commit": "38ad3264f8726691c3fd0c97d0b34c8eee80c11b",
+      "cwe": "CWE-125",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "msg.c",
+          "function": "msg_post_recv"
+        },
+        {
+          "file": "msg.c",
+          "function": "suffix_post_recv"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "收到的 PTP 报文头部 messageLength 字段",
+      "sink_kind": "memory_read",
+      "sink_detail": "转发报文时按 messageLength 读取并发送，超出实际报文长度；写破坏出现在转发后的 msg_post_recv，不是带长度的复制函数",
+      "wrapper_involved": "unknown",
+      "taint_shape": "needs_barrier",
+      "fix_kind": "入口处校验 messageLength 与按类型和 TLV 算出的实际长度一致",
+      "build_system": "plain make",
+      "build_risk": "low",
+      "build_notes": "顶层 makefile 直接 make，无外部依赖",
+      "decision": "accept",
+      "decision_reason": "收到的 PTP 报文头里的 messageLength 字段大于实际长度时，转发路径按它读取并发送，读越过报文缓冲区；补丁在入口处校验该字段",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 未链接提交，提交说明也没有 CVE 编号；按公告描述（转发 PTP 报文时缺少长度检查，3.1.1 等版本修复）对应到 v3.1.x 分支上带 v3.1.1 标签的该提交。master 上同名提交为 a1e63aa3a7304647913707c4df01f3df430806ab，其他稳定分支各有一份。 2026-12-07 复核：重读补丁和提交说明：主要后果是转发时越界读并发送（提交说明原话 read and possibly write），修复只在入口加校验。cwe 由 CWE-787 改为 CWE-125，taint_shape 由 unclear 改为 needs_barrier。被修复的两个函数是入口校验处，越界读发生在转发代码里。"
+    },
+    {
+      "id": "igmpproxy-cve-2025-50681",
+      "project": "igmpproxy",
+      "family": "igmpproxy",
+      "advisory_ids": [
+        "CVE-2025-50681"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-50681",
+        "https://github.com/pali/igmpproxy/issues/97"
+      ],
+      "repo_url": "https://github.com/pali/igmpproxy.git",
+      "fix_commits": [
+        "2b30c36e6ab5b21defb76ec6458ab7687984484c"
+      ],
+      "before_commit": "eb0aec2a508e21e7d87429ed24b2511a35a6a891",
+      "cwe": "CWE-120",
+      "language": "C",
+      "vulnerable_functions": [
+        {
+          "file": "src/igmp.c",
+          "function": "igmpPacketKind"
+        }
+      ],
+      "source_kind": "network_recv",
+      "source_detail": "acceptIgmp 中 recv_buf 内 IGMP 头的 igmp_type / igmp_code",
+      "sink_kind": "format",
+      "sink_detail": "igmpPacketKind 中 sprintf(unknown, \"unk: 0x%02x/0x%02x    \", type, code) 写入 static char unknown[20]",
+      "wrapper_involved": "no",
+      "taint_shape": "unclear",
+      "fix_kind": "sprintf 改为 snprintf(unknown, sizeof unknown, ...)",
+      "build_system": "autotools",
+      "build_risk": "low",
+      "build_notes": "未查看构建文件",
+      "decision": "reject",
+      "decision_reason": "公告描述（recv_igmp 中经 inet_fmtsrc 的空指针解引用）与其链接的补丁（igmp.c 中 sprintf 改 snprintf）对不上；补丁处若 type/code 为 8 位字段则输出恒为 18 个字符，不会写出 20 字节缓冲区，漏洞形态无法确认",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": true,
+        "patch_read": true
+      },
+      "notes": "NVD 给出的修复提交在 younix/igmpproxy 分叉，不在 pali/igmpproxy 的任何分支或标签上（git branch -a --contains 为空）；本地 blobless 克隆是按需从 GitHub 分叉网络取到该对象的。igmp_type/igmp_code 的位宽没有在仓库内核对（来自系统头文件）。issue #97 页面未取回。"
+    },
+    {
+      "id": "live555-cve-2018-4013",
+      "project": "LIVE555 Streaming Media",
+      "family": "live555",
+      "advisory_ids": [
+        "CVE-2018-4013"
+      ],
+      "advisory_urls": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-4013",
+        "https://talosintelligence.com/vulnerability_reports/TALOS-2018-0684"
+      ],
+      "repo_url": null,
+      "fix_commits": [],
+      "before_commit": null,
+      "cwe": "CWE-121",
+      "language": "C++",
+      "vulnerable_functions": [],
+      "source_kind": "http_request",
+      "source_detail": "RTSP-over-HTTP 隧道请求的 HTTP 头（据公告）",
+      "sink_kind": "other",
+      "sink_detail": "据公告为 HTTP 报文解析中的栈缓冲区溢出，未读源码",
+      "wrapper_involved": "unknown",
+      "taint_shape": "unclear",
+      "fix_kind": "未定位到修复提交",
+      "build_system": "未核实",
+      "build_risk": "high",
+      "build_notes": "",
+      "decision": "reject",
+      "decision_reason": "公告引用中只有 Talos 报告与上游邮件列表，没有公开的上游 Git 仓库或修复提交；上游以源码包发布，无法满足“可定位的修复提交”条件",
+      "verification": {
+        "advisory_checked": true,
+        "fix_commit_checked": false,
+        "patch_read": false
+      },
+      "notes": "只核对了 NVD 记录；没有尝试第三方镜像仓库，因为镜像提交不能代表上游修复。语言为 C++。"
+    }
+  ]
+}

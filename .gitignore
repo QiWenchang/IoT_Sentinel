@@ -1,0 +1,23 @@
+output/
+**/__pycache__
+**/target
+**/deps
+**/build
+.vscode/*
+codeql/
+data/codeql-dbs/
+data/build-info/
+data/project-sources
+log/
+config.json
+
+.cache/
+examples/iot-fixtures/command_injection/fixture
+examples/iot-fixtures/path_traversal/fixture
+DeepSeek_API.md
+
+examples/iot-fixtures/context_review/fixture
+
+# machine-narrated drafts of the pitch video (large; the recorded video is submitted separately)
+docs/hackathon/*.mp4
+docs/hackathon/*_narrated_draft.pptx

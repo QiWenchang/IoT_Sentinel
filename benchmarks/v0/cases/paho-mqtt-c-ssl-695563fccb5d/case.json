@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "paho-mqtt-c-ssl-695563fccb5d",
+  "project": "paho.mqtt.c",
+  "family": "paho-mqtt-c",
+  "advisory_ids": [
+    "COMMIT-695563fccb5d"
+  ],
+  "advisory_urls": [
+    "https://github.com/eclipse-paho/paho.mqtt.c/commit/695563fccb5d3add93c46a9562dbdc9f6afa5a57"
+  ],
+  "repo_url": "https://github.com/eclipse-paho/paho.mqtt.c.git",
+  "cwe": "CWE-295",
+  "language": "C",
+  "split": "test",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "8276dcd2172b8f96582243a8c29f1fe88c390002"
+    },
+    "after": {
+      "commit": "695563fccb5d3add93c46a9562dbdc9f6afa5a57"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "CMake with PAHO_WITH_SSL, samples, documentation and tests off, against the system OpenSSL 3 with -Wno-error -Wno-deprecated-declarations. Builds in build-codeql/ inside the snapshot."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "src/SSLSocket.c",
+        "function": "SSLSocket_connect"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "src/SSLSocket.c",
+          "function": "SSLSocket_connect",
+          "start_line": 657,
+          "end_line": 676
+        }
+      ],
+      "after": [
+        {
+          "file": "src/SSLSocket.c",
+          "function": "SSLSocket_connect",
+          "start_line": 658,
+          "end_line": 704
+        }
+      ]
+    },
+    "basis": "The function in which fix commit 695563fccb5d adds the check; the other functions the commit touches only pass the new arguments through and are not labelled. A function-level location proxy."
+  },
+  "source_kind": "other",
+  "source_detail": "TLS 握手得到的对端证书",
+  "sink_kind": "verification_setting",
+  "sink_detail": "SSLSocket_connect 在 SSL_connect 之后不比对证书中的主机名",
+  "wrapper_involved": "no",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": false,
+  "notes": "无 CVE（上游 issue #420），以修复提交标识。漏做主机名校验，不是显式关闭；修复是可选开关 verify，默认行为未变。"
+}

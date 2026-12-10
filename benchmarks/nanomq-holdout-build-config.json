@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "options": [
+    "-DNNG_ENABLE_HTTP=ON",
+    "-DNNG_ENABLE_TLS=OFF",
+    "-DBUILD_CLIENT=OFF",
+    "-DENABLE_JWT=OFF",
+    "-DNANOMQ_TESTS=OFF",
+    "-DBUILD_NANOMQ_CLI=OFF"
+  ],
+  "build_parallelism": 2,
+  "nng_commit": "1d2186f161706d8b2488dda58e3957ce8e50aad2",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 3.28.3",
+  "cache_sha256": {
+    "before": "756c4211a0091847e8a4915ac98b3d58833695aa3d08cd3263320d40ef221d3c",
+    "after": "12b64777906667ed2977f6ced20daee0919fca2d3c2b8d1320f4877af18464c5"
+  }
+}

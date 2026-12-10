@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "ustream-ssl-fs3465-c6b4c48",
+  "project": "ustream-ssl",
+  "family": "ustream-ssl",
+  "advisory_ids": [
+    "COMMIT-c6b4c48689a3"
+  ],
+  "advisory_urls": [
+    "https://github.com/openwrt/ustream-ssl/commit/c6b4c48689a3e80a6fd26a66f8699a2d8aaece6d"
+  ],
+  "repo_url": "https://github.com/openwrt/ustream-ssl.git",
+  "cwe": "CWE-295",
+  "language": "C",
+  "split": "development",
+  "tier": "A",
+  "versions": {
+    "before": {
+      "commit": "3bc05402bfabc711a335262cbb40664b6dfb1240"
+    },
+    "after": {
+      "commit": "c6b4c48689a3e80a6fd26a66f8699a2d8aaece6d"
+    }
+  },
+  "build": {
+    "status": "scripted",
+    "script": "build.sh",
+    "submodules": false,
+    "notes": "CMake with -DWOLFSSL=on (the affected configuration). Needs libubox built into $IOT_BENCH_SYSROOT/ustream-deps (revision 5bc0146, December 2020) and the wolfSSL development files from libwolfssl-dev and libwolfssl42t64 extracted into $IOT_BENCH_SYSROOT/wolfssl. -DASN_NTRU_KEY_E=-9999 stands in for a constant that newer wolfSSL releases removed."
+  },
+  "label": {
+    "functions": [
+      {
+        "file": "ustream-openssl.c",
+        "function": "__ustream_ssl_context_new"
+      }
+    ],
+    "regions": {
+      "before": [
+        {
+          "file": "ustream-openssl.c",
+          "function": "__ustream_ssl_context_new",
+          "start_line": 103,
+          "end_line": 155
+        }
+      ],
+      "after": [
+        {
+          "file": "ustream-openssl.c",
+          "function": "__ustream_ssl_context_new",
+          "start_line": 103,
+          "end_line": 163
+        }
+      ]
+    },
+    "basis": "Functions changed by the fix commit c6b4c48689a3; a function-level location proxy."
+  },
+  "source_kind": "constant",
+  "source_detail": "常量 SSL_VERIFY_NONE",
+  "sink_kind": "verification_setting",
+  "sink_detail": "__ustream_ssl_context_new 中 SSL_CTX_set_verify(c, SSL_VERIFY_NONE, NULL)；使用 wolfSSL 时握手后没有任何证书校验",
+  "wrapper_involved": "no",
+  "oracle": {
+    "status": "pending",
+    "models": null,
+    "notes": ""
+  },
+  "observed_in_development": true,
+  "notes": "无 CVE（OpenWrt FS#3465），以修复提交标识。只在 wolfSSL 构建下受影响；修复后客户端改为 SSL_VERIFY_PEER，服务端分支仍是 SSL_VERIFY_NONE。"
+}

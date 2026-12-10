@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "wpa": {
+      "regions": [
+        {
+          "file": "hostapd/hostapd_cli.c",
+          "start_line": 239,
+          "end_line": 263
+        },
+        {
+          "file": "wpa_supplicant/wpa_cli.c",
+          "start_line": 3150,
+          "end_line": 3174
+        }
+      ],
+      "basis": "Functions changed in 772e12cfed81754a9fd890be7bc77bc602a549b5; coarse method-location proxy; remotely influenced control event and action mode remain conditional."
+    },
+    "mongoose": {
+      "regions": [
+        {
+          "file": "mongoose.c",
+          "start_line": 11233,
+          "end_line": 11270
+        }
+      ],
+      "basis": "mg_ssi function in the vulnerable 7.21 snapshot; fixed SSI path checks identified in published advisory. Function-level location proxy; SSI content control is conditional."
+    },
+    "civetweb": {
+      "regions": [
+        {
+          "file": "src/handle_form.inl",
+          "start_line": 22,
+          "end_line": 83
+        }
+      ],
+      "basis": "Function changed by b2ed60c589172b37f3d705c69d84313eeb8348b1; vulnerability depends on application callback and untrusted filename."
+    },
+    "busybox": {
+      "regions": [
+        {
+          "file": "archival/libarchive/data_extract_all.c",
+          "start_line": 8,
+          "end_line": 259
+        }
+      ],
+      "basis": "Function changed by 9a8796436b9b0641e13480811902ea2ac57881d3; very broad function-level proxy; synthetic before/after configurations differ."
+    },
+    "dnsmasq": {
+      "regions": [
+        {
+          "file": "src/dnssec.c",
+          "start_line": 227,
+          "end_line": 267
+        }
+      ],
+      "basis": "get_rdata function replaced in 4e96a4be685c9e4445f6ee79ad0b36b9119b502a; DNSSEC and input controllability are conditional; a path to this function is not proof of heap overflow."
+    },
+    "cgi-io": {
+      "regions": [
+        {
+          "file": "main.c",
+          "start_line": 525,
+          "end_line": 610
+        }
+      ],
+      "basis": "main_download function modified by 72990b7489872112df31c94032637c907760bae4, function-level proxy only; authenticated session with specific ACLs required."
+    }
+  }
+}
